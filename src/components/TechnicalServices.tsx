@@ -6,6 +6,7 @@ import { toggleRfqItem, type Lang } from '../stores/siteStore';
 import { useHydratedRfqItems } from '../hooks/useRfqState';
 import { t } from '../data/i18n';
 import { getRoutePath } from '../data/routes';
+import { bandSurface, btnPrimary, mediaSwap, rfqPickBtn, svcPhotoToggle } from '../styles/ui';
 
 interface TechnicalServicesProps {
   lang: Lang;
@@ -54,16 +55,16 @@ export default function TechnicalServices({ lang }: TechnicalServicesProps) {
   const contactHref = getRoutePath('contact', lang);
 
   return (
-    <section className="ts-band ts-band--surface" id="dich-vu-ky-thuat" aria-label={t(lang, 'nav_services')}>
+    <section className={bandSurface} id="dich-vu-ky-thuat" aria-label={t(lang, 'nav_services')}>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
         {/* Left: Technical & Cleaning Services */}
-        <article className="bg-white border border-steel-200 flex flex-col">
+        <article className="bg-surface border border-steel-200 flex flex-col">
           <div className="relative bg-steel-100 overflow-hidden border-b border-steel-200">
             <img
               id="svc-cleaning-img"
               src={activeCleanPhoto.src}
               alt={activeCleanPhoto.alt}
-              className="w-full h-[220px] sm:h-[260px] lg:h-[280px] block object-cover media-swap"
+              className={`w-full h-[220px] sm:h-[260px] lg:h-[280px] block object-cover ${mediaSwap}`}
               width={1200}
               height={797}
             />
@@ -80,13 +81,13 @@ export default function TechnicalServices({ lang }: TechnicalServicesProps) {
                   onValueChange={(next) => {
                     if (next.length > 0) setCleanView(next[0] as CleaningView);
                   }}
-                  className="inline-flex border border-[#8A94A3] rounded-[2px] overflow-hidden"
+                  className="inline-flex border border-control-border rounded-[2px] overflow-hidden"
                   aria-label={lang === 'vi' ? 'Chuyển ảnh hiện trường dịch vụ' : 'Switch service photo'}
                 >
-                  <Toggle value="deck" className="svc-photo-toggle">
+                  <Toggle value="deck" className={svcPhotoToggle}>
                     {t(lang, 'svc_view_1')}
                   </Toggle>
-                  <Toggle value="vessel" className="svc-photo-toggle">
+                  <Toggle value="vessel" className={svcPhotoToggle}>
                     {t(lang, 'svc_view_2')}
                   </Toggle>
                 </ToggleGroup>
@@ -130,7 +131,7 @@ export default function TechnicalServices({ lang }: TechnicalServicesProps) {
               <Toggle
                 pressed={isServicePicked}
                 onPressedChange={() => toggleRfqItem(SERVICE_RFQ)}
-                className="rfq-pick-btn"
+                className={rfqPickBtn}
               >
                 {isServicePicked ? t(lang, 'added_rfq_short') : t(lang, 'add_rfq_short')}
               </Toggle>
@@ -139,13 +140,13 @@ export default function TechnicalServices({ lang }: TechnicalServicesProps) {
         </article>
 
         {/* Right: Industrial Equipment & Genuine Spare Parts */}
-        <article className="bg-white border border-steel-200 flex flex-col">
+        <article className="bg-surface border border-steel-200 flex flex-col">
           <div className="relative bg-steel-100 overflow-hidden border-b border-steel-200">
             <img
               id="svc-equip-img"
               src={activeEquipPhoto.src}
               alt={activeEquipPhoto.alt}
-              className="w-full h-[220px] sm:h-[260px] lg:h-[280px] block object-cover media-swap"
+              className={`w-full h-[220px] sm:h-[260px] lg:h-[280px] block object-cover ${mediaSwap}`}
               width={1000}
               height={620}
             />
@@ -162,13 +163,13 @@ export default function TechnicalServices({ lang }: TechnicalServicesProps) {
                   onValueChange={(next) => {
                     if (next.length > 0) setEquipView(next[0] as EquipView);
                   }}
-                  className="inline-flex border border-[#8A94A3] rounded-[2px] overflow-hidden"
+                  className="inline-flex border border-control-border rounded-[2px] overflow-hidden"
                   aria-label={lang === 'vi' ? 'Chuyển ảnh vật tư thiết bị' : 'Switch equipment photo'}
                 >
-                  <Toggle value="bundle" className="svc-photo-toggle">
+                  <Toggle value="bundle" className={svcPhotoToggle}>
                     {t(lang, 'eq_view_1')}
                   </Toggle>
-                  <Toggle value="api" className="svc-photo-toggle">
+                  <Toggle value="api" className={svcPhotoToggle}>
                     {t(lang, 'eq_view_2')}
                   </Toggle>
                 </ToggleGroup>
@@ -212,7 +213,7 @@ export default function TechnicalServices({ lang }: TechnicalServicesProps) {
               <Toggle
                 pressed={isEquipPicked}
                 onPressedChange={() => toggleRfqItem(EQUIP_RFQ)}
-                className="rfq-pick-btn"
+                className={rfqPickBtn}
               >
                 {isEquipPicked ? t(lang, 'added_rfq_short') : t(lang, 'add_rfq_short')}
               </Toggle>
@@ -232,7 +233,7 @@ export default function TechnicalServices({ lang }: TechnicalServicesProps) {
               ? 'Cần báo giá phụ tùng theo mã thiết bị hoặc khảo sát hiện trường?'
               : 'Need spare parts pricing by part number or an on-site survey?'}
         </div>
-        <a href={contactHref} className="ts-button">
+        <a href={contactHref} className={btnPrimary}>
           <span>{t(lang, 'rfq_go_quote')}</span>
         </a>
       </div>

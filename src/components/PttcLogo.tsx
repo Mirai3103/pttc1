@@ -12,7 +12,7 @@ export default function PttcLogo({ className = 'h-8 w-auto block' }: PttcLogoPro
       role="img"
       aria-label="Logo PTTC JSC — Technology Chemical House"
     >
-      <g fill="#2F76CA" fillRule="evenodd">
+      <g className="fill-pttc-logo" fillRule="evenodd">
         <path d="M40 36 H90.2 A22.4 22.3 0 0 1 90.2 80.6 H63.6 V107.6 H40 Z M63.6 53.6 V63.1 H84.2 A4.75 4.75 0 0 0 84.2 53.6 Z" />
         <path d="M119 36 H185.5 V54 H164.4 V107.6 H140.1 V54 H119 Z" />
         <path d="M190.6 36 H257.1 V54 H236 V107.6 H211.7 V54 H190.6 Z" />

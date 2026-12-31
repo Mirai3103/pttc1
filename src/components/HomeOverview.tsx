@@ -2,6 +2,15 @@ import { t, type I18nKey } from '../data/i18n';
 import { PARTNERS } from '../data/partners';
 import { getRoutePath, type PageKey } from '../data/routes';
 import type { Lang } from '../stores/siteStore';
+import {
+  bandPaper,
+  bandSurface,
+  btnOutline,
+  btnPrimary,
+  logoTileBase,
+  logoTileImg,
+  sectionHeading,
+} from '../styles/ui';
 
 interface HomeOverviewProps {
   lang: Lang;
@@ -69,8 +78,8 @@ export default function HomeOverview({ lang }: HomeOverviewProps) {
   return (
     <>
       {/* Band 1: 4 Core Supply Lines */}
-      <section className="ts-band ts-band--surface" aria-labelledby="home-groups-heading">
-        <h2 className="ts-heading" id="home-groups-heading" data-reveal="">
+      <section className={bandSurface} aria-labelledby="home-groups-heading">
+        <h2 className={sectionHeading} id="home-groups-heading" data-reveal="">
           {t(lang, 'home_groups_h2')}
         </h2>
 
@@ -81,7 +90,7 @@ export default function HomeOverview({ lang }: HomeOverviewProps) {
               <a
                 key={group.page}
                 href={href}
-                className="group bg-white border border-steel-200 hover:border-pttc transition-colors no-underline text-inherit flex flex-col"
+                className="group bg-surface border border-steel-200 hover:border-pttc transition-colors no-underline text-inherit flex flex-col"
                 data-reveal="media"
               >
                 <div className="bg-steel-100 overflow-hidden border-b border-steel-200">
@@ -96,7 +105,7 @@ export default function HomeOverview({ lang }: HomeOverviewProps) {
                 </div>
                 <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
                   <div className="space-y-2">
-                    <div className="text-xs font-medium text-pttc tabular">{t(lang, group.factKey)}</div>
+                    <div className="text-xs font-medium text-pttc tabular-nums">{t(lang, group.factKey)}</div>
                     <h3 className="text-base sm:text-lg font-semibold text-steel-950 m-0 leading-snug group-hover:text-pttc transition-colors">
                       {t(lang, group.titleKey)}
                     </h3>
@@ -114,7 +123,7 @@ export default function HomeOverview({ lang }: HomeOverviewProps) {
       </section>
 
       {/* Band 2: About PTTC JSC + Key Facts + Curated Client & Principal Logos */}
-      <section className="ts-band ts-band--paper" aria-labelledby="home-about-heading">
+      <section className={bandPaper} aria-labelledby="home-about-heading">
         <div
           className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center pb-8 border-b border-steel-200"
           data-reveal=""
@@ -130,7 +139,7 @@ export default function HomeOverview({ lang }: HomeOverviewProps) {
             />
           </div>
           <div className="lg:col-span-7 space-y-3">
-            <h2 className="ts-heading" id="home-about-heading">
+            <h2 className={sectionHeading} id="home-about-heading">
               {t(lang, 'about_h3')}
             </h2>
             <p className="m-0 text-base sm:text-lg text-steel-700 leading-relaxed max-w-xl">
@@ -142,25 +151,25 @@ export default function HomeOverview({ lang }: HomeOverviewProps) {
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 py-8 border-b border-steel-200" data-reveal="">
           <div>
-            <div className="text-2xl sm:text-3xl font-semibold tabular text-steel-950">
+            <div className="text-2xl sm:text-3xl font-semibold tabular-nums text-steel-950">
               {t(lang, 'home_stat_yr_v')}
             </div>
             <div className="text-xs sm:text-sm text-steel-600 mt-1">{t(lang, 'home_stat_yr_l')}</div>
           </div>
           <div>
-            <div className="text-2xl sm:text-3xl font-semibold tabular text-steel-950">
+            <div className="text-2xl sm:text-3xl font-semibold tabular-nums text-steel-950">
               {t(lang, 'home_stat_wh_v')}
             </div>
             <div className="text-xs sm:text-sm text-steel-600 mt-1">{t(lang, 'home_stat_wh_l')}</div>
           </div>
           <div>
-            <div className="text-2xl sm:text-3xl font-semibold tabular text-steel-950">
+            <div className="text-2xl sm:text-3xl font-semibold tabular-nums text-steel-950">
               {t(lang, 'home_stat_part_v')}
             </div>
             <div className="text-xs sm:text-sm text-steel-600 mt-1">{t(lang, 'home_stat_part_l')}</div>
           </div>
           <div>
-            <div className="text-xl sm:text-2xl font-semibold tabular text-steel-950">
+            <div className="text-xl sm:text-2xl font-semibold tabular-nums text-steel-950">
               {t(lang, 'home_stat_iso_v')}
             </div>
             <div className="text-xs sm:text-sm text-steel-600 mt-1">{t(lang, 'home_stat_iso_l')}</div>
@@ -169,7 +178,7 @@ export default function HomeOverview({ lang }: HomeOverviewProps) {
 
         <div className="pt-8">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <h2 className="ts-heading" id="home-proof-heading">
+            <h2 className={sectionHeading} id="home-proof-heading">
               {t(lang, 'home_partners_h2')}
             </h2>
             <a
@@ -184,10 +193,10 @@ export default function HomeOverview({ lang }: HomeOverviewProps) {
             {FEATURED_PARTNERS.map((partner, idx) => (
               <div
                 key={partner.title}
-                className={`logo-tile${idx >= 8 ? ' hidden sm:flex' : ''}`}
+                className={`${logoTileBase} ${idx >= 8 ? 'hidden sm:flex' : 'flex'}`}
                 title={partner.title}
               >
-                <img src={partner.src} alt={partner.alt} loading="lazy" />
+                <img src={partner.src} alt={partner.alt} className={logoTileImg} loading="lazy" />
               </div>
             ))}
           </div>
@@ -195,21 +204,21 @@ export default function HomeOverview({ lang }: HomeOverviewProps) {
       </section>
 
       {/* Band 3: Direct Quotation CTA */}
-      <section className="ts-band ts-band--surface" aria-labelledby="home-cta-heading">
+      <section className={bandSurface} aria-labelledby="home-cta-heading">
         <div className="bg-steel-50 border border-steel-200 p-6 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">
-            <h2 className="ts-heading" id="home-cta-heading">
+            <h2 className={sectionHeading} id="home-cta-heading">
               {t(lang, 'home_cta_h2')}
             </h2>
             <p className="m-0 text-sm sm:text-base text-steel-600">{t(lang, 'home_cta_desc')}</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <a href={contactHref} className="ts-button">
+            <a href={contactHref} className={btnPrimary}>
               <span>{t(lang, 'cta_primary')}</span>
             </a>
-            <a href="tel:+84974609103" className="ts-button ts-button--outline">
-              <span className="tabular">{t(lang, 'f_call')}</span>
+            <a href="tel:+84974609103" className={btnOutline}>
+              <span className="tabular-nums">{t(lang, 'f_call')}</span>
             </a>
           </div>
         </div>

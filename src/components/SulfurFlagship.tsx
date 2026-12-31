@@ -4,6 +4,7 @@ import { Toggle } from '@base-ui/react/toggle';
 import { ToggleGroup } from '@base-ui/react/toggle-group';
 import { addRfqItemAndJump, hydrateRfqStore, type Lang } from '../stores/siteStore';
 import { t, type I18nKey } from '../data/i18n';
+import { bandSurface, btnOutline, btnPrimary, mediaSwap, svcPhotoToggle } from '../styles/ui';
 
 interface SulfurFlagshipProps {
   lang: Lang;
@@ -50,7 +51,7 @@ export default function SulfurFlagship({ lang }: SulfurFlagshipProps) {
   const activePhoto = SULFUR_VIEWS[view];
 
   return (
-    <section className="ts-band ts-band--surface" id="luu-huynh-bsr" aria-label={t(lang, 'nav_sulfur')}>
+    <section className={bandSurface} id="luu-huynh-bsr" aria-label={t(lang, 'nav_sulfur')}>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         {/* Left (7 cols): Single consolidated media stage with 3-view switcher */}
         <div className="lg:col-span-7 space-y-4">
@@ -61,11 +62,11 @@ export default function SulfurFlagship({ lang }: SulfurFlagshipProps) {
               onValueChange={(next) => {
                 if (next.length > 0) setView(next[0] as SulfurView);
               }}
-              className="inline-flex flex-wrap border border-[#8A94A3] rounded-[2px] overflow-hidden shrink-0"
+              className="inline-flex flex-wrap border border-control-border rounded-[2px] overflow-hidden shrink-0"
               aria-label={lang === 'vi' ? 'Chọn góc ảnh Lưu huỳnh BSR' : 'Switch BSR Sulfur photo'}
             >
               {(Object.keys(SULFUR_VIEWS) as SulfurView[]).map((key) => (
-                <Toggle key={key} value={key} className="svc-photo-toggle">
+                <Toggle key={key} value={key} className={svcPhotoToggle}>
                   {t(lang, SULFUR_VIEWS[key].labelKey)}
                 </Toggle>
               ))}
@@ -76,11 +77,11 @@ export default function SulfurFlagship({ lang }: SulfurFlagshipProps) {
             <img
               src={activePhoto.src}
               alt={activePhoto.alt}
-              className="w-full h-auto block object-cover aspect-[16/10] max-h-[44svh] media-swap"
+              className={`w-full h-auto block object-cover aspect-[16/10] max-h-[44svh] ${mediaSwap}`}
               width={activePhoto.width}
               height={activePhoto.height}
             />
-            <figcaption className="px-4 py-3 bg-white border-t border-steel-200 text-sm text-steel-600">
+            <figcaption className="px-4 py-3 bg-surface border-t border-steel-200 text-sm text-steel-600">
               {t(lang, activePhoto.capKey)}
             </figcaption>
           </figure>
@@ -96,7 +97,7 @@ export default function SulfurFlagship({ lang }: SulfurFlagshipProps) {
                   type="button"
                   onClick={() => setView(key)}
                   aria-pressed={isSelected}
-                  className={`p-0 bg-white border cursor-pointer overflow-hidden text-left transition-colors focus-visible:outline-2 focus-visible:outline-pttc ${
+                  className={`p-0 bg-surface border cursor-pointer overflow-hidden text-left transition-colors focus-visible:outline-2 focus-visible:outline-pttc ${
                     isSelected ? 'border-pttc ring-1 ring-pttc' : 'border-steel-200 hover:border-steel-300'
                   }`}
                 >
@@ -121,7 +122,7 @@ export default function SulfurFlagship({ lang }: SulfurFlagshipProps) {
             </div>
             <div className="py-3.5">
               <dt className="text-steel-500">{t(lang, 'spec_purity_k')}</dt>
-              <dd className="m-0 mt-1 text-2xl font-semibold tabular text-sulfur-ink">≥ 99.5%</dd>
+              <dd className="m-0 mt-1 text-2xl font-semibold tabular-nums text-sulfur-ink">≥ 99.5%</dd>
             </div>
             <div className="py-3.5">
               <dt className="text-steel-500">{t(lang, 'spec_pack_k')}</dt>
@@ -141,7 +142,7 @@ export default function SulfurFlagship({ lang }: SulfurFlagshipProps) {
             </div>
             <div className="pt-3.5">
               <dt className="text-steel-500">{t(lang, 'spec_direct_k')}</dt>
-              <dd className="m-0 mt-1 font-semibold tabular text-steel-950">
+              <dd className="m-0 mt-1 font-semibold tabular-nums text-steel-950">
                 <a href="tel:+84974609103" className="text-pttc hover:underline whitespace-nowrap">
                   {t(lang, 'phone_sales_num')}
                 </a>{' '}
@@ -153,13 +154,13 @@ export default function SulfurFlagship({ lang }: SulfurFlagshipProps) {
           <div className="flex flex-wrap gap-3 pt-1">
             <Button
               type="button"
-              className="ts-button w-full sm:w-auto flex-1"
+              className={`${btnPrimary} w-full sm:w-auto flex-1`}
               onClick={() => addRfqItemAndJump(SULFUR_RFQ_LABEL, 'sulfur', lang)}
             >
               <span>{t(lang, 'sulfur_cta')}</span>
             </Button>
-            <a href="tel:+84974609103" className="ts-button ts-button--outline w-full sm:w-auto">
-              <span className="tabular">{t(lang, 'f_call')}</span>
+            <a href="tel:+84974609103" className={`${btnOutline} w-full sm:w-auto`}>
+              <span className="tabular-nums">{t(lang, 'f_call')}</span>
             </a>
           </div>
         </aside>

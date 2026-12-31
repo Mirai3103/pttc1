@@ -4,6 +4,15 @@ import { Tabs } from '@base-ui/react/tabs';
 import { t } from '../data/i18n';
 import { PARTNERS, type PartnerGroup } from '../data/partners';
 import type { Lang } from '../stores/siteStore';
+import {
+  bandSurface,
+  btnOutline,
+  logoTileBase,
+  logoTileImg,
+  sectionHeading,
+  tabBtn,
+  tabRail,
+} from '../styles/ui';
 
 interface PartnersDirectoryProps {
   lang: Lang;
@@ -31,21 +40,24 @@ export default function PartnersDirectory({ lang }: PartnersDirectoryProps) {
   const hasMoreOnMobile = visiblePartners.length > MOBILE_INITIAL_LIMIT;
 
   return (
-    <section className="ts-band ts-band--surface" id="doi-tac-khach-hang" aria-labelledby="heading-partners">
+    <section className={bandSurface} id="doi-tac-khach-hang" aria-labelledby="heading-partners">
       <Tabs.Root value={filter} onValueChange={handleFilterChange}>
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-          <h2 className="ts-heading" id="heading-partners">
+          <h2 className={sectionHeading} id="heading-partners">
             {t(lang, 'part_h2')}
           </h2>
 
-          <Tabs.List className="tab-rail shrink-0" aria-label={lang === 'vi' ? 'Lọc khách hàng và đối tác' : 'Filter clients and principals'}>
-            <Tabs.Tab value="all" className="tab-btn">
+          <Tabs.List
+            className={`${tabRail} shrink-0`}
+            aria-label={lang === 'vi' ? 'Lọc khách hàng và đối tác' : 'Filter clients and principals'}
+          >
+            <Tabs.Tab value="all" className={tabBtn}>
               {t(lang, 'ptab_all')}
             </Tabs.Tab>
-            <Tabs.Tab value="client" className="tab-btn">
+            <Tabs.Tab value="client" className={tabBtn}>
               {t(lang, 'ptab_clients')}
             </Tabs.Tab>
-            <Tabs.Tab value="partner" className="tab-btn">
+            <Tabs.Tab value="partner" className={tabBtn}>
               {t(lang, 'ptab_principals')}
             </Tabs.Tab>
           </Tabs.List>
@@ -57,11 +69,13 @@ export default function PartnersDirectory({ lang }: PartnersDirectoryProps) {
             return (
               <div
                 key={`${filter}-${partner.title}`}
-                className={`logo-tile is-filtering${hideOnMobile ? ' hidden md:flex' : ''}`}
+                className={`${logoTileBase} ${
+                  hideOnMobile ? 'hidden md:flex' : 'flex'
+                } in-[.has-motion]:animate-row-fade-in [animation-delay:calc(var(--tile-i,0)*14ms)]`}
                 title={partner.title}
                 style={{ '--tile-i': idx } as React.CSSProperties}
               >
-                <img src={partner.src} alt={partner.alt} loading="lazy" />
+                <img src={partner.src} alt={partner.alt} className={logoTileImg} loading="lazy" />
               </div>
             );
           })}
@@ -73,7 +87,7 @@ export default function PartnersDirectory({ lang }: PartnersDirectoryProps) {
             <Button
               type="button"
               onClick={() => setMobileExpanded((prev) => !prev)}
-              className="ts-button ts-button--outline w-full"
+              className={`${btnOutline} w-full`}
             >
               <span>
                 {mobileExpanded

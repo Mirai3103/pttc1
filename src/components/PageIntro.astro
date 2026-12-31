@@ -14,7 +14,7 @@ const { lang, headingKey, crumbKey, subtitleKey } = Astro.props;
 const homeHref = getRoutePath('home', lang);
 ---
 
-<section class="page-intro">
+<section class="bg-shadow-ground text-shadow-ink px-side pt-[clamp(1rem,2svh,1.5rem)] pb-[clamp(1.15rem,2.2svh,1.65rem)] border-b border-white/10">
   <nav class="text-xs sm:text-sm text-steel-300 flex items-center gap-2 mb-3" aria-label="Breadcrumb">
     <a href={homeHref} class="text-steel-300 hover:text-white no-underline">
       {t(lang, 'breadcrumb_home')}
@@ -22,6 +22,12 @@ const homeHref = getRoutePath('home', lang);
     <span aria-hidden="true">/</span>
     <span class="text-white font-medium">{t(lang, crumbKey)}</span>
   </nav>
-  <h1 class="page-intro-title">{t(lang, headingKey)}</h1>
-  {subtitleKey && <p class="page-intro-sub">{t(lang, subtitleKey)}</p>}
+  <h1 class="m-0 font-sans font-semibold text-[clamp(1.35rem,2vw,1.875rem)] tracking-[-0.02em] leading-[1.2] text-white text-balance">
+    {t(lang, headingKey)}
+  </h1>
+  {subtitleKey && (
+    <p class="mt-2.5 mb-0 text-[clamp(0.95rem,1.1vw,1.05rem)] text-shadow-muted max-w-[62ch] leading-[1.55]">
+      {t(lang, subtitleKey)}
+    </p>
+  )}
 </section>

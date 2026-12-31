@@ -13,6 +13,14 @@ import {
 import { useHydratedRfqCategory, useHydratedRfqItems } from '../hooks/useRfqState';
 import { t, type I18nKey } from '../data/i18n';
 import { getRoutePath } from '../data/routes';
+import {
+  bandPaper,
+  btnOutline,
+  btnPrimary,
+  fieldInput,
+  rfqChipBtn,
+  sectionHeading,
+} from '../styles/ui';
 
 interface ContactRfqSectionProps {
   lang: Lang;
@@ -133,11 +141,11 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
   };
 
   return (
-    <section className="ts-band ts-band--paper" id="lien-he" aria-labelledby="heading-contact">
+    <section className={bandPaper} id="lien-he" aria-labelledby="heading-contact">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         {/* Form FIRST (7 cols on desktop, top on mobile) */}
-        <div className="lg:col-span-7 bg-white border border-steel-200 p-6 sm:p-8">
-          <h2 className="ts-heading" id="heading-contact">
+        <div className="lg:col-span-7 bg-surface border border-steel-200 p-6 sm:p-8">
+          <h2 className={sectionHeading} id="heading-contact">
             {t(lang, 'rfq_h2')}
           </h2>
           <p className="mt-2.5 text-sm sm:text-[0.95rem] text-steel-600 leading-relaxed">
@@ -156,7 +164,7 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="field-input"
+                  className={fieldInput}
                   placeholder={t(lang, 'f_name_ph')}
                 />
               </Field.Root>
@@ -171,7 +179,7 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
                   required
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
-                  className="field-input"
+                  className={fieldInput}
                   placeholder={t(lang, 'f_company_ph')}
                 />
               </Field.Root>
@@ -188,7 +196,7 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="field-input tabular"
+                  className={`${fieldInput} tabular-nums`}
                   placeholder={t(lang, 'f_phone_ph')}
                 />
               </Field.Root>
@@ -202,7 +210,7 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="field-input"
+                  className={fieldInput}
                   placeholder={t(lang, 'f_email_ph')}
                 />
               </Field.Root>
@@ -222,7 +230,7 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
                   </Select.Label>
                   <Select.Trigger
                     id="rfq-group"
-                    className="field-input flex items-center justify-between gap-2 text-left cursor-pointer"
+                    className={`${fieldInput} flex items-center justify-between gap-2 text-left cursor-pointer`}
                   >
                     <Select.Value className="truncate" />
                     <Select.Icon className="shrink-0 text-steel-600">
@@ -239,7 +247,7 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
                   </Select.Trigger>
                   <Select.Portal>
                     <Select.Positioner className="outline-none z-50" sideOffset={4}>
-                      <Select.Popup className="select-popup">
+                      <Select.Popup className="min-w-[var(--anchor-width)] origin-[var(--transform-origin)] bg-surface border-[1.5px] border-control-border rounded-[2px] text-ink shadow-select transition-[opacity,transform] duration-140 data-[starting-style]:opacity-0 data-[starting-style]:scale-[0.98] data-[ending-style]:opacity-0 data-[ending-style]:scale-[0.98]">
                         <Select.List className="py-1 overflow-y-auto max-h-[var(--available-height)]">
                           {selectItems.map((item) => (
                             <Select.Item
@@ -269,7 +277,7 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
                   type="text"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  className="field-input"
+                  className={fieldInput}
                   placeholder={t(lang, 'f_location_ph')}
                 />
               </Field.Root>
@@ -307,7 +315,7 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
                     <Button
                       key={item}
                       type="button"
-                      className="rfq-chip-btn"
+                      className={rfqChipBtn}
                       aria-label={`${removeVerb} ${item}`}
                       onClick={() => removeRfqItem(item)}
                     >
@@ -326,7 +334,7 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
                 rows={4}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="field-input py-3"
+                className={`${fieldInput} py-3`}
                 placeholder={t(lang, 'f_items_ph')}
               />
             </Field.Root>
@@ -338,11 +346,11 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
             )}
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Button type="submit" className="ts-button">
+              <Button type="submit" className={btnPrimary}>
                 <span>{t(lang, 'f_submit')}</span>
               </Button>
-              <a href="tel:+84974609103" className="ts-button ts-button--outline">
-                <span className="tabular">{t(lang, 'f_call')}</span>
+              <a href="tel:+84974609103" className={btnOutline}>
+                <span className="tabular-nums">{t(lang, 'f_call')}</span>
               </a>
             </div>
           </Form>
@@ -360,15 +368,15 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
               </div>
               <pre
                 id="rfq-draft-preview"
-                className="m-0 p-3.5 bg-white border border-steel-200 text-xs sm:text-sm text-steel-800 whitespace-pre-wrap font-sans leading-relaxed"
+                className="m-0 p-3.5 bg-surface border border-steel-200 text-xs sm:text-sm text-steel-800 whitespace-pre-wrap font-sans leading-relaxed"
               >
                 {draftText}
               </pre>
               <div className="flex flex-wrap items-center gap-3">
-                <a id="rfq-mailto-btn" href={mailtoHref} className="ts-button">
+                <a id="rfq-mailto-btn" href={mailtoHref} className={btnPrimary}>
                   <span>{t(lang, 'draft_email')}</span>
                 </a>
-                <Button type="button" id="rfq-copy-btn" onClick={handleCopy} className="ts-button ts-button--outline">
+                <Button type="button" id="rfq-copy-btn" onClick={handleCopy} className={btnOutline}>
                   <span>{t(lang, 'draft_copy')}</span>
                 </Button>
                 {copyStatus && (
@@ -381,13 +389,13 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
           )}
         </div>
 
-        {/* Direct verified contacts (5 cols on desktop, below form on mobile — NO warehouse list repetition) */}
-        <aside className="lg:col-span-5 bg-white border border-steel-200 p-6 sm:p-7 space-y-5 text-sm">
+        {/* Direct verified contacts (5 cols on desktop, below form on mobile) */}
+        <aside className="lg:col-span-5 bg-surface border border-steel-200 p-6 sm:p-7 space-y-5 text-sm">
           <h3 className="text-base font-semibold text-steel-950 m-0">{t(lang, 'contact_dir_title')}</h3>
           <dl className="m-0 divide-y divide-steel-200">
             <div className="pb-3.5">
               <dt className="text-steel-500">{t(lang, 'c_sales_k')}</dt>
-              <dd className="m-0 mt-1 text-base font-semibold tabular">
+              <dd className="m-0 mt-1 text-base font-semibold tabular-nums">
                 <a href="tel:+84974609103" className="text-pttc hover:underline whitespace-nowrap">
                   {t(lang, 'phone_sales_num')}
                 </a>{' '}
@@ -404,7 +412,7 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
             </div>
             <div className="py-3.5">
               <dt className="text-steel-500">{t(lang, 'c_office_k')}</dt>
-              <dd className="m-0 mt-1 font-semibold tabular">
+              <dd className="m-0 mt-1 font-semibold tabular-nums">
                 <a href="tel:+842553719179" className="text-steel-950 hover:text-pttc whitespace-nowrap">
                   {t(lang, 'phone_office_1')}
                 </a>{' '}
@@ -420,7 +428,7 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
             </div>
             <div className="pt-3.5">
               <dt className="text-steel-500">{t(lang, 'c_hours_k')}</dt>
-              <dd className="m-0 mt-1 text-steel-800 tabular">{t(lang, 'c_hours_v')}</dd>
+              <dd className="m-0 mt-1 text-steel-800 tabular-nums">{t(lang, 'c_hours_v')}</dd>
             </div>
           </dl>
 

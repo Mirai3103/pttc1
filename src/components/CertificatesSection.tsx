@@ -5,6 +5,7 @@ import { Dialog } from '@base-ui/react/dialog';
 import { t } from '../data/i18n';
 import { CERT_IMAGES, type CertImageItem } from '../data/certificates';
 import type { Lang } from '../stores/siteStore';
+import { bandPaper, sectionHeading } from '../styles/ui';
 
 interface CertificatesSectionProps {
   lang: Lang;
@@ -19,17 +20,17 @@ export default function CertificatesSection({ lang }: CertificatesSectionProps) 
   const modalTitle = activeCert ? (lang === 'vi' ? activeCert.titleVi : activeCert.titleEn) : '';
 
   return (
-    <section className="ts-band ts-band--paper" id="chung-chi-nang-luc" aria-labelledby="heading-certs">
-      <h2 className="ts-heading" id="heading-certs">
+    <section className={bandPaper} id="chung-chi-nang-luc" aria-labelledby="heading-certs">
+      <h2 className={sectionHeading} id="heading-certs">
         {t(lang, 'cert_h2')}
       </h2>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 mt-7 items-start">
         {/* Credentials table + collapsible legal history */}
-        <div className="lg:col-span-7 bg-white border border-steel-200">
+        <div className="lg:col-span-7 bg-surface border border-steel-200">
           <div className="px-5 sm:px-6 py-4 border-b border-steel-200 flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-base font-semibold text-steel-950 m-0">{t(lang, 'cert_table_title')}</h3>
-            <span className="text-xs text-steel-500 tabular whitespace-nowrap shrink-0">
+            <span className="text-xs text-steel-500 tabular-nums whitespace-nowrap shrink-0">
               {t(lang, 'tax_code_lbl')}
             </span>
           </div>
@@ -80,7 +81,7 @@ export default function CertificatesSection({ lang }: CertificatesSectionProps) 
           <Button
             type="button"
             id="cert-iso-btn"
-            className="block w-full text-left p-0 border border-steel-200 bg-white cursor-pointer group focus-visible:outline-2 focus-visible:outline-pttc"
+            className="block w-full text-left p-0 border border-steel-200 bg-surface cursor-pointer group focus-visible:outline-2 focus-visible:outline-pttc"
             onClick={() => setActiveCert(featuredCert)}
           >
             <img
@@ -102,7 +103,7 @@ export default function CertificatesSection({ lang }: CertificatesSectionProps) 
               <Button
                 key={cert.id}
                 type="button"
-                className="block w-full text-left p-0 border border-steel-200 bg-white cursor-pointer group focus-visible:outline-2 focus-visible:outline-pttc"
+                className="block w-full text-left p-0 border border-steel-200 bg-surface cursor-pointer group focus-visible:outline-2 focus-visible:outline-pttc"
                 onClick={() => setActiveCert(cert)}
               >
                 <img
@@ -130,8 +131,8 @@ export default function CertificatesSection({ lang }: CertificatesSectionProps) 
         }}
       >
         <Dialog.Portal>
-          <Dialog.Backdrop className="cert-modal-backdrop" />
-          <Dialog.Popup className="cert-modal-popup">
+          <Dialog.Backdrop className="fixed inset-0 z-90 bg-steel-950/82 transition-opacity duration-220 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0" />
+          <Dialog.Popup className="fixed top-1/2 left-1/2 z-91 -translate-x-1/2 -translate-y-1/2 w-[min(94vw,1080px)] max-h-[92vh] overflow-auto p-0 border-0 bg-shadow-ground text-surface shadow-modal transition-[opacity,transform] duration-240 ease-editorial data-[starting-style]:opacity-0 data-[starting-style]:translate-y-[calc(-50%+10px)] data-[starting-style]:scale-[0.97] data-[ending-style]:opacity-0 data-[ending-style]:translate-y-[calc(-50%+10px)] data-[ending-style]:scale-[0.97]">
             <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-white/15">
               <Dialog.Title className="m-0 text-sm sm:text-base font-medium text-white">
                 {modalTitle}
@@ -140,7 +141,7 @@ export default function CertificatesSection({ lang }: CertificatesSectionProps) 
                 {t(lang, 'modal_close')}
               </Dialog.Close>
             </div>
-            <div className="p-4 sm:p-6 bg-[#0B1016] flex items-center justify-center">
+            <div className="p-4 sm:p-6 bg-shadow-deep flex items-center justify-center">
               {activeCert && (
                 <img
                   src={activeCert.src}

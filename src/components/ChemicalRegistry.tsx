@@ -9,6 +9,16 @@ import { useHydratedRfqItems } from '../hooks/useRfqState';
 import { t } from '../data/i18n';
 import { CHEMICAL_CATEGORIES, CHEMICAL_MAP, type ChemicalGroupId } from '../data/chemicals';
 import { getRoutePath } from '../data/routes';
+import {
+  bandSurface,
+  btnPrimary,
+  fieldInput,
+  mediaSwap,
+  rfqChipBtn,
+  rfqPickBtn,
+  tabBtn,
+  tabRail,
+} from '../styles/ui';
 
 interface ChemicalRegistryProps {
   lang: Lang;
@@ -54,7 +64,7 @@ export default function ChemicalRegistry({ lang }: ChemicalRegistryProps) {
   };
 
   return (
-    <section className="ts-band ts-band--surface" id="danh-muc-hoa-chat" aria-label={t(lang, 'nav_chem')}>
+    <section className={bandSurface} id="danh-muc-hoa-chat" aria-label={t(lang, 'nav_chem')}>
       {/* Top toolbar: search + concise buyer COA/packaging line */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
         <div className="lg:col-span-6">
@@ -68,7 +78,7 @@ export default function ChemicalRegistry({ lang }: ChemicalRegistryProps) {
             <Input
               type="search"
               id="chem-search"
-              className="field-input"
+              className={fieldInput}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t(lang, 'chem_search_ph')}
@@ -84,9 +94,9 @@ export default function ChemicalRegistry({ lang }: ChemicalRegistryProps) {
 
       {/* Base UI Tabs for the 5 Chemical Categories */}
       <Tabs.Root value={activeTab} onValueChange={handleTabChange}>
-        <Tabs.List className="tab-rail mt-6" aria-label={lang === 'vi' ? 'Nhóm sản phẩm hóa chất' : 'Chemical groups'}>
+        <Tabs.List className={`${tabRail} mt-6`} aria-label={lang === 'vi' ? 'Nhóm sản phẩm hóa chất' : 'Chemical groups'}>
           {CHEMICAL_CATEGORIES.map((cat) => (
-            <Tabs.Tab key={cat.id} value={cat.id} className="tab-btn">
+            <Tabs.Tab key={cat.id} value={cat.id} className={tabBtn}>
               {t(lang, cat.tabKey)}
             </Tabs.Tab>
           ))}
@@ -102,7 +112,7 @@ export default function ChemicalRegistry({ lang }: ChemicalRegistryProps) {
               <span id="chem-category-summary" className="font-medium text-steel-950">
                 {summaryText}
               </span>
-              <span id="chem-count-readout" className="tabular text-steel-600">
+              <span id="chem-count-readout" className="tabular-nums text-steel-600">
                 {countText}
               </span>
             </div>
@@ -125,7 +135,7 @@ export default function ChemicalRegistry({ lang }: ChemicalRegistryProps) {
                   return (
                     <div
                       key={`${item.group}-${item.name}-${trimmedQuery}`}
-                      className="chem-row"
+                      className="grid grid-cols-1 min-[681px]:grid-cols-[minmax(0,1.35fr)_minmax(0,1.6fr)_auto] gap-2 min-[681px]:gap-x-5 min-[681px]:gap-y-3 items-center py-[0.85rem] border-b border-steel-150 in-[.has-motion]:animate-row-fade-in [animation-delay:calc(var(--row-i,0)*24ms)]"
                       style={{ '--row-i': idx } as React.CSSProperties}
                     >
                       <div className="font-medium text-steel-950 text-[0.95rem]">{item.name}</div>
@@ -134,7 +144,7 @@ export default function ChemicalRegistry({ lang }: ChemicalRegistryProps) {
                         <Toggle
                           pressed={picked}
                           onPressedChange={() => toggleRfqItem(item.name)}
-                          className="rfq-pick-btn"
+                          className={rfqPickBtn}
                         >
                           {btnText}
                         </Toggle>
@@ -151,7 +161,7 @@ export default function ChemicalRegistry({ lang }: ChemicalRegistryProps) {
             <div className="p-5 bg-steel-50 border border-steel-200 flex flex-col gap-3">
               <div className="flex items-center justify-between text-sm">
                 <span className="font-semibold text-steel-950">{t(lang, 'rfq_basket_title')}</span>
-                <span id="basket-count-text" className="tabular font-semibold text-signal">
+                <span id="basket-count-text" className="tabular-nums font-semibold text-signal">
                   {selectedItems.length}
                 </span>
               </div>
@@ -163,7 +173,7 @@ export default function ChemicalRegistry({ lang }: ChemicalRegistryProps) {
                     <Button
                       key={name}
                       type="button"
-                      className="rfq-chip-btn"
+                      className={rfqChipBtn}
                       aria-label={`${removeVerb} ${name}`}
                       onClick={() => removeRfqItem(name)}
                     >
@@ -175,7 +185,7 @@ export default function ChemicalRegistry({ lang }: ChemicalRegistryProps) {
                   ))
                 )}
               </div>
-              <a href={contactHref} className="ts-button w-full mt-1">
+              <a href={contactHref} className={`${btnPrimary} w-full mt-1`}>
                 <span>{t(lang, 'rfq_go_quote')}</span>
               </a>
             </div>
@@ -185,7 +195,7 @@ export default function ChemicalRegistry({ lang }: ChemicalRegistryProps) {
                 id="chem-preview-img"
                 src={activeCategory.img}
                 alt={summaryText}
-                className="w-full h-auto block object-cover aspect-[16/10] max-h-[260px] media-swap"
+                className={`w-full h-auto block object-cover aspect-[16/10] max-h-[260px] ${mediaSwap}`}
                 width={1600}
                 height={1064}
                 loading="lazy"

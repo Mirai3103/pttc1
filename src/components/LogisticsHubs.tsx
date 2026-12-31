@@ -3,10 +3,14 @@ import { Tabs } from '@base-ui/react/tabs';
 import { t } from '../data/i18n';
 import { WAREHOUSE_HUBS, type HubId } from '../data/hubs';
 import type { Lang } from '../stores/siteStore';
+import { bandSurface, mediaSwap, sectionHeading, sectionLead } from '../styles/ui';
 
 interface LogisticsHubsProps {
   lang: Lang;
 }
+
+const corridorNodeRingBase =
+  'fill-pttc transition-[r,opacity] duration-300 ease-editorial';
 
 export default function LogisticsHubs({ lang }: LogisticsHubsProps) {
   const [activeHubId, setActiveHubId] = React.useState<HubId>('dongdinh');
@@ -20,29 +24,32 @@ export default function LogisticsHubs({ lang }: LogisticsHubsProps) {
   };
 
   return (
-    <section className="ts-band ts-band--surface" id="kho-bai-logistics" aria-labelledby="heading-logistics">
+    <section className={bandSurface} id="kho-bai-logistics" aria-labelledby="heading-logistics">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <h2 className="ts-heading" id="heading-logistics">
+        <h2 className={sectionHeading} id="heading-logistics">
           {t(lang, 'log_h2')}
         </h2>
-        <p className="ts-lead text-[0.98rem]">{t(lang, 'log_lead')}</p>
+        <p className={`${sectionLead} text-[0.98rem]`}>{t(lang, 'log_lead')}</p>
       </div>
 
-      {/* Base UI Tabs for 3-Hub Logistics Switcher (3 repetitive bottom cards removed) */}
+      {/* Base UI Tabs for 3-Hub Logistics Switcher */}
       <Tabs.Root value={activeHubId} onValueChange={handleHubChange}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 mt-8 items-start">
           <div className="lg:col-span-5 space-y-3">
-            <Tabs.List className="space-y-3 flex flex-col" aria-label={lang === 'vi' ? 'Hệ thống kho bãi PTTC JSC' : 'PTTC JSC warehouse hubs'}>
+            <Tabs.List
+              className="space-y-3 flex flex-col"
+              aria-label={lang === 'vi' ? 'Hệ thống kho bãi PTTC JSC' : 'PTTC JSC warehouse hubs'}
+            >
               {WAREHOUSE_HUBS.map((hub) => {
                 const isSelected = hub.id === activeHubId;
                 return (
                   <Tabs.Tab
                     key={hub.id}
                     value={hub.id}
-                    className={`hub-btn w-full text-left p-4 sm:p-5 border rounded-[2px] cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-pttc ${
+                    className={`w-full text-left p-4 sm:p-5 border rounded-[2px] cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-pttc ${
                       isSelected
                         ? 'border-pttc bg-pttc-light/45'
-                        : 'border-steel-200 bg-white hover:border-steel-300'
+                        : 'border-steel-200 bg-surface hover:border-steel-300'
                     }`}
                   >
                     <div className="flex items-baseline justify-between gap-2">
@@ -68,15 +75,14 @@ export default function LogisticsHubs({ lang }: LogisticsHubsProps) {
                 role="img"
                 aria-label="Sơ đồ tuyến vận chuyển PTTC JSC kết nối Kho Đồng Dinh, KCN Tịnh Phong, Lọc dầu Bình Sơn và Kho Thanh Hóa"
               >
-                <line x1="36" y1="36" x2="424" y2="36" stroke="#B7C4D3" strokeWidth="2" />
+                <line x1="36" y1="36" x2="424" y2="36" className="stroke-track" strokeWidth="2" />
                 <line
                   id="corridor-active-line"
-                  className="corridor-active-line"
+                  className="stroke-pttc transition-[x2] duration-[420ms] ease-editorial"
                   x1="36"
                   y1="36"
                   x2={activeHub.corridorX}
                   y2="36"
-                  stroke="#155B98"
                   strokeWidth="2.5"
                 />
 
@@ -85,14 +91,13 @@ export default function LogisticsHubs({ lang }: LogisticsHubsProps) {
                   cx="36"
                   cy="36"
                   r="14"
-                  fill="#155B98"
-                  className={`corridor-node-ring${activeHubId === 'dongdinh' ? ' is-active' : ''}`}
+                  className={`${corridorNodeRingBase} ${activeHubId === 'dongdinh' ? 'opacity-25' : 'opacity-0'}`}
                 />
-                <circle cx="36" cy="36" r="6" fill="#155B98" />
-                <text x="36" y="62" textAnchor="middle" fill="#101720" fontSize="11" fontWeight="600" fontFamily="Be Vietnam Pro, sans-serif">
+                <circle cx="36" cy="36" r="6" className="fill-pttc" />
+                <text x="36" y="62" textAnchor="middle" className="fill-ink font-sans text-[11px] font-semibold">
                   {t(lang, 'svg_s1_t')}
                 </text>
-                <text x="36" y="78" textAnchor="middle" fill="#526274" fontSize="10" fontFamily="Be Vietnam Pro, sans-serif">
+                <text x="36" y="78" textAnchor="middle" className="fill-steel-500 font-sans text-[10px]">
                   {t(lang, 'svg_s1_s')}
                 </text>
 
@@ -101,23 +106,22 @@ export default function LogisticsHubs({ lang }: LogisticsHubsProps) {
                   cx="155"
                   cy="36"
                   r="14"
-                  fill="#155B98"
-                  className={`corridor-node-ring${activeHubId === 'tinhphong' ? ' is-active' : ''}`}
+                  className={`${corridorNodeRingBase} ${activeHubId === 'tinhphong' ? 'opacity-25' : 'opacity-0'}`}
                 />
-                <circle cx="155" cy="36" r="6" fill="#155B98" />
-                <text x="155" y="62" textAnchor="middle" fill="#101720" fontSize="11" fontWeight="600" fontFamily="Be Vietnam Pro, sans-serif">
+                <circle cx="155" cy="36" r="6" className="fill-pttc" />
+                <text x="155" y="62" textAnchor="middle" className="fill-ink font-sans text-[11px] font-semibold">
                   {t(lang, 'svg_s2_t')}
                 </text>
-                <text x="155" y="78" textAnchor="middle" fill="#526274" fontSize="10" fontFamily="Be Vietnam Pro, sans-serif">
+                <text x="155" y="78" textAnchor="middle" className="fill-steel-500 font-sans text-[10px]">
                   {t(lang, 'svg_s2_s')}
                 </text>
 
                 {/* Stop 3 */}
-                <circle cx="285" cy="36" r="6" fill="#C28A0A" />
-                <text x="285" y="62" textAnchor="middle" fill="#101720" fontSize="11" fontWeight="600" fontFamily="Be Vietnam Pro, sans-serif">
+                <circle cx="285" cy="36" r="6" className="fill-sulfur" />
+                <text x="285" y="62" textAnchor="middle" className="fill-ink font-sans text-[11px] font-semibold">
                   {t(lang, 'svg_s3_t')}
                 </text>
-                <text x="285" y="78" textAnchor="middle" fill="#6B4C03" fontSize="10" fontFamily="Be Vietnam Pro, sans-serif">
+                <text x="285" y="78" textAnchor="middle" className="fill-sulfur-ink font-sans text-[10px]">
                   {t(lang, 'svg_s3_s')}
                 </text>
 
@@ -126,14 +130,13 @@ export default function LogisticsHubs({ lang }: LogisticsHubsProps) {
                   cx="424"
                   cy="36"
                   r="14"
-                  fill="#155B98"
-                  className={`corridor-node-ring${activeHubId === 'thanhhoa' ? ' is-active' : ''}`}
+                  className={`${corridorNodeRingBase} ${activeHubId === 'thanhhoa' ? 'opacity-25' : 'opacity-0'}`}
                 />
-                <circle cx="424" cy="36" r="6" fill="#155B98" />
-                <text x="424" y="62" textAnchor="middle" fill="#101720" fontSize="11" fontWeight="600" fontFamily="Be Vietnam Pro, sans-serif">
+                <circle cx="424" cy="36" r="6" className="fill-pttc" />
+                <text x="424" y="62" textAnchor="middle" className="fill-ink font-sans text-[11px] font-semibold">
                   {t(lang, 'svg_s4_t')}
                 </text>
-                <text x="424" y="78" textAnchor="middle" fill="#526274" fontSize="10" fontFamily="Be Vietnam Pro, sans-serif">
+                <text x="424" y="78" textAnchor="middle" className="fill-steel-500 font-sans text-[10px]">
                   {t(lang, 'svg_s4_s')}
                 </text>
               </svg>
@@ -147,13 +150,13 @@ export default function LogisticsHubs({ lang }: LogisticsHubsProps) {
                 id="hub-photo"
                 src={activeHub.img}
                 alt={activeHub.alt}
-                className="w-full h-auto block object-cover aspect-[16/10] max-h-[420px] media-swap"
+                className={`w-full h-auto block object-cover aspect-[16/10] max-h-[420px] ${mediaSwap}`}
                 width={1600}
                 height={1200}
               />
               <figcaption
                 id="hub-caption"
-                className="p-4 bg-white border-t border-steel-200 text-sm text-steel-700"
+                className="p-4 bg-surface border-t border-steel-200 text-sm text-steel-700"
               >
                 {lang === 'vi' ? activeHub.viCaption : activeHub.enCaption}
               </figcaption>
