@@ -460,11 +460,35 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
             </div>
             <div className="py-3.5">
               <dt className="text-steel-500">{t(lang, 'c_hq_k')}</dt>
-              <dd className="m-0 mt-1 text-steel-950 font-medium">{t(lang, 'c_hq_v')}</dd>
+              <dd className="m-0 mt-1 font-medium">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=L%C3%B4%20E5.10%20Ng%E1%BB%8Dc%20B%E1%BA%A3o%20Vi%C3%AAn%2C%20P.%20Ngh%C4%A9a%20L%E1%BB%99%2C%20TP.%20Qu%E1%BA%A3ng%20Ng%C3%A3i"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-steel-950 hover:text-pttc hover:underline"
+                  title={lang === 'vi' ? 'Mở trên Google Maps' : 'Open in Google Maps'}
+                >
+                  {t(lang, 'c_hq_v')} <span aria-hidden="true">↗</span>
+                </a>
+              </dd>
             </div>
-            <div className="pt-3.5">
+            <div className="py-3.5">
               <dt className="text-steel-500">{t(lang, 'c_hours_k')}</dt>
               <dd className="m-0 mt-1 text-steel-800 tabular-nums">{t(lang, 'c_hours_v')}</dd>
+            </div>
+            <div className="pt-3.5">
+              <dt className="text-steel-500">{t(lang, 'c_fb_k')}</dt>
+              <dd className="m-0 mt-1 font-medium">
+                <a
+                  href="https://www.facebook.com/people/Viet-Nam-Petrochemical-Technology-JSC/100063621908124/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-pttc hover:underline"
+                >
+                  <span>{t(lang, 'c_fb_v')}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </dd>
             </div>
           </dl>
 

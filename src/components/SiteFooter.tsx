@@ -14,7 +14,6 @@ const footerLinkClass =
 
 export default function SiteFooter({ lang, currentPage }: SiteFooterProps) {
   const homeHref = getRoutePath('home', lang);
-  const contactHref = getRoutePath('contact', lang);
 
   return (
     <footer className="bg-steel-950 text-shadow-body px-side py-12 border-t border-white/10">
@@ -31,15 +30,6 @@ export default function SiteFooter({ lang, currentPage }: SiteFooterProps) {
 
         <div className="md:col-span-3 space-y-1 text-sm">
           <div className="font-semibold text-white mb-2">{t(lang, 'ft_nav')}</div>
-          <div>
-            <a
-              href={homeHref}
-              aria-current={currentPage === 'home' ? 'page' : undefined}
-              className={footerLinkClass}
-            >
-              {t(lang, 'nav_home')}
-            </a>
-          </div>
           {NAV_LINKS.map((link) => (
             <div key={link.page}>
               <a
@@ -47,24 +37,25 @@ export default function SiteFooter({ lang, currentPage }: SiteFooterProps) {
                 aria-current={currentPage === link.page ? 'page' : undefined}
                 className={footerLinkClass}
               >
-                {t(lang, link.labelKey)}
+                {link.page === 'contact' ? t(lang, 'nav_contact') : t(lang, link.labelKey)}
               </a>
             </div>
           ))}
-          <div>
-            <a
-              href={contactHref}
-              aria-current={currentPage === 'contact' ? 'page' : undefined}
-              className={footerLinkClass}
-            >
-              {t(lang, 'nav_contact')}
-            </a>
-          </div>
         </div>
 
         <div className="md:col-span-4 space-y-2.5 text-sm">
           <div className="font-semibold text-white mb-3">{t(lang, 'ft_contact')}</div>
-          <p className="m-0 text-shadow-body">{t(lang, 'c_hq_v')}</p>
+          <p className="m-0 text-shadow-body">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=L%C3%B4%20E5.10%20Ng%E1%BB%8Dc%20B%E1%BA%A3o%20Vi%C3%AAn%2C%20P.%20Ngh%C4%A9a%20L%E1%BB%99%2C%20TP.%20Qu%E1%BA%A3ng%20Ng%C3%A3i"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-shadow-body hover:text-white hover:underline"
+              title={lang === 'vi' ? 'Mở trên Google Maps' : 'Open in Google Maps'}
+            >
+              {t(lang, 'c_hq_v')} <span aria-hidden="true">↗</span>
+            </a>
+          </p>
           <p className="m-0 tabular-nums text-shadow-body">
             <span>{t(lang, 'ft_hotline_lbl')}</span>{' '}
             <a href="tel:+84974609103" className="text-white hover:underline whitespace-nowrap">
@@ -79,6 +70,17 @@ export default function SiteFooter({ lang, currentPage }: SiteFooterProps) {
             Email:{' '}
             <a href="mailto:admin@pttc.com.vn" className="text-white hover:underline">
               admin@pttc.com.vn
+            </a>
+          </p>
+          <p className="m-0 text-shadow-body">
+            Facebook:{' '}
+            <a
+              href="https://www.facebook.com/people/Viet-Nam-Petrochemical-Technology-JSC/100063621908124/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white hover:underline"
+            >
+              {t(lang, 'c_fb_v')} ↗
             </a>
           </p>
           <p className="m-0 text-xs text-shadow-legal pt-1">{t(lang, 'ft_hours')}</p>

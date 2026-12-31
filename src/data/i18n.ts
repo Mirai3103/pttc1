@@ -20,6 +20,7 @@ export const I18N = {
     nav_services: 'Vật tư & Dịch vụ',
     nav_capabilities: 'Năng lực',
     nav_contact: 'Báo giá & Liên hệ',
+    nav_contact_short: 'Liên hệ',
     cta_primary: 'Yêu cầu báo giá',
 
     // Hero proof strip (tight, zero fluff)
@@ -200,6 +201,8 @@ export const I18N = {
     c_office_k: 'Văn phòng',
     c_hours_k: 'Giờ làm việc',
     c_hours_v: 'Thứ 2 – Thứ 6: 07:30 – 17:00',
+    c_fb_k: 'Fanpage Facebook',
+    c_fb_v: 'Viet Nam Petrochemical Technology JSC',
     c_wh_link: 'Xem hệ thống 3 kho Quảng Ngãi & Thanh Hóa →',
     rfq_h2: 'Gửi yêu cầu báo giá.',
     rfq_desc:
@@ -264,6 +267,7 @@ export const I18N = {
     nav_services: 'Equipment & Services',
     nav_capabilities: 'Capabilities',
     nav_contact: 'Quote & Contact',
+    nav_contact_short: 'Contact',
     cta_primary: 'Request a quote',
 
     // Hero proof strip
@@ -444,6 +448,8 @@ export const I18N = {
     c_office_k: 'Office',
     c_hours_k: 'Working hours',
     c_hours_v: 'Mon – Fri: 07:30 – 17:00 (ICT)',
+    c_fb_k: 'Facebook page',
+    c_fb_v: 'Viet Nam Petrochemical Technology JSC',
     c_wh_link: 'View our 3 warehouses in Quang Ngai & Thanh Hoa →',
     rfq_h2: 'Request a quote.',
     rfq_desc:

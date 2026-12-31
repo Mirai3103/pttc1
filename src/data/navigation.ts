@@ -7,8 +7,10 @@ export interface NavLinkItem {
 }
 
 export const NAV_LINKS: NavLinkItem[] = [
+  { page: 'home', labelKey: 'nav_home' },
   { page: 'sulfur', labelKey: 'nav_sulfur' },
   { page: 'chemicals', labelKey: 'nav_chem' },
   { page: 'services', labelKey: 'nav_services' },
   { page: 'capabilities', labelKey: 'nav_capabilities' },
+  { page: 'contact', labelKey: 'nav_contact_short' },
 ];

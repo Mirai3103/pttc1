@@ -127,14 +127,14 @@ export default function SiteHeader({ lang, currentPage }: SiteHeaderProps) {
         }`}
       >
         <Collapsible.Root open={menuOpen} onOpenChange={setMenuOpen}>
-          <div className="py-[0.55rem] px-side flex items-center justify-between gap-2 sm:gap-4 min-h-16">
+          <div className="py-[0.55rem] px-side flex items-center justify-between gap-2 xl:gap-4 min-h-16">
             <a
               href={homeHref}
               rel="home"
               className="inline-flex items-center gap-3 no-underline text-steel-950 min-h-[44px] shrink-0"
               aria-label={`PTTC JSC — ${t(lang, 'nav_home')}`}
             >
-              <PttcLogo className="h-7 sm:h-8 w-auto block shrink-0" />
+              <PttcLogo className="h-7 xl:h-8 w-auto block shrink-0" />
               <span className="hidden 2xl:inline text-sm text-steel-600 font-normal whitespace-nowrap">
                 {t(lang, 'brand_short')}
               </span>
@@ -142,7 +142,7 @@ export default function SiteHeader({ lang, currentPage }: SiteHeaderProps) {
 
             {/* Desktop Navigation (>= 1024px) */}
             <nav
-              className="hidden lg:flex items-center gap-5 xl:gap-7 shrink-0"
+              className="hidden lg:flex items-center gap-3.5 xl:gap-6 shrink-0"
               aria-label={lang === 'vi' ? 'Điều hướng chính' : 'Primary navigation'}
             >
               {NAV_LINKS.map((link) => {
@@ -152,7 +152,7 @@ export default function SiteHeader({ lang, currentPage }: SiteHeaderProps) {
                     key={link.page}
                     href={getRoutePath(link.page, lang)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`relative inline-flex items-center min-h-[44px] px-[0.15rem] whitespace-nowrap no-underline text-[0.9375rem] transition-colors duration-180 after:content-[''] after:absolute after:inset-x-0 after:bottom-1.5 after:h-0.5 after:bg-pttc after:origin-left after:transition-transform after:duration-240 after:ease-editorial focus-visible:outline-2 focus-visible:outline-pttc focus-visible:outline-offset-2 focus-visible:rounded-[2px] ${
+                    className={`relative inline-flex items-center min-h-[44px] px-[0.1rem] whitespace-nowrap no-underline text-[0.84rem] xl:text-[0.9375rem] transition-colors duration-180 after:content-[''] after:absolute after:inset-x-0 after:bottom-1.5 after:h-0.5 after:bg-pttc after:origin-left after:transition-transform after:duration-240 after:ease-editorial focus-visible:outline-2 focus-visible:outline-pttc focus-visible:outline-offset-2 focus-visible:rounded-[2px] ${
                       isActive
                         ? 'text-pttc font-semibold after:scale-x-100'
                         : 'text-steel-700 font-medium hover:text-pttc after:scale-x-0'
@@ -220,14 +220,6 @@ export default function SiteHeader({ lang, currentPage }: SiteHeaderProps) {
               className="pt-3 px-side pb-5"
               aria-label={lang === 'vi' ? 'Menu di động' : 'Mobile navigation'}
             >
-              <a
-                href={homeHref}
-                aria-current={currentPage === 'home' ? 'page' : undefined}
-                className={drawerLinkClass}
-                onClick={() => setMenuOpen(false)}
-              >
-                {t(lang, 'nav_home')}
-              </a>
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.page}
