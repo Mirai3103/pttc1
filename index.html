@@ -7,9 +7,8 @@
   <meta name="description" content="Công ty Cổ phần Công nghệ Hóa dầu Việt Nam (PTTC JSC) — Thành lập năm 2014 tại Quảng Ngãi. Phân phối độc quyền Lưu huỳnh hạt BSR 99.5%, cung ứng hóa chất công nghệ, xúc tác, vật tư thiết bị, làm sạch công nghiệp và logistics chuẩn ISO 9001:2015 & ISO 14001:2015." />
   <link rel="icon" href="assets/logos/pttc-logo.png" type="image/png" />
 
-  <!-- Taste Skill 2.6 required typeface & menu assets (OFL.txt kept alongside font.css) -->
+  <!-- Taste Skill 2.6 typeface asset (OFL.txt kept alongside font.css) -->
   <link rel="stylesheet" href="font.css" />
-  <link rel="stylesheet" href="menu.css" />
 
   <!-- Native Vietnamese humanist geometric sans matching Figtree metrics -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -68,10 +67,11 @@
       --muted: #49586B;
       --shadow-ground: #111821;
       --shadow-ink: #F2F5F8;
-      --shadow-muted: #A9B6C5;
+      --shadow-muted: #B4C0CE;
       --brand: #155B98;
       --brand-dark: #0E4372;
       --signal: #BD3A12;
+      --signal-dark: #982C0B;
       --sulfur: #C28A0A;
       --rule: #D6DDE5;
       --side: clamp(min(1rem, 4vw), 4vw, 5.5rem);
@@ -106,15 +106,6 @@
       block-size: auto;
     }
 
-    .topbar-utilities a {
-      color: #DCE5EF;
-      text-decoration: none;
-    }
-    .topbar-utilities a:hover {
-      color: #FFFFFF;
-      text-decoration: underline;
-    }
-
     .tabular {
       font-variant-numeric: tabular-nums;
     }
@@ -138,114 +129,257 @@
     }
 
     /* ============================================================
-       OPENING: Taste Skill 2.6 "proofs" — deep steel shadow margin,
-       lifted active print with bases aligned, returning to light page
+       SINGLE TOP STICKY HEADER (Desktop >= 1024px inline, < 1024px drawer)
        ============================================================ */
-    .opening-shell {
-      background-color: var(--shadow-ground);
-      color: var(--shadow-ink);
-      position: relative;
-      display: flex;
-      flex-direction: column;
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+      transition: box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @media (min-width: 961px) {
-      .opening-shell {
-        min-block-size: 100svh;
-      }
+    .site-header.is-scrolled {
+      box-shadow: 0 8px 24px -16px rgba(16, 23, 32, 0.22);
     }
 
-    .opening-topbar {
+    .site-header-inner {
+      padding: 0.55rem var(--side);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem 1.5rem;
-      padding: clamp(0.65rem, 1.2svh, 1.1rem) var(--side);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      gap: 1rem;
+      min-height: 64px;
     }
 
-    .brand-lockup {
+    .scroll-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: transparent;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--brand) 0%, #1E75C2 70%, var(--signal) 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    .sticky-nav-link {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
+      min-height: 44px;
+      padding-inline: 0.15rem;
+      white-space: nowrap;
       text-decoration: none;
-      color: var(--shadow-ink);
-    }
-    .brand-mark-box {
-      background: #FFFFFF;
-      padding: 0.3rem 0.55rem;
-      border-radius: 2px;
-      display: inline-flex;
-      align-items: center;
-    }
-    .brand-mark-box img {
-      height: 26px;
-      width: auto;
-      display: block;
-    }
-    .brand-name-text {
+      color: #2E3D4F;
       font-size: 0.9375rem;
       font-weight: 500;
-      letter-spacing: -0.01em;
-      color: var(--shadow-ink);
-      line-height: 1.2;
+      transition: color 180ms ease;
     }
-
-    .topbar-utilities {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      font-size: 0.9375rem;
+    .sticky-nav-link:hover {
+      color: var(--brand);
+    }
+    .sticky-nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 6px;
+      height: 2px;
+      background: var(--brand);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sticky-nav-link.is-active {
+      color: var(--brand);
+      font-weight: 600;
+    }
+    .sticky-nav-link.is-active::after {
+      transform: scaleX(1);
+    }
+    .sticky-nav-link:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+      border-radius: 2px;
     }
 
     .lang-switch {
       display: inline-flex;
       align-items: center;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1.5px solid #8A94A3;
       border-radius: 2px;
       overflow: hidden;
+      background: #FFFFFF;
     }
     .lang-switch button {
       background: transparent;
       border: 0;
-      color: var(--shadow-muted);
-      padding: 0.38rem 0.7rem;
-      min-height: 36px;
+      color: #425264;
+      padding: 0 0.7rem;
+      min-height: 44px;
+      min-width: 44px;
+      font: inherit;
       font-size: 0.875rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       transition: background-color 160ms ease, color 160ms ease;
     }
     .lang-switch button[aria-pressed="true"] {
-      background: #FFFFFF;
-      color: var(--shadow-ground);
+      background: #111821;
+      color: #FFFFFF;
     }
     .lang-switch button:focus-visible {
-      outline: 2px solid #FFFFFF;
+      outline: 2px solid var(--brand);
       outline-offset: -2px;
     }
 
-    /* Proofs grid adapted faithfully from .taste-skill/start/proofs/opening.css */
+    .menu-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 0.85rem;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1.5px solid #8A94A3;
+      border-radius: 2px;
+      font: inherit;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+    @media (max-width: 359px) {
+      .menu-toggle-btn > span { display: none; }
+      .menu-toggle-btn { padding: 0; }
+    }
+    .menu-toggle-btn:hover {
+      border-color: var(--ink);
+      background: #F6F7F8;
+    }
+    .menu-toggle-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+    @media (min-width: 1024px) {
+      .menu-toggle-btn { display: none; }
+    }
+
+    .mobile-nav-drawer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--rule);
+      padding: 0.75rem var(--side) 1.25rem;
+      box-shadow: 0 16px 32px -12px rgba(16, 23, 32, 0.18);
+    }
+    .mobile-nav-drawer[hidden] {
+      display: none;
+    }
+    .mobile-nav-drawer a.drawer-link {
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #EEF1F4;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    .mobile-nav-drawer a.drawer-link:hover {
+      color: var(--brand);
+    }
+
+    /* ============================================================
+       OPENING: Deep Steel Shadow — Title + Offer + CTA ON TOP,
+       followed immediately by the 5-print proof strip (no empty void!)
+       ============================================================ */
+    .opening-shell {
+      background-color: var(--shadow-ground);
+      color: var(--shadow-ink);
+      position: relative;
+    }
+
     .ts-proofs {
       box-sizing: border-box;
       display: grid;
-      flex: 1;
       isolation: isolate;
       --space: var(--side);
-      padding: clamp(1rem, 2.2svh, 2.25rem) var(--space) clamp(1.25rem, 2.8svh, 2.75rem);
-      gap: clamp(0.9rem, 2svh, 1.85rem);
+      padding: clamp(1.5rem, 3.2svh, 2.75rem) var(--space) clamp(1.75rem, 3.6svh, 3rem);
+      gap: clamp(1.25rem, 2.6svh, 2.25rem);
       align-items: end;
-      grid-template-columns: 5.5fr 3.3fr 3.2fr;
-      grid-template-rows: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 6.2fr) minmax(0, 5.8fr);
       grid-template-areas:
-        "work work work"
-        "title context menu";
-      column-gap: clamp(1.5rem, 3vw, 3.75rem);
+        "title intro"
+        "work work";
+      column-gap: clamp(1.5rem, 3.5vw, 4rem);
     }
 
     .ts-proofs > * {
       margin: 0;
       min-inline-size: 0;
+    }
+
+    .ts-proofs > .title {
+      grid-area: title;
+      font-family: "Be Vietnam Pro", "Figtree", system-ui, sans-serif;
+      font-weight: 500;
+      font-size: clamp(1.6rem, min(3.3vw, 5.6svh), 3.35rem);
+      letter-spacing: -0.025em;
+      line-height: 1.09;
+      text-wrap: balance;
+      color: #FFFFFF;
+      align-self: end;
+      overflow-wrap: break-word;
+    }
+
+    .hero-intro {
+      grid-area: intro;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      align-self: end;
+    }
+
+    .hero-intro > .context {
+      margin: 0;
+      font-size: clamp(0.9375rem, 1.08vw, 1.0625rem);
+      max-inline-size: 52ch;
+      line-height: 1.55;
+      color: var(--shadow-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .hero-hotline {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: #DCE5EF;
+      font-size: 0.9375rem;
+      text-decoration: none;
+    }
+    .hero-hotline:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
     }
 
     .ts-proofs > .work {
@@ -254,13 +388,13 @@
       align-items: flex-end;
       justify-content: center;
       gap: clamp(0.6rem, 1.1vw, 1.1rem);
-      padding-bottom: 0.25rem;
       min-block-size: 0;
     }
 
     .proof-slot {
       flex: 1;
       min-inline-size: 0;
+      min-block-size: 44px;
       display: flex;
       flex-direction: column;
       align-items: stretch;
@@ -300,7 +434,7 @@
     }
     .proof-slot[aria-current="true"] .proof-frame {
       aspect-ratio: 16 / 10;
-      max-block-size: clamp(220px, 46svh, 430px);
+      max-block-size: clamp(220px, 48svh, 440px);
     }
 
     .proof-frame img {
@@ -323,7 +457,7 @@
       padding-top: 0.6rem;
       border-top: 2px solid rgba(255, 255, 255, 0.16);
       margin-top: 0.55rem;
-      min-height: 2.1rem;
+      min-height: 2rem;
     }
     .proof-slot:not([aria-current="true"]):hover .proof-caption-bar {
       border-top-color: rgba(255, 255, 255, 0.55);
@@ -351,86 +485,20 @@
       display: inline;
     }
 
-    .ts-proofs > .title {
-      grid-area: title;
-      font-family: "Be Vietnam Pro", "Figtree", system-ui, sans-serif;
-      font-weight: 500;
-      font-size: clamp(1.5rem, min(3vw, 5.2svh), 3.1rem);
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-      text-wrap: balance;
-      color: #FFFFFF;
-      align-self: end;
-      justify-self: start;
-      text-align: start;
-      overflow-wrap: break-word;
-    }
-
-    .ts-proofs > .context {
-      grid-area: context;
-      font-size: clamp(0.9rem, min(1.04vw, 2.05svh), 1.04rem);
-      max-inline-size: 40ch;
-      line-height: 1.5;
-      color: var(--shadow-muted);
-      align-self: end;
-    }
-
-    .ts-proofs > .menu-zone {
-      grid-area: menu;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: clamp(0.75rem, 1.5svh, 1.1rem);
-      align-self: end;
-    }
-
-    .ts-proofs nav.menu {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 0.5rem 1.25rem;
-      font-size: 1rem;
-      font-weight: 480;
-      line-height: 1.35;
-      color: #D9E2EC;
-    }
-
-    .ts-proofs nav.menu > [rel~="home"] {
-      font-size: 1rem;
-      font-weight: 600;
-      color: #FFFFFF;
-    }
-
     @media (max-width: 960px) {
       .ts-proofs {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto auto auto;
+        grid-template-columns: 1fr;
         grid-template-areas:
-          "work work"
-          "title title"
-          "context menu";
-        min-block-size: auto;
-      }
-      .ts-proofs > .menu-zone {
-        align-items: flex-start;
-      }
-      .ts-proofs nav.menu {
-        justify-content: flex-start;
+          "title"
+          "intro"
+          "work";
       }
     }
 
     @media (max-width: 760px) {
       .ts-proofs {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto auto auto auto;
-        grid-template-areas:
-          "work"
-          "title"
-          "context"
-          "menu";
-        padding-top: 1.25rem;
-        padding-bottom: 2.25rem;
+        padding-top: 1.35rem;
+        padding-bottom: 2rem;
       }
       .ts-proofs > .work {
         display: grid;
@@ -454,26 +522,16 @@
         margin-top: 0.35rem;
       }
       .ts-proofs > .title {
-        font-size: clamp(1.38rem, 6.2vw, 2.25rem);
-      }
-      .ts-proofs > .menu-zone {
-        width: 100%;
-        align-items: stretch;
-      }
-      .ts-proofs nav.menu {
-        justify-content: space-between;
-        width: 100%;
+        font-size: clamp(1.45rem, 6.2vw, 2.2rem);
       }
     }
 
     /* ============================================================
-       TASTE SKILL .ts-button (Splice — high-contrast industrial signal)
+       UNIFIED PRIMARY ACTION BUTTON (.ts-button — Signal Orange #BD3A12)
        ============================================================ */
     .ts-button {
       --ts-fill: #BD3A12;
       --ts-label: #FFFFFF;
-      --ts-hover-bg: #982C0B;
-      --ts-hover-fg: #FFFFFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -483,8 +541,8 @@
       box-sizing: border-box;
       max-inline-size: 100%;
       min-inline-size: 2.75rem;
-      min-block-size: 3rem;
-      padding: 0.78em 1.5em;
+      min-block-size: 46px;
+      padding: 0.7em 1.35em;
       appearance: none;
       border: 0;
       border-radius: 2px;
@@ -515,45 +573,33 @@
       outline-offset: 3px;
       box-shadow: 0 0 0 5px #101720;
     }
-    .ts-button--brand {
-      --ts-fill: #155B98;
-      --ts-label: #FFFFFF;
-    }
-    .ts-button--brand:hover {
-      background: #0E4372;
+    .ts-button--compact {
+      min-block-size: 44px;
+      padding: 0.55em 1.1em;
+      font-size: 0.9rem;
     }
     .ts-button--outline {
-      background: transparent;
+      background: #FFFFFF;
       color: var(--ink);
-      border: 1.5px solid #B5C1CE;
+      border: 1.5px solid #8A94A3;
     }
     .ts-button--outline:hover {
       background: var(--ink);
       color: #FFFFFF;
       border-color: var(--ink);
     }
-    .ts-button--outline-dark {
-      background: transparent;
-      color: #FFFFFF;
-      border: 1.5px solid rgba(255, 255, 255, 0.32);
-    }
-    .ts-button--outline-dark:hover {
-      background: #FFFFFF;
-      color: var(--shadow-ground);
-      border-color: #FFFFFF;
-    }
 
     /* ============================================================
-       STORY FLOW: Adapted from .taste-skill/story/proofs/body.css
+       STORY FLOW
        ============================================================ */
     .ts-flow {
-      padding-bottom: clamp(4rem, 8vw, 7rem);
+      padding-bottom: clamp(3.5rem, 7vw, 6rem);
     }
 
     .ts-band {
       padding-inline: var(--side);
       padding-block: clamp(2.5rem, 5.5svh, 4.75rem);
-      scroll-margin-top: 64px;
+      scroll-margin-top: 70px;
     }
 
     .ts-band--surface {
@@ -590,7 +636,7 @@
       overflow-wrap: break-word;
     }
 
-    /* Piece 2: Proof — Wide photograph with heading extending past image */
+    /* Piece 2: Proof */
     .piece-2-grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -617,7 +663,7 @@
       }
     }
 
-    /* Piece 3: Clue — Sticky Reframe macro zoom beside whole warehouse view */
+    /* Piece 3: Clue */
     .piece-3-grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -642,7 +688,7 @@
       }
     }
 
-    /* Taste Skill Reframe Scroll Stage */
+    /* Reframe Scroll Stage */
     [data-taste-shift="reframe"] {
       --shift-ratio: 1.35;
       container-type: inline-size;
@@ -686,7 +732,7 @@
       }
     }
 
-    /* Interactive Tabs (Chemical Catalog, Warehouses, Partners) */
+    /* Interactive Tabs (min-height 44px) */
     .tab-rail {
       display: flex;
       flex-wrap: wrap;
@@ -697,7 +743,7 @@
       position: relative;
       background: transparent;
       border: 0;
-      padding: 0.85rem 0;
+      padding: 0.75rem 0;
       min-height: 44px;
       font: inherit;
       font-size: 0.96875rem;
@@ -733,28 +779,30 @@
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.6fr) auto;
       gap: 0.75rem 1.25rem;
       align-items: center;
-      padding: 0.95rem 0;
+      padding: 0.85rem 0;
       border-bottom: 1px solid #E5EAF0;
     }
     @media (max-width: 680px) {
       .chem-row {
         grid-template-columns: 1fr;
-        gap: 0.45rem;
+        gap: 0.5rem;
       }
     }
 
+    /* Touch-safe >= 44px action buttons */
     .rfq-pick-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.4rem;
-      min-height: 38px;
-      padding: 0.4rem 0.85rem;
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
       border-radius: 2px;
-      border: 1px solid #C5CED8;
+      border: 1.5px solid #8A94A3;
       background: #FFFFFF;
       color: var(--ink);
-      font-size: 0.84rem;
+      font: inherit;
+      font-size: 0.875rem;
       font-weight: 500;
       cursor: pointer;
       white-space: normal;
@@ -776,6 +824,53 @@
       outline-offset: 2px;
     }
 
+    /* Touch-safe >= 44px photo toggle buttons */
+    .svc-photo-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 0;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    .svc-photo-toggle:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: -2px;
+    }
+
+    /* Touch-safe >= 44px removable RFQ item chip */
+    .rfq-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.35rem 0.85rem;
+      background: #E7F0F8;
+      color: #0E4372;
+      border: 1px solid #B7CEE3;
+      border-radius: 2px;
+      font: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .rfq-chip-btn:hover {
+      background: #FDECE7;
+      border-color: #BD3A12;
+      color: #982C0B;
+    }
+    .rfq-chip-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
     /* Certificate Lightbox Dialog */
     dialog.cert-modal {
       max-width: min(94vw, 1080px);
@@ -788,67 +883,6 @@
     }
     dialog.cert-modal::backdrop {
       background: rgba(14, 21, 30, 0.82);
-    }
-
-    /* Sticky utility strip after scrolling past hero */
-    .sticky-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--rule);
-      padding: 0.65rem var(--side);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      transition: box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease;
-    }
-    .sticky-header.is-scrolled {
-      box-shadow: 0 8px 24px -16px rgba(16, 23, 32, 0.22);
-      background: rgba(255, 255, 255, 0.985);
-    }
-    .scroll-progress-track {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      height: 2px;
-      background: transparent;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .scroll-progress-bar {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--brand) 0%, #1E75C2 70%, var(--signal) 100%);
-      transform-origin: left center;
-      transform: scaleX(0);
-      will-change: transform;
-    }
-    .sticky-nav-link {
-      position: relative;
-      padding-block: 0.35rem;
-      transition: color 180ms ease;
-    }
-    .sticky-nav-link::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -2px;
-      height: 2px;
-      background: var(--brand);
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .sticky-nav-link.is-active {
-      color: var(--brand);
-    }
-    .sticky-nav-link.is-active::after {
-      transform: scaleX(1);
     }
 
     /* Architectural scroll reveals (only hidden when JS + motion allowed) */
@@ -887,7 +921,6 @@
       transform: translateY(6px);
     }
 
-    /* Chemical list row entrance */
     @keyframes rowFadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: none; }
@@ -897,7 +930,6 @@
       animation-delay: calc(var(--row-i, 0) * 24ms);
     }
 
-    /* RFQ pill confirmation bump */
     @keyframes pillPop {
       0% { transform: scale(1); }
       45% { transform: scale(1.24); }
@@ -907,7 +939,6 @@
       animation: pillPop 320ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Lightbox smooth entrance */
     dialog.cert-modal[open] {
       animation: dialogIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -938,7 +969,7 @@
     /* Partner / Client Logo Wall */
     .logo-tile {
       background: #FFFFFF;
-      border: 1px solid #E3E8EE;
+      border: 1px solid #D6DDE5;
       height: 86px;
       padding: 0.85rem 1rem;
       display: flex;
@@ -947,7 +978,7 @@
       transition: border-color 200ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
     }
     .logo-tile:hover {
-      border-color: #9CB2C9;
+      border-color: #8A94A3;
       transform: translateY(-2px);
       box-shadow: 0 8px 18px -12px rgba(16, 23, 32, 0.18);
     }
@@ -963,23 +994,30 @@
       object-fit: contain;
     }
 
-    /* Form inputs */
+    /* Form inputs — accessible border (#8A94A3 >= 3.1:1) and placeholder (#667085 >= 5.0:1) */
     .field-input {
       width: 100%;
       min-height: 46px;
       padding: 0.65rem 0.85rem;
-      border: 1px solid #C2CCD6;
+      border: 1.5px solid #8A94A3;
       border-radius: 2px;
       background: #FFFFFF;
       color: var(--ink);
       font: inherit;
       font-size: 0.96875rem;
-      transition: border-color 150ms ease;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .field-input::placeholder {
+      color: #667085;
+      opacity: 1;
+    }
+    .field-input:hover {
+      border-color: #526274;
     }
     .field-input:focus {
       outline: none;
       border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(21, 91, 152, 0.14);
+      box-shadow: 0 0 0 3px rgba(21, 91, 152, 0.16);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -994,29 +1032,101 @@
   <a href="#noi-dung-chinh" class="skip-link" data-i18n="skip">Chuyển tới nội dung chính</a>
 
   <!-- =================================================================
-       SECTION 1: OPENING ("proofs" — Deep Industrial Steel Margin)
+       UNIFIED TOP STICKY NAVIGATION BAR (Single menu for entire site)
        ================================================================= -->
-  <header class="opening-shell" id="trang-chu">
-    <div class="opening-topbar">
-      <a href="#trang-chu" rel="home" class="brand-lockup" aria-label="PTTC JSC — Trang chủ">
-        <span class="brand-mark-box">
-          <img src="assets/logos/pttc-logo.png" alt="Logo PTTC JSC — Technology Chemical House" width="142" height="53" />
-        </span>
-        <span class="brand-name-text hidden sm:inline" data-i18n="brand_full">Công ty Cổ phần Công nghệ Hóa dầu Việt Nam</span>
+  <header class="site-header" id="sticky-header">
+    <div class="site-header-inner">
+      <a href="#trang-chu" rel="home" class="inline-flex items-center gap-3 no-underline text-steel-950 min-h-[44px]" aria-label="PTTC JSC — Trang chủ">
+        <img src="assets/logos/pttc-logo.png" alt="Logo PTTC JSC — Technology Chemical House" class="h-7 w-auto block" width="84" height="31" />
+        <span class="hidden xl:inline text-sm text-steel-600 font-normal whitespace-nowrap" data-i18n="brand_short">Công nghệ Hóa dầu Việt Nam</span>
       </a>
 
-      <div class="topbar-utilities">
-        <a href="tel:0974609103" class="tabular text-sm text-[#D9E2EC] hover:text-white transition-colors hidden md:inline">
-          <span data-i18n="hotline_label">Kinh doanh:</span> <strong>0974.609.103</strong> (Mr. Duy)
-        </a>
+      <!-- Desktop Navigation (>= 1024px only; collapses cleanly to Menu button below 1024px) -->
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="Điều hướng chính">
+        <a href="#luu-huynh-bsr" class="sticky-nav-link" data-spy="luu-huynh-bsr" data-i18n="nav_sulfur">Lưu huỳnh BSR</a>
+        <a href="#danh-muc-hoa-chat" class="sticky-nav-link" data-spy="danh-muc-hoa-chat" data-i18n="nav_chem">Hóa chất</a>
+        <a href="#dich-vu-ky-thuat" class="sticky-nav-link" data-spy="dich-vu-ky-thuat" data-i18n="nav_services">Vật tư &amp; Dịch vụ</a>
+        <a href="#kho-bai-logistics" class="sticky-nav-link" data-spy="kho-bai-logistics" data-i18n="nav_logistics">Kho bãi</a>
+        <a href="#chung-chi-nang-luc" class="sticky-nav-link" data-spy="chung-chi-nang-luc" data-i18n="nav_certs">Chứng chỉ</a>
+        <a href="#doi-tac-khach-hang" class="sticky-nav-link" data-spy="doi-tac-khach-hang" data-i18n="nav_partners">Đối tác</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
         <div class="lang-switch" role="group" aria-label="Chọn ngôn ngữ / Select language">
           <button type="button" id="lang-vi" aria-pressed="true">VI</button>
           <button type="button" id="lang-en" aria-pressed="false">EN</button>
         </div>
+
+        <a href="#lien-he" id="sticky-rfq-link" class="ts-button ts-button--compact hidden sm:inline-flex">
+          <span data-i18n="cta_primary">Yêu cầu báo giá</span>
+          <span id="rfq-count-pill" class="tabular bg-white/25 px-1.5 py-0.5 text-xs rounded-[2px] hidden">0</span>
+        </a>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="menu-toggle-btn"
+          aria-label="Danh mục điều hướng"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+        >
+          <span data-i18n="menu_btn">Danh mục</span>
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+            <line x1="0" y1="2" x2="18" y2="2" stroke="currentColor" stroke-width="2" />
+            <line x1="0" y1="12" x2="18" y2="12" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </button>
       </div>
     </div>
 
-    <section class="ts-proofs" aria-label="Năng lực cung ứng PTTC JSC">
+    <!-- Collapsible Tablet / Mobile Menu Drawer (< 1024px) -->
+    <nav id="mobile-nav-panel" class="mobile-nav-drawer" aria-label="Menu di động" hidden>
+      <a href="#luu-huynh-bsr" class="drawer-link" data-i18n="nav_sulfur">Lưu huỳnh BSR</a>
+      <a href="#danh-muc-hoa-chat" class="drawer-link" data-i18n="nav_chem">Hóa chất</a>
+      <a href="#dich-vu-ky-thuat" class="drawer-link" data-i18n="nav_services">Vật tư &amp; Dịch vụ</a>
+      <a href="#kho-bai-logistics" class="drawer-link" data-i18n="nav_logistics">Kho bãi</a>
+      <a href="#chung-chi-nang-luc" class="drawer-link" data-i18n="nav_certs">Chứng chỉ</a>
+      <a href="#doi-tac-khach-hang" class="drawer-link" data-i18n="nav_partners">Đối tác</a>
+      <div class="pt-4 flex flex-wrap items-center gap-3">
+        <a href="#lien-he" class="ts-button w-full sm:w-auto">
+          <span data-i18n="cta_primary">Yêu cầu báo giá</span>
+        </a>
+        <a href="tel:+84974609103" class="inline-flex items-center min-h-[44px] text-sm font-medium text-pttc tabular">
+          <span data-i18n="hotline_inline">Kinh doanh: 0974.609.103 (Mr. Duy)</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+  </header>
+
+  <!-- =================================================================
+       SECTION 1: OPENING — Offer, Headline & CTA ON TOP, Proof Strip below
+       ================================================================= -->
+  <section class="opening-shell" id="trang-chu" aria-label="Giới thiệu PTTC JSC">
+    <div class="ts-proofs">
+      <!-- Primary Headline at TOP — zero empty void above -->
+      <h1 class="title text-swap" id="hero-headline" data-i18n="hero_h1">
+        Hóa chất &amp; vật tư cho nhà máy lọc dầu.
+      </h1>
+
+      <!-- Single factual paragraph + Unified Orange Primary CTA at TOP -->
+      <div class="hero-intro">
+        <p class="context text-swap" id="hero-context" data-i18n="hero_context">
+          Thành lập năm 2014 tại Quảng Ngãi, PTTC JSC cung ứng hóa chất công nghệ, xúc tác, thiết bị và phân phối độc quyền Lưu huỳnh hạt BSR 99.5% cho ngành lọc hóa dầu và công nghiệp nặng.
+        </p>
+        <div class="hero-actions">
+          <a class="ts-button" href="#lien-he">
+            <span data-i18n="cta_primary">Yêu cầu báo giá</span>
+          </a>
+          <a href="tel:+84974609103" class="hero-hotline tabular">
+            <span data-i18n="hotline_inline">Kinh doanh: 0974.609.103 (Mr. Duy)</span>
+          </a>
+        </div>
+      </div>
+
       <!-- Interactive Proof Strip: 5 authentic industrial prints, bases aligned, active lifted -->
       <div class="work" role="region" aria-label="Trình xem lĩnh vực hoạt động PTTC JSC">
         <button type="button" class="proof-slot" data-proof="0" aria-current="true" aria-label="Hóa chất và xúc tác lọc dầu — BSR, NSRP">
@@ -1069,63 +1179,8 @@
           </span>
         </button>
       </div>
-
-      <!-- Primary Headline: clear in 3 seconds, crisp 2 lines max -->
-      <h1 class="title text-swap" id="hero-headline" data-i18n="hero_h1">
-        Hóa chất &amp; vật tư cho nhà máy lọc dầu.
-      </h1>
-
-      <!-- Single factual paragraph -->
-      <p class="context text-swap" id="hero-context" data-i18n="hero_context">
-        Thành lập năm 2014 tại Quảng Ngãi, PTTC JSC cung ứng hóa chất công nghệ, xúc tác, thiết bị và phân phối độc quyền Lưu huỳnh hạt BSR 99.5% cho ngành lọc hóa dầu và công nghiệp nặng.
-      </p>
-
-      <!-- Direct navigation & Primary Action -->
-      <div class="menu-zone">
-        <nav class="menu" data-ts-menu="Danh mục" aria-label="Điều hướng chính">
-          <a href="#luu-huynh-bsr" data-i18n="nav_sulfur">Lưu huỳnh BSR</a>
-          <a href="#danh-muc-hoa-chat" data-i18n="nav_chem">Hóa chất</a>
-          <a href="#dich-vu-ky-thuat" data-i18n="nav_services">Vật tư &amp; Dịch vụ</a>
-          <a href="#kho-bai-logistics" data-i18n="nav_logistics">Kho bãi</a>
-          <a href="#chung-chi-nang-luc" data-i18n="nav_certs">Chứng chỉ</a>
-          <a href="#doi-tac-khach-hang" data-i18n="nav_partners">Đối tác</a>
-        </nav>
-
-        <div class="flex flex-wrap items-center gap-3">
-          <a class="ts-button" href="#lien-he">
-            <span data-i18n="cta_primary">Yêu cầu báo giá</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  </header>
-
-  <!-- Compact sticky navigation bar on light page -->
-  <div class="sticky-header" id="sticky-header" aria-label="Thanh điều hướng nhanh">
-    <a href="#trang-chu" class="inline-flex items-center gap-2.5 no-underline text-steel-950 font-semibold text-sm tracking-tight">
-      <img src="assets/logos/pttc-logo.png" alt="PTTC JSC" class="h-6 w-auto" width="76" height="28" />
-      <span class="hidden lg:inline text-steel-600 font-normal">| MST 4300731311</span>
-    </a>
-
-    <nav class="hidden md:flex items-center gap-6 text-[0.9375rem] font-medium text-steel-700" aria-label="Điều hướng nhanh các mục">
-      <a href="#luu-huynh-bsr" class="sticky-nav-link hover:text-pttc" data-spy="luu-huynh-bsr" data-i18n="nav_sulfur">Lưu huỳnh BSR</a>
-      <a href="#danh-muc-hoa-chat" class="sticky-nav-link hover:text-pttc" data-spy="danh-muc-hoa-chat" data-i18n="nav_chem">Hóa chất</a>
-      <a href="#dich-vu-ky-thuat" class="sticky-nav-link hover:text-pttc" data-spy="dich-vu-ky-thuat" data-i18n="nav_services">Vật tư &amp; Dịch vụ</a>
-      <a href="#kho-bai-logistics" class="sticky-nav-link hover:text-pttc" data-spy="kho-bai-logistics" data-i18n="nav_logistics">Kho bãi</a>
-      <a href="#chung-chi-nang-luc" class="sticky-nav-link hover:text-pttc" data-spy="chung-chi-nang-luc" data-i18n="nav_certs">Chứng chỉ</a>
-      <a href="#doi-tac-khach-hang" class="sticky-nav-link hover:text-pttc" data-spy="doi-tac-khach-hang" data-i18n="nav_partners">Đối tác</a>
-    </nav>
-
-    <div class="flex items-center gap-3">
-      <a href="#lien-he" id="sticky-rfq-link" class="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] bg-pttc text-white text-sm font-medium rounded-[2px] hover:bg-pttc-dark transition-colors no-underline">
-        <span data-i18n="sticky_cta">Phiếu báo giá</span>
-        <span id="rfq-count-pill" class="tabular bg-white/20 px-1.5 py-0.5 text-xs rounded-[2px] hidden">0</span>
-      </a>
     </div>
-    <div class="scroll-progress-track" aria-hidden="true">
-      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
-    </div>
-  </div>
+  </section>
 
   <main id="noi-dung-chinh" class="ts-flow">
     <!-- =================================================================
@@ -1164,7 +1219,7 @@
             <div>
               <dt class="text-steel-500" data-i18n="spec_direct_k">Phụ trách báo giá trực tiếp</dt>
               <dd class="m-0 mt-1 font-semibold tabular text-steel-950">
-                <a href="tel:0974609103" class="text-pttc hover:underline">0974.609.103</a> (Mr. Duy — Zalo)
+                <a href="tel:+84974609103" class="text-pttc hover:underline whitespace-nowrap" data-i18n="phone_sales_num">0974.609.103</a> <span data-i18n="sales_rep">(Mr. Duy — Zalo)</span>
               </dd>
             </div>
           </dl>
@@ -1185,7 +1240,7 @@
                 data-add-rfq="Lưu huỳnh hạt BSR 99.5% (Độc quyền phân phối)"
                 data-jump-rfq="true"
               >
-                <span data-i18n="sulfur_cta">Nhận báo giá Lưu huỳnh BSR</span>
+                <span data-i18n="sulfur_cta">Yêu cầu báo giá Lưu huỳnh BSR</span>
               </button>
             </div>
           </div>
@@ -1210,7 +1265,7 @@
             <img
               src="assets/sulfur-warehouse.jpg"
               alt="Hàng loạt bao jumbo hóa chất và nguyên liệu được xếp gọn trong nhà kho tiêu chuẩn của PTTC JSC"
-              class="w-full h-auto block object-cover aspect-[16/10]"
+              class="w-full h-auto block object-cover aspect-[16/10] border border-steel-200"
               width="1600"
               height="846"
               loading="lazy"
@@ -1222,7 +1277,6 @@
         </div>
 
         <div class="piece-3-stage">
-          <!-- Taste Skill 2.6 Reframe scroll transition: macro close-up settling to full granule sample -->
           <div data-taste-shift="reframe" aria-hidden="true">
             <div class="ts-scene">
               <div class="ts-base">
@@ -1254,7 +1308,7 @@
             Hóa chất công nghệ, xúc tác &amp; cơ bản.
           </h2>
           <p class="ts-lead mt-4" data-i18n="chem_lead">
-            Tra cứu trực tiếp theo nhóm phân xưởng hoặc công thức hóa học. Chọn các mặt hàng cần báo giá để chuyển thẳng vào phiếu yêu cầu kỹ thuật phía dưới.
+            Tra cứu trực tiếp theo nhóm phân xưởng hoặc công thức hóa học. Chọn các mặt hàng cần báo giá để chuyển thẳng vào biểu mẫu yêu cầu báo giá phía dưới.
           </p>
         </div>
 
@@ -1267,6 +1321,7 @@
             id="chem-search"
             class="field-input"
             placeholder="Ví dụ: NaOH, H2SO4, Demulsifier, RFCC, RO, Unicat..."
+            data-i18n-placeholder="chem_search_ph"
             autocomplete="off"
           />
         </div>
@@ -1290,7 +1345,7 @@
           </div>
 
           <div id="chem-list-container" role="region" aria-live="polite">
-            <!-- Populated by script; noscript fallback below -->
+            <!-- Populated by script -->
           </div>
           <noscript>
             <div class="py-4 space-y-2 text-sm text-steel-800">
@@ -1302,7 +1357,7 @@
           </noscript>
         </div>
 
-        <!-- Contextual Evidence Visual (5 cols) -->
+        <!-- Contextual Evidence Visual & Unified Orange RFQ Basket (5 cols) -->
         <aside class="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
           <figure class="m-0 bg-steel-50 border border-steel-200">
             <img
@@ -1321,14 +1376,14 @@
 
           <div class="p-5 bg-steel-50 border border-steel-200 flex flex-col gap-3">
             <div class="flex items-center justify-between text-sm">
-              <span class="font-medium text-steel-950" data-i18n="rfq_basket_title">Mặt hàng đã chọn vào phiếu báo giá</span>
-              <span id="basket-count-text" class="tabular font-semibold text-pttc">0</span>
+              <span class="font-medium text-steel-950" data-i18n="rfq_basket_title">Mặt hàng đã chọn để yêu cầu báo giá</span>
+              <span id="basket-count-text" class="tabular font-semibold text-signal">0</span>
             </div>
             <div id="basket-chips" class="flex flex-wrap gap-2 text-xs text-steel-600">
-              <span data-i18n="rfq_basket_empty">Chưa chọn mặt hàng cụ thể — bạn có thể chọn ở bảng bên trái hoặc nhập trực tiếp tại mục Liên hệ.</span>
+              <span data-i18n="rfq_basket_empty">Chưa chọn mặt hàng cụ thể — bạn có thể chọn ở bảng bên trái hoặc nhập trực tiếp tại mục Yêu cầu báo giá.</span>
             </div>
-            <a href="#lien-he" class="ts-button ts-button--brand w-full mt-1">
-              <span data-i18n="rfq_basket_go">Chuyển tới phiếu yêu cầu báo giá</span>
+            <a href="#lien-he" class="ts-button w-full mt-1">
+              <span data-i18n="cta_primary">Yêu cầu báo giá</span>
             </a>
           </div>
         </aside>
@@ -1337,7 +1392,6 @@
 
     <!-- =================================================================
          SECTION 5: DIFFERENCE (piece-5) — Technical Services & Equipment
-         Paired real-world proof side by side with seam captions
          ================================================================= -->
     <section class="ts-band ts-band--paper" id="dich-vu-ky-thuat" aria-labelledby="heading-services">
       <div class="max-w-3xl" data-reveal>
@@ -1370,28 +1424,28 @@
                 <h3 class="text-xl sm:text-2xl font-medium text-steel-950 m-0" data-i18n="svc_left_h3">
                   Dịch vụ kỹ thuật &amp; làm sạch công nghiệp
                 </h3>
-                <div class="inline-flex border border-steel-200 rounded-[2px] text-xs font-medium" role="group" aria-label="Chuyển ảnh hiện trường dịch vụ">
-                  <button type="button" class="svc-photo-toggle px-3 py-1.5 bg-steel-950 text-white cursor-pointer border-0" data-target="svc-cleaning-img" data-src="assets/chemical-cleaning.jpg" data-alt="Làm sạch áp lực cao ngoài trời tại nhà máy lọc dầu" aria-pressed="true" data-i18n="svc_view_1">Làm sạch giàn</button>
-                  <button type="button" class="svc-photo-toggle px-3 py-1.5 bg-white text-steel-700 cursor-pointer border-0" data-target="svc-cleaning-img" data-src="assets/cleaning-vessel.jpg" data-alt="Nhân sự mặc bảo hộ kiểm tra làm sạch bên trong thiết bị tháp công nghiệp" aria-pressed="false" data-i18n="svc_view_2">Bên trong tháp</button>
+                <div class="inline-flex border border-[#8A94A3] rounded-[2px] overflow-hidden" role="group" aria-label="Chuyển ảnh hiện trường dịch vụ">
+                  <button type="button" class="svc-photo-toggle bg-steel-950 text-white" data-target="svc-cleaning-img" data-src="assets/chemical-cleaning.jpg" data-alt="Làm sạch áp lực cao ngoài trời tại nhà máy lọc dầu" aria-pressed="true" data-i18n="svc_view_1">Làm sạch giàn</button>
+                  <button type="button" class="svc-photo-toggle bg-white text-steel-700" data-target="svc-cleaning-img" data-src="assets/cleaning-vessel.jpg" data-alt="Nhân sự mặc bảo hộ kiểm tra làm sạch bên trong thiết bị tháp công nghiệp" aria-pressed="false" data-i18n="svc_view_2">Bên trong tháp</button>
                 </div>
               </div>
 
               <ul class="mt-5 space-y-3 text-[0.95rem] text-steel-700 list-none p-0 m-0">
                 <li class="flex gap-3">
                   <span class="text-pttc font-semibold shrink-0">—</span>
-                  <span data-i18n="svc_l1"><strong>Làm sạch hóa chất &amp; cơ khí:</strong> Tháp chưng cất, thiết bị phân xưởng RFCC, thiết bị phản ứng Isomer hóa, đường ống và bồn bể chứa.</span>
+                  <span data-i18n="svc_l1">Làm sạch hóa chất &amp; cơ khí: Tháp chưng cất, thiết bị phân xưởng RFCC, thiết bị phản ứng Isomer hóa, đường ống và bồn bể chứa.</span>
                 </li>
                 <li class="flex gap-3">
                   <span class="text-pttc font-semibold shrink-0">—</span>
-                  <span data-i18n="svc_l2"><strong>Nạp &amp; thay thế xúc tác:</strong> Triển khai thay xúc tác cho các thiết bị phản ứng tại nhà máy lọc dầu theo quy trình an toàn nghiêm ngặt.</span>
+                  <span data-i18n="svc_l2">Nạp &amp; thay thế xúc tác: Triển khai thay xúc tác cho các thiết bị phản ứng tại nhà máy lọc dầu theo quy trình an toàn nghiêm ngặt.</span>
                 </li>
                 <li class="flex gap-3">
                   <span class="text-pttc font-semibold shrink-0">—</span>
-                  <span data-i18n="svc_l3"><strong>Chống ăn mòn &amp; phục hồi thiết bị:</strong> Bảo vệ chân đế bồn chứa bằng vật liệu Belzona, chống ăn mòn đường ống, sửa chữa bơm và ống spool.</span>
+                  <span data-i18n="svc_l3">Chống ăn mòn &amp; phục hồi thiết bị: Bảo vệ chân đế bồn chứa bằng vật liệu Belzona, chống ăn mòn đường ống, sửa chữa bơm và ống spool.</span>
                 </li>
                 <li class="flex gap-3">
                   <span class="text-pttc font-semibold shrink-0">—</span>
-                  <span data-i18n="svc_l4"><strong>Tư vấn &amp; vận hành xử lý nước:</strong> Nước thô, nước tuần hoàn làm mát trao đổi nhiệt, nước khử khoáng lò hơi và hệ thống xử lý nước thải.</span>
+                  <span data-i18n="svc_l4">Tư vấn &amp; vận hành xử lý nước: Nước thô, nước tuần hoàn làm mát trao đổi nhiệt, nước khử khoáng lò hơi và hệ thống xử lý nước thải.</span>
                 </li>
               </ul>
             </div>
@@ -1425,28 +1479,28 @@
                 <h3 class="text-xl sm:text-2xl font-medium text-steel-950 m-0" data-i18n="svc_right_h3">
                   Vật tư, thiết bị &amp; phụ tùng chính hãng
                 </h3>
-                <div class="inline-flex border border-steel-200 rounded-[2px] text-xs font-medium" role="group" aria-label="Chuyển ảnh vật tư thiết bị">
-                  <button type="button" class="svc-photo-toggle px-3 py-1.5 bg-steel-950 text-white cursor-pointer border-0" data-target="svc-equip-img" data-src="assets/heat-exchanger-bundle.jpg" data-alt="Bó ống trao đổi nhiệt tại phân xưởng lọc dầu" aria-pressed="true" data-i18n="eq_view_1">Tube Bundle</button>
-                  <button type="button" class="svc-photo-toggle px-3 py-1.5 bg-white text-steel-700 cursor-pointer border-0" data-target="svc-equip-img" data-src="assets/api-heat-exchanger.png" data-alt="Thiết bị trao đổi nhiệt dạng ống chùm API Heat Transfer" aria-pressed="false" data-i18n="eq_view_2">API Heat Transfer</button>
+                <div class="inline-flex border border-[#8A94A3] rounded-[2px] overflow-hidden" role="group" aria-label="Chuyển ảnh vật tư thiết bị">
+                  <button type="button" class="svc-photo-toggle bg-steel-950 text-white" data-target="svc-equip-img" data-src="assets/heat-exchanger-bundle.jpg" data-alt="Bó ống trao đổi nhiệt tại phân xưởng lọc dầu" aria-pressed="true" data-i18n="eq_view_1">Tube Bundle</button>
+                  <button type="button" class="svc-photo-toggle bg-white text-steel-700" data-target="svc-equip-img" data-src="assets/api-heat-exchanger.png" data-alt="Thiết bị trao đổi nhiệt dạng ống chùm API Heat Transfer" aria-pressed="false" data-i18n="eq_view_2">API Heat Transfer</button>
                 </div>
               </div>
 
               <ul class="mt-5 space-y-3 text-[0.95rem] text-steel-700 list-none p-0 m-0">
                 <li class="flex gap-3">
                   <span class="text-pttc font-semibold shrink-0">—</span>
-                  <span data-i18n="svc_r1"><strong>Thiết bị trao đổi nhiệt &amp; ổ trục:</strong> Cung cấp cụm ống trao đổi nhiệt (Tube bundle), phụ tùng từ API Heat Transfer và ổ trục công nghiệp Michell Bearings Ltd.</span>
+                  <span data-i18n="svc_r1">Thiết bị trao đổi nhiệt &amp; ổ trục: Cung cấp cụm ống trao đổi nhiệt (Tube bundle), phụ tùng từ API Heat Transfer và ổ trục công nghiệp Michell Bearings Ltd.</span>
                 </li>
                 <li class="flex gap-3">
                   <span class="text-pttc font-semibold shrink-0">—</span>
-                  <span data-i18n="svc_r2"><strong>Van, bơm &amp; truyền động:</strong> Van công nghiệp (Neway, Alfa Valvole, Amot), bộ truyền động (Rotork, i-Tork), hộp số (SEW-Eurodrive), bơm định lượng &amp; bơm màng (Milton Roy, Wilden).</span>
+                  <span data-i18n="svc_r2">Van, bơm &amp; truyền động: Van công nghiệp (Neway, Alfa Valvole, Amot), bộ truyền động (Rotork, i-Tork), hộp số (SEW-Eurodrive), bơm định lượng &amp; bơm màng (Milton Roy, Wilden).</span>
                 </li>
                 <li class="flex gap-3">
                   <span class="text-pttc font-semibold shrink-0">—</span>
-                  <span data-i18n="svc_r3"><strong>Cơ khí, điện &amp; đường ống:</strong> Phụ tùng bơm, máy nén, cẩu trục, ống mềm thủy lực, gioăng (Gasket), đường ống thép hợp kim/carbon, thiết bị điện Allen-Bradley.</span>
+                  <span data-i18n="svc_r3">Cơ khí, điện &amp; đường ống: Phụ tùng bơm, máy nén, cẩu trục, ống mềm thủy lực, gioăng (Gasket), đường ống thép hợp kim/carbon, thiết bị điện Allen-Bradley.</span>
                 </li>
                 <li class="flex gap-3">
                   <span class="text-pttc font-semibold shrink-0">—</span>
-                  <span data-i18n="svc_r4"><strong>Vật tư phòng thí nghiệm &amp; nguyên liệu thô:</strong> Thiết bị, dụng cụ phân tích phòng lab, tấm kim loại đặc, lưới thép và kẹp khóa cơ khí.</span>
+                  <span data-i18n="svc_r4">Vật tư phòng thí nghiệm &amp; nguyên liệu thô: Thiết bị, dụng cụ phân tích phòng lab, tấm kim loại đặc, lưới thép và kẹp khóa cơ khí.</span>
                 </li>
               </ul>
             </div>
@@ -1481,7 +1535,6 @@
 
       <!-- Interactive 3-Hub Logistics Switcher + Real Fleet & Warehouse Photos -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 mt-10 items-start">
-        <!-- Left: 3 clickable hub stations + schematic supply corridor -->
         <div class="lg:col-span-5 space-y-3" role="tablist" aria-label="Hệ thống kho bãi PTTC JSC">
           <button
             type="button"
@@ -1492,7 +1545,7 @@
           >
             <div class="flex items-baseline justify-between gap-2">
               <span class="font-semibold text-steel-950 text-base" data-i18n="hub1_title">Kho 1 — Cụm CN Đồng Dinh, Quảng Ngãi</span>
-              <span class="text-xs font-medium text-pttc">Quảng Ngãi</span>
+              <span class="text-xs font-medium text-pttc" data-i18n="hub1_tag">Quảng Ngãi</span>
             </div>
             <p class="m-0 mt-1.5 text-sm text-steel-700 leading-relaxed" data-i18n="hub1_addr">
               Lô 8–9 Khu A, Cụm công nghiệp Đồng Dinh, Xã Nghĩa Hành, Tỉnh Quảng Ngãi. Lưu trữ hóa chất công nghiệp, bao jumbo và điều phối đội xe chuyên dụng.
@@ -1508,7 +1561,7 @@
           >
             <div class="flex items-baseline justify-between gap-2">
               <span class="font-semibold text-steel-950 text-base" data-i18n="hub2_title">Kho 2 &amp; Nhà xưởng — KCN Tịnh Phong</span>
-              <span class="text-xs font-medium text-steel-500">Trục Dung Quất</span>
+              <span class="text-xs font-medium text-steel-500" data-i18n="hub2_tag">KCN Tịnh Phong</span>
             </div>
             <p class="m-0 mt-1.5 text-sm text-steel-700 leading-relaxed" data-i18n="hub2_addr">
               Khu công nghiệp Tịnh Phong, Tỉnh Quảng Ngãi. Kho trung chuyển và nhà xưởng tiếp giáp hành lang lọc hóa dầu Dung Quất — BSR và các KCN miền Trung.
@@ -1524,38 +1577,38 @@
           >
             <div class="flex items-baseline justify-between gap-2">
               <span class="font-semibold text-steel-950 text-base" data-i18n="hub3_title">Kho 3 — Điểm kho Thanh Hóa</span>
-              <span class="text-xs font-medium text-steel-500">Trục Nghi Sơn</span>
+              <span class="text-xs font-medium text-steel-500" data-i18n="hub3_tag">Thanh Hóa</span>
             </div>
             <p class="m-0 mt-1.5 text-sm text-steel-700 leading-relaxed" data-i18n="hub3_addr">
               Hệ thống kho lưu trữ tại Thanh Hóa phục vụ cung ứng kịp thời hóa chất, hạt nhựa PP và vật tư kỹ thuật cho Nhà máy Lọc hóa dầu Nghi Sơn (NSRP) và khu vực phía Bắc.
             </p>
           </button>
 
-          <!-- Minimalist architectural corridor schematic (clean 1px vector, no map-tile bloat) -->
+          <!-- Minimalist architectural corridor schematic (bilingual SVG text nodes) -->
           <div class="mt-4 p-5 bg-steel-50 border border-steel-200">
             <div class="text-xs font-medium text-steel-500 mb-3" data-i18n="corridor_label">Hành lang cung ứng Bắc Trung Bộ — Miền Trung</div>
-            <svg viewBox="0 0 460 92" class="w-full h-auto block" role="img" aria-label="Sơ đồ tuyến vận chuyển PTTC JSC kết nối Kho Đồng Dinh, KCN Tịnh Phong, Lọc dầu Bình Sơn và Kho Thanh Hóa Nghi Sơn">
+            <svg viewBox="0 0 460 92" class="w-full h-auto block" role="img" aria-label="Sơ đồ tuyến vận chuyển PTTC JSC kết nối Kho Đồng Dinh, KCN Tịnh Phong, Lọc dầu Bình Sơn và Kho Thanh Hóa">
               <line x1="36" y1="36" x2="424" y2="36" stroke="#B7C4D3" stroke-width="2" />
               <line id="corridor-active-line" class="corridor-active-line" x1="36" y1="36" x2="36" y2="36" stroke="#155B98" stroke-width="2.5" />
               <!-- Stop 1 -->
               <circle id="ring-dongdinh" class="corridor-node-ring is-active" cx="36" cy="36" r="14" fill="#155B98" />
               <circle cx="36" cy="36" r="6" fill="#155B98" />
-              <text x="36" y="62" text-anchor="middle" fill="#101720" font-size="11" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Đồng Dinh</text>
-              <text x="36" y="78" text-anchor="middle" fill="#526274" font-size="10" font-family="Be Vietnam Pro, sans-serif">Kho 1</text>
+              <text x="36" y="62" text-anchor="middle" fill="#101720" font-size="11" font-weight="600" font-family="Be Vietnam Pro, sans-serif" data-i18n="svg_s1_t">Đồng Dinh</text>
+              <text x="36" y="78" text-anchor="middle" fill="#526274" font-size="10" font-family="Be Vietnam Pro, sans-serif" data-i18n="svg_s1_s">Kho 1</text>
               <!-- Stop 2 -->
               <circle id="ring-tinhphong" class="corridor-node-ring" cx="155" cy="36" r="14" fill="#155B98" />
               <circle cx="155" cy="36" r="6" fill="#155B98" />
-              <text x="155" y="62" text-anchor="middle" fill="#101720" font-size="11" font-weight="600" font-family="Be Vietnam Pro, sans-serif">KCN Tịnh Phong</text>
-              <text x="155" y="78" text-anchor="middle" fill="#526274" font-size="10" font-family="Be Vietnam Pro, sans-serif">Kho 2 &amp; Xưởng</text>
+              <text x="155" y="62" text-anchor="middle" fill="#101720" font-size="11" font-weight="600" font-family="Be Vietnam Pro, sans-serif" data-i18n="svg_s2_t">KCN Tịnh Phong</text>
+              <text x="155" y="78" text-anchor="middle" fill="#526274" font-size="10" font-family="Be Vietnam Pro, sans-serif" data-i18n="svg_s2_s">Kho 2 &amp; Xưởng</text>
               <!-- Stop 3 -->
               <circle cx="285" cy="36" r="6" fill="#C28A0A" />
-              <text x="285" y="62" text-anchor="middle" fill="#101720" font-size="11" font-weight="600" font-family="Be Vietnam Pro, sans-serif">BSR Dung Quất</text>
-              <text x="285" y="78" text-anchor="middle" fill="#6B4C03" font-size="10" font-family="Be Vietnam Pro, sans-serif">Lưu huỳnh 99.5%</text>
+              <text x="285" y="62" text-anchor="middle" fill="#101720" font-size="11" font-weight="600" font-family="Be Vietnam Pro, sans-serif" data-i18n="svg_s3_t">BSR Dung Quất</text>
+              <text x="285" y="78" text-anchor="middle" fill="#6B4C03" font-size="10" font-family="Be Vietnam Pro, sans-serif" data-i18n="svg_s3_s">Lưu huỳnh 99.5%</text>
               <!-- Stop 4 -->
               <circle id="ring-thanhhoa" class="corridor-node-ring" cx="424" cy="36" r="14" fill="#155B98" />
               <circle cx="424" cy="36" r="6" fill="#155B98" />
-              <text x="424" y="62" text-anchor="middle" fill="#101720" font-size="11" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Thanh Hóa</text>
-              <text x="424" y="78" text-anchor="middle" fill="#526274" font-size="10" font-family="Be Vietnam Pro, sans-serif">Kho 3 · NSRP</text>
+              <text x="424" y="62" text-anchor="middle" fill="#101720" font-size="11" font-weight="600" font-family="Be Vietnam Pro, sans-serif" data-i18n="svg_s4_t">Thanh Hóa</text>
+              <text x="424" y="78" text-anchor="middle" fill="#526274" font-size="10" font-family="Be Vietnam Pro, sans-serif" data-i18n="svg_s4_s">Kho 3 · NSRP</text>
             </svg>
           </div>
         </div>
@@ -1573,7 +1626,7 @@
               loading="lazy"
             />
             <figcaption id="hub-caption" class="p-4 bg-white border-t border-steel-200 text-sm text-steel-700 text-swap">
-              Đội phương tiện vận chuyển chuyên dụng của PTTC JSC phục vụ vận tải hóa chất và hạt nhựa PP tuân thủ quy chuẩn sức khỏe, an toàn và môi trường (HSE).
+              Kho 1 Đồng Dinh (Nghĩa Hành, Quảng Ngãi) &amp; đội xe vận tải hóa chất chuyên dụng phục vụ phân phối miền Trung và toàn quốc.
             </figcaption>
           </figure>
 
@@ -1613,11 +1666,10 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 mt-10 items-start">
-        <!-- Ruled Compliance & Legal Ledger (7 cols) -->
         <div class="lg:col-span-7 bg-white border border-steel-200">
           <div class="px-6 py-4 border-b border-steel-200 flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-base font-semibold text-steel-950 m-0" data-i18n="cert_table_title">Hồ sơ năng lực &amp; chứng nhận được công nhận</h3>
-            <span class="text-xs text-steel-500 tabular whitespace-nowrap shrink-0">MST 4300731311</span>
+            <span class="text-xs text-steel-500 tabular whitespace-nowrap shrink-0" data-i18n="tax_code_lbl">MST 4300731311</span>
           </div>
 
           <div class="divide-y divide-steel-200 text-sm">
@@ -1648,14 +1700,14 @@
           </div>
         </div>
 
-        <!-- Authentic Scanned Certificates & Team Visual Proof (5 cols) -->
         <div class="lg:col-span-5 space-y-4">
           <button
             type="button"
             id="cert-iso-btn"
             class="cert-open-btn block w-full text-left p-0 border border-steel-200 bg-white cursor-pointer group focus-visible:outline-2 focus-visible:outline-pttc"
             data-cert-src="assets/iso-certificates.jpg"
-            data-cert-title="Chứng nhận VIETCERT ISO 14001:2015 & ISO 9001:2015 — PTTC JSC"
+            data-cert-title-vi="Chứng nhận VIETCERT ISO 14001:2015 & ISO 9001:2015 — PTTC JSC"
+            data-cert-title-en="VIETCERT ISO 14001:2015 & ISO 9001:2015 Certificates — PTTC JSC"
           >
             <img
               src="assets/iso-certificates.jpg"
@@ -1665,7 +1717,7 @@
               height="1127"
               loading="lazy"
             />
-            <span class="flex items-center justify-between px-4 py-3 text-sm text-steel-700 border-t border-steel-200 group-hover:text-pttc">
+            <span class="flex items-center justify-between min-h-[44px] px-4 py-2.5 text-sm text-steel-700 border-t border-steel-200 group-hover:text-pttc">
               <span data-i18n="cert_zoom_iso">Xem phóng lớn chứng nhận ISO 9001 &amp; 14001:2015</span>
               <span aria-hidden="true">↗</span>
             </span>
@@ -1676,7 +1728,8 @@
               type="button"
               class="cert-open-btn block w-full text-left p-0 border border-steel-200 bg-white cursor-pointer group"
               data-cert-src="assets/tax-award-2020.jpg"
-              data-cert-title="Giấy khen Cục trưởng Cục Thuế Tỉnh Quảng Ngãi (2020)"
+              data-cert-title-vi="Giấy khen Cục trưởng Cục Thuế Tỉnh Quảng Ngãi (2020)"
+              data-cert-title-en="Quang Ngai Provincial Tax Department Commendation (2020)"
             >
               <img
                 src="assets/tax-award-2020.jpg"
@@ -1686,14 +1739,15 @@
                 height="454"
                 loading="lazy"
               />
-              <span class="block px-3 py-2 text-xs text-steel-600 border-t border-steel-200 group-hover:text-pttc" data-i18n="cert_tax_lbl">Giấy khen Cục Thuế 2020</span>
+              <span class="flex items-center min-h-[44px] px-3 py-2 text-xs text-steel-600 border-t border-steel-200 group-hover:text-pttc" data-i18n="cert_tax_lbl">Giấy khen Cục Thuế 2020</span>
             </button>
 
             <button
               type="button"
               class="cert-open-btn block w-full text-left p-0 border border-steel-200 bg-white cursor-pointer group"
               data-cert-src="assets/field-engineers.jpg"
-              data-cert-title="Đội ngũ kỹ sư PTTC JSC làm việc cùng chuyên gia quốc tế tại hiện trường"
+              data-cert-title-vi="Đội ngũ kỹ sư PTTC JSC làm việc cùng chuyên gia quốc tế tại hiện trường"
+              data-cert-title-en="PTTC JSC field engineers collaborating with international specialists on site"
             >
               <img
                 src="assets/field-engineers.jpg"
@@ -1703,7 +1757,7 @@
                 height="853"
                 loading="lazy"
               />
-              <span class="block px-3 py-2 text-xs text-steel-600 border-t border-steel-200 group-hover:text-pttc" data-i18n="cert_eng_lbl">Kỹ sư &amp; chuyên gia hiện trường</span>
+              <span class="flex items-center min-h-[44px] px-3 py-2 text-xs text-steel-600 border-t border-steel-200 group-hover:text-pttc" data-i18n="cert_eng_lbl">Kỹ sư &amp; chuyên gia hiện trường</span>
             </button>
           </div>
         </div>
@@ -1773,25 +1827,25 @@
 
       <div id="partner-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3 mt-8">
         <!-- Verified Clients -->
-        <div class="logo-tile" data-group="client" title="Công ty CP Lọc hóa dầu Bình Sơn (BSR)">
-          <img src="assets/logos/bsr.png" alt="PetroVietnam BSR — Lọc hóa dầu Bình Sơn" loading="lazy" />
+        <div class="logo-tile" data-group="client" title="Binh Son Refining and Petrochemical JSC (BSR)">
+          <img src="assets/logos/bsr.png" alt="PetroVietnam BSR — Binh Son Refinery" loading="lazy" />
         </div>
-        <div class="logo-tile" data-group="client" title="Công ty TNHH Lọc hóa dầu Nghi Sơn (NSRP)">
+        <div class="logo-tile" data-group="client" title="Nghi Son Refinery and Petrochemical LLC (NSRP)">
           <img src="assets/logos/nsrp.png" alt="Nghi Son Refinery and Petrochemical LLC (NSRP)" loading="lazy" />
         </div>
-        <div class="logo-tile" data-group="client" title="Tổng Công ty CP Dịch vụ Kỹ thuật Dầu khí Việt Nam (PTSC)">
+        <div class="logo-tile" data-group="client" title="PetroVietnam Technical Services Corporation (PTSC)">
           <img src="assets/logos/ptsc.png" alt="PetroVietnam PTSC" loading="lazy" />
         </div>
-        <div class="logo-tile" data-group="client" title="Tổng Công ty Phân bón và Hóa chất Dầu khí (PVFCCo)">
+        <div class="logo-tile" data-group="client" title="PetroVietnam Fertilizer and Chemicals Corporation (PVFCCo)">
           <img src="assets/logos/pvfcco.png" alt="PetroVietnam PVFCCo" loading="lazy" />
         </div>
-        <div class="logo-tile" data-group="client" title="Liên doanh Việt – Nga Vietsovpetro">
+        <div class="logo-tile" data-group="client" title="Vietsovpetro Joint Venture">
           <img src="assets/logos/vietsovpetro.png" alt="Vietsovpetro" loading="lazy" />
         </div>
-        <div class="logo-tile" data-group="client" title="Tập đoàn Hòa Phát">
-          <img src="assets/logos/hoaphat.png" alt="Hòa Phát" loading="lazy" />
+        <div class="logo-tile" data-group="client" title="Hoa Phat Group">
+          <img src="assets/logos/hoaphat.png" alt="Hoa Phat" loading="lazy" />
         </div>
-        <div class="logo-tile" data-group="client" title="Bekaert Việt Nam">
+        <div class="logo-tile" data-group="client" title="Bekaert Vietnam">
           <img src="assets/logos/bekaert.png" alt="Bekaert" loading="lazy" />
         </div>
         <div class="logo-tile" data-group="client" title="Hyosung">
@@ -1800,20 +1854,20 @@
         <div class="logo-tile" data-group="client" title="HOYA Lens">
           <img src="assets/logos/hoya.png" alt="HOYA" loading="lazy" />
         </div>
-        <div class="logo-tile" data-group="client" title="Tập đoàn SCG">
+        <div class="logo-tile" data-group="client" title="SCG">
           <img src="assets/logos/scg.png" alt="SCG" loading="lazy" />
         </div>
-        <div class="logo-tile" data-group="client" title="Công ty CP Đường Quảng Ngãi (QNS)">
-          <img src="assets/logos/qns.png" alt="Công ty CP Đường Quảng Ngãi QNS" loading="lazy" />
+        <div class="logo-tile" data-group="client" title="Quang Ngai Sugar JSC (QNS)">
+          <img src="assets/logos/qns.png" alt="Quang Ngai Sugar JSC QNS" loading="lazy" />
         </div>
-        <div class="logo-tile" data-group="client" title="VSIP Quảng Ngãi">
+        <div class="logo-tile" data-group="client" title="VSIP Quang Ngai">
           <img src="assets/logos/vsip.png" alt="VSIP" loading="lazy" />
         </div>
         <div class="logo-tile" data-group="client" title="Vinasoy">
           <img src="assets/logos/vinasoy.png" alt="Vinasoy" loading="lazy" />
         </div>
-        <div class="logo-tile" data-group="client" title="Công ty CP Bia Sài Gòn — Quảng Ngãi">
-          <img src="assets/logos/biasaigon.png" alt="Bia Sài Gòn Quảng Ngãi" loading="lazy" />
+        <div class="logo-tile" data-group="client" title="Saigon Beer — Quang Ngai JSC">
+          <img src="assets/logos/biasaigon.png" alt="Saigon Beer Quang Ngai" loading="lazy" />
         </div>
 
         <!-- Verified Global Chemical & Technical Principals -->
@@ -1894,19 +1948,19 @@
             <dl class="m-0 space-y-3.5">
               <div>
                 <dt class="text-steel-500" data-i18n="c_hq_k">Trụ sở chính</dt>
-                <dd class="m-0 mt-0.5 text-steel-950 font-medium">Lô E5.10 Ngọc Bảo Viên, P. Nghĩa Lộ, TP. Quảng Ngãi</dd>
+                <dd class="m-0 mt-0.5 text-steel-950 font-medium" data-i18n="c_hq_v">Lô E5.10 Ngọc Bảo Viên, P. Nghĩa Lộ, TP. Quảng Ngãi</dd>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <dt class="text-steel-500" data-i18n="c_sales_k">Kinh doanh &amp; Lưu huỳnh BSR</dt>
                   <dd class="m-0 mt-0.5 font-semibold tabular">
-                    <a href="tel:0974609103" class="text-pttc hover:underline whitespace-nowrap">0974.609.103</a> <span>(Mr. Duy — Zalo)</span>
+                    <a href="tel:+84974609103" class="text-pttc hover:underline whitespace-nowrap" data-i18n="phone_sales_num">0974.609.103</a> <span data-i18n="sales_rep">(Mr. Duy — Zalo)</span>
                   </dd>
                 </div>
                 <div>
                   <dt class="text-steel-500" data-i18n="c_office_k">Văn phòng</dt>
                   <dd class="m-0 mt-0.5 font-semibold tabular">
-                    <a href="tel:02553719179" class="text-steel-950 hover:text-pttc whitespace-nowrap">0255 3719 179</a> · <a href="tel:0903540179" class="text-steel-950 hover:text-pttc whitespace-nowrap">0903 540 179</a>
+                    <a href="tel:+842553719179" class="text-steel-950 hover:text-pttc whitespace-nowrap" data-i18n="phone_office_1">0255 3719 179</a> · <a href="tel:+84903540179" class="text-steel-950 hover:text-pttc whitespace-nowrap" data-i18n="phone_office_2">0903 540 179</a>
                   </dd>
                 </div>
               </div>
@@ -1924,10 +1978,10 @@
               </div>
               <div class="pt-3 border-t border-steel-200">
                 <dt class="text-steel-500" data-i18n="c_wh_k">Hệ thống kho bãi</dt>
-                <dd class="m-0 mt-1 text-steel-700 leading-relaxed">
-                  <strong>Kho 1:</strong> Lô 8–9 Khu A, CCN Đồng Dinh, Xã Nghĩa Hành, Quảng Ngãi.<br />
-                  <strong>Kho 2:</strong> KCN Tịnh Phong, Tỉnh Quảng Ngãi.<br />
-                  <strong>Kho 3:</strong> Khu vực Thanh Hóa (tuyến Nghi Sơn).
+                <dd class="m-0 mt-1 text-steel-700 leading-relaxed space-y-1">
+                  <div data-i18n="c_wh_1">Kho 1: Lô 8–9 Khu A, CCN Đồng Dinh, Xã Nghĩa Hành, Quảng Ngãi.</div>
+                  <div data-i18n="c_wh_2">Kho 2: Khu công nghiệp Tịnh Phong, Tỉnh Quảng Ngãi.</div>
+                  <div data-i18n="c_wh_3">Kho 3: Kho tại Tỉnh Thanh Hóa.</div>
                 </dd>
               </div>
             </dl>
@@ -1935,34 +1989,34 @@
         </div>
 
         <!-- Right column (7 cols): Functional B2B RFQ Draft Composer -->
-        <div class="lg:col-span-7 bg-white border border-steel-200 p-6 sm:p-9" data-reveal>
+        <div class="lg:col-span-7 bg-white border border-steel-200 p-6 sm:p-9">
           <h2 class="ts-heading text-[clamp(1.65rem,2.6vw,2.45rem)]" id="heading-contact" data-i18n="rfq_h2">
-            Tạo phiếu yêu cầu báo giá kỹ thuật.
+            Yêu cầu báo giá kỹ thuật.
           </h2>
           <p class="mt-3 text-sm sm:text-[0.96875rem] text-steel-600 leading-relaxed" data-i18n="rfq_desc">
-            Điền thông tin đơn vị và danh mục cần cung ứng. Biểu mẫu sẽ tổng hợp bản nháp chuẩn B2B để bạn gửi ngay qua ứng dụng email tới <strong>admin@pttc.com.vn</strong> hoặc sao chép gửi qua Zalo <strong class="whitespace-nowrap">0974.609.103</strong>.
+            Điền thông tin đơn vị và danh mục cần cung ứng. Biểu mẫu sẽ tổng hợp bản nháp chuẩn B2B để bạn gửi ngay qua ứng dụng email tới admin@pttc.com.vn hoặc sao chép gửi qua Zalo 0974.609.103.
           </p>
 
           <form id="rfq-form" class="mt-6 space-y-5" novalidate>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="rfq-name" class="block text-sm font-medium text-steel-800 mb-1.5" data-i18n="f_name">Họ và tên / Chức vụ *</label>
-                <input type="text" id="rfq-name" name="name" required class="field-input" placeholder="Nguyễn Văn A — Phòng Vật tư" />
+                <input type="text" id="rfq-name" name="name" required class="field-input" placeholder="Nguyễn Văn A — Phòng Vật tư" data-i18n-placeholder="f_name_ph" />
               </div>
               <div>
                 <label for="rfq-company" class="block text-sm font-medium text-steel-800 mb-1.5" data-i18n="f_company">Doanh nghiệp / Nhà máy *</label>
-                <input type="text" id="rfq-company" name="company" required class="field-input" placeholder="Tên công ty hoặc phân xưởng" />
+                <input type="text" id="rfq-company" name="company" required class="field-input" placeholder="Tên công ty hoặc phân xưởng" data-i18n-placeholder="f_company_ph" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="rfq-phone" class="block text-sm font-medium text-steel-800 mb-1.5" data-i18n="f_phone">Số điện thoại / Zalo *</label>
-                <input type="tel" id="rfq-phone" name="phone" required class="field-input tabular" placeholder="09xx xxx xxx" />
+                <input type="tel" id="rfq-phone" name="phone" required class="field-input tabular" placeholder="09xx xxx xxx" data-i18n-placeholder="f_phone_ph" />
               </div>
               <div>
                 <label for="rfq-email" class="block text-sm font-medium text-steel-800 mb-1.5" data-i18n="f_email">Email công việc</label>
-                <input type="email" id="rfq-email" name="email" class="field-input" placeholder="ten@doanhnghiep.com.vn" />
+                <input type="email" id="rfq-email" name="email" class="field-input" placeholder="ten@doanhnghiep.com.vn" data-i18n-placeholder="f_email_ph" />
               </div>
             </div>
 
@@ -1970,43 +2024,43 @@
               <div>
                 <label for="rfq-group" class="block text-sm font-medium text-steel-800 mb-1.5" data-i18n="f_group">Nhóm hạng mục chính</label>
                 <select id="rfq-group" name="group" class="field-input">
-                  <option value="Lưu huỳnh hạt BSR 99.5% (Độc quyền)">Lưu huỳnh hạt BSR 99.5% (Độc quyền)</option>
-                  <option value="Hóa chất công nghệ & Xúc tác lọc dầu">Hóa chất công nghệ &amp; Xúc tác lọc dầu</option>
-                  <option value="Hóa chất cơ bản & Xử lý nước">Hóa chất cơ bản &amp; Xử lý nước</option>
-                  <option value="Vật tư, thiết bị & Phụ tùng công nghiệp">Vật tư, thiết bị &amp; Phụ tùng công nghiệp</option>
-                  <option value="Dịch vụ làm sạch, nạp xúc tác & Kỹ thuật">Dịch vụ làm sạch, nạp xúc tác &amp; Kỹ thuật</option>
-                  <option value="Dịch vụ Logistics & Kho bãi hóa chất">Dịch vụ Logistics &amp; Kho bãi hóa chất</option>
+                  <option value="sulfur" data-i18n="opt_sulfur">Lưu huỳnh hạt BSR 99.5% (Độc quyền)</option>
+                  <option value="process" data-i18n="opt_process">Hóa chất công nghệ &amp; Xúc tác lọc dầu</option>
+                  <option value="basic" data-i18n="opt_basic">Hóa chất cơ bản &amp; Xử lý nước</option>
+                  <option value="equip" data-i18n="opt_equip">Vật tư, thiết bị &amp; Phụ tùng công nghiệp</option>
+                  <option value="service" data-i18n="opt_service">Dịch vụ làm sạch, nạp xúc tác &amp; Kỹ thuật</option>
+                  <option value="logistics" data-i18n="opt_logistics">Dịch vụ Logistics &amp; Kho bãi hóa chất</option>
                 </select>
               </div>
               <div>
                 <label for="rfq-location" class="block text-sm font-medium text-steel-800 mb-1.5" data-i18n="f_location">Địa điểm giao hàng / Khối lượng dự kiến</label>
-                <input type="text" id="rfq-location" name="location" class="field-input" placeholder="Ví dụ: Dung Quất — 50 tấn / quý" />
+                <input type="text" id="rfq-location" name="location" class="field-input" placeholder="Ví dụ: Dung Quất — 50 tấn / quý" data-i18n-placeholder="f_location_ph" />
               </div>
             </div>
 
             <!-- Selected items carried from Section 4 -->
             <div>
-              <div class="flex items-center justify-between mb-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                 <label for="rfq-items" class="block text-sm font-medium text-steel-800" data-i18n="f_items">Danh mục hàng hóa / yêu cầu kỹ thuật</label>
-                <button type="button" id="clear-rfq-items" class="text-xs text-steel-500 hover:text-signal bg-transparent border-0 p-0 cursor-pointer hidden" data-i18n="f_clear">Xóa danh sách đã chọn</button>
+                <button type="button" id="clear-rfq-items" class="inline-flex items-center min-h-[44px] px-2 text-xs font-medium text-steel-600 hover:text-signal bg-transparent border-0 cursor-pointer hidden" data-i18n="f_clear">Xóa danh sách đã chọn</button>
               </div>
               <div id="rfq-selected-pills" class="flex flex-wrap gap-2 mb-2"></div>
-              <textarea id="rfq-items" name="items" rows="4" class="field-input py-3" placeholder="Nêu rõ tên hóa chất, nồng độ, mã phụ tùng, tiêu chuẩn COA/MSDS hoặc tiến độ cần giao..."></textarea>
+              <textarea id="rfq-items" name="items" rows="4" class="field-input py-3" placeholder="Nêu rõ tên hóa chất, nồng độ, mã phụ tùng, tiêu chuẩn COA/MSDS hoặc tiến độ cần giao..." data-i18n-placeholder="f_items_ph"></textarea>
             </div>
 
-            <div id="rfq-error" class="hidden p-3.5 bg-red-50 border border-red-200 text-red-800 text-sm" role="alert"></div>
+            <div id="rfq-error" class="hidden p-3.5 bg-red-50 border border-red-300 text-red-900 text-sm" role="alert"></div>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
               <button type="submit" class="ts-button">
-                <span data-i18n="f_submit">Tạo bản nháp yêu cầu báo giá</span>
+                <span data-i18n="f_submit">Yêu cầu báo giá</span>
               </button>
-              <a href="tel:0974609103" class="ts-button ts-button--outline">
-                <span class="tabular" data-i18n="f_call">Gọi ngay <span class="whitespace-nowrap">0974.609.103</span></span>
+              <a href="tel:+84974609103" class="ts-button ts-button--outline">
+                <span class="tabular" data-i18n="f_call">Gọi ngay 0974.609.103</span>
               </a>
             </div>
           </form>
 
-          <!-- Transparent Draft Output (Never fabricates server submission) -->
+          <!-- Transparent Draft Output -->
           <div id="rfq-draft-box" class="hidden mt-6 p-5 bg-steel-50 border border-pttc/40 space-y-4" aria-live="polite">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <strong class="text-sm text-steel-950" data-i18n="draft_ready">Bản nháp RFQ đã sẵn sàng gửi (cần xác nhận gửi qua email hoặc Zalo)</strong>
@@ -2014,7 +2068,7 @@
             </div>
             <pre id="rfq-draft-preview" class="m-0 p-3.5 bg-white border border-steel-200 text-xs sm:text-sm text-steel-800 whitespace-pre-wrap font-sans leading-relaxed"></pre>
             <div class="flex flex-wrap items-center gap-3">
-              <a id="rfq-mailto-btn" href="mailto:admin@pttc.com.vn" class="ts-button ts-button--brand">
+              <a id="rfq-mailto-btn" href="mailto:admin@pttc.com.vn" class="ts-button">
                 <span data-i18n="draft_email">Mở email gửi admin@pttc.com.vn</span>
               </a>
               <button type="button" id="rfq-copy-btn" class="ts-button ts-button--outline">
@@ -2042,38 +2096,38 @@
         <p class="m-0 text-sm text-[#A9B6C5] leading-relaxed max-w-md" data-i18n="ft_about">
           Công ty Cổ phần Công nghệ Hóa dầu Việt Nam (PTTC JSC) — Cung ứng hóa chất, xúc tác, vật tư thiết bị và dịch vụ kỹ thuật cho ngành lọc hóa dầu và công nghiệp từ năm 2014.
         </p>
-        <p class="m-0 text-xs text-[#8595A8] tabular">
+        <p class="m-0 text-xs text-[#94A3B5] tabular" data-i18n="ft_legal">
           MST / ĐKKD: 4300731311 · ISO 9001:2015 · ISO 14001:2015
         </p>
       </div>
 
-      <div class="md:col-span-3 space-y-2.5 text-sm">
-        <div class="font-semibold text-white mb-3" data-i18n="ft_nav">Danh mục chính</div>
-        <div><a href="#luu-huynh-bsr" class="text-[#B6C3D1] hover:text-white no-underline" data-i18n="nav_sulfur">Lưu huỳnh hạt BSR 99.5%</a></div>
-        <div><a href="#danh-muc-hoa-chat" class="text-[#B6C3D1] hover:text-white no-underline" data-i18n="nav_chem">Danh mục hóa chất &amp; xúc tác</a></div>
-        <div><a href="#dich-vu-ky-thuat" class="text-[#B6C3D1] hover:text-white no-underline" data-i18n="nav_services">Vật tư &amp; Dịch vụ kỹ thuật</a></div>
-        <div><a href="#kho-bai-logistics" class="text-[#B6C3D1] hover:text-white no-underline" data-i18n="nav_logistics">Hệ thống kho bãi &amp; Logistics</a></div>
-        <div><a href="#chung-chi-nang-luc" class="text-[#B6C3D1] hover:text-white no-underline" data-i18n="nav_certs">Chứng chỉ năng lực</a></div>
-        <div><a href="#doi-tac-khach-hang" class="text-[#B6C3D1] hover:text-white no-underline" data-i18n="nav_partners">Đối tác &amp; Khách hàng</a></div>
+      <div class="md:col-span-3 space-y-1 text-sm">
+        <div class="font-semibold text-white mb-2" data-i18n="ft_nav">Danh mục chính</div>
+        <div><a href="#luu-huynh-bsr" class="inline-flex items-center min-h-[36px] text-[#C8D3DF] hover:text-white no-underline" data-i18n="nav_sulfur">Lưu huỳnh BSR</a></div>
+        <div><a href="#danh-muc-hoa-chat" class="inline-flex items-center min-h-[36px] text-[#C8D3DF] hover:text-white no-underline" data-i18n="nav_chem">Hóa chất</a></div>
+        <div><a href="#dich-vu-ky-thuat" class="inline-flex items-center min-h-[36px] text-[#C8D3DF] hover:text-white no-underline" data-i18n="nav_services">Vật tư &amp; Dịch vụ</a></div>
+        <div><a href="#kho-bai-logistics" class="inline-flex items-center min-h-[36px] text-[#C8D3DF] hover:text-white no-underline" data-i18n="nav_logistics">Kho bãi</a></div>
+        <div><a href="#chung-chi-nang-luc" class="inline-flex items-center min-h-[36px] text-[#C8D3DF] hover:text-white no-underline" data-i18n="nav_certs">Chứng chỉ</a></div>
+        <div><a href="#doi-tac-khach-hang" class="inline-flex items-center min-h-[36px] text-[#C8D3DF] hover:text-white no-underline" data-i18n="nav_partners">Đối tác</a></div>
       </div>
 
       <div class="md:col-span-4 space-y-2.5 text-sm">
         <div class="font-semibold text-white mb-3" data-i18n="ft_contact">Liên hệ &amp; Trụ sở</div>
-        <p class="m-0 text-[#B6C3D1]">Lô E5.10 Ngọc Bảo Viên, P. Nghĩa Lộ, TP. Quảng Ngãi</p>
-        <p class="m-0 tabular text-[#B6C3D1]">
-          Hotline: <a href="tel:0974609103" class="text-white hover:underline">0974.609.103</a> (Mr. Duy) · VP: <a href="tel:02553719179" class="text-white hover:underline">0255 3719 179</a>
+        <p class="m-0 text-[#C8D3DF]" data-i18n="c_hq_v">Lô E5.10 Ngọc Bảo Viên, P. Nghĩa Lộ, TP. Quảng Ngãi</p>
+        <p class="m-0 tabular text-[#C8D3DF]">
+          <span data-i18n="ft_hotline_lbl">Kinh doanh:</span> <a href="tel:+84974609103" class="text-white hover:underline whitespace-nowrap" data-i18n="phone_sales_num">0974.609.103</a> <span data-i18n="sales_rep_short">(Mr. Duy)</span> · <span data-i18n="ft_office_lbl">VP:</span> <a href="tel:+842553719179" class="text-white hover:underline whitespace-nowrap" data-i18n="phone_office_1">0255 3719 179</a>
         </p>
-        <p class="m-0 text-[#B6C3D1]">
+        <p class="m-0 text-[#C8D3DF]">
           Email: <a href="mailto:admin@pttc.com.vn" class="text-white hover:underline">admin@pttc.com.vn</a>
         </p>
-        <p class="m-0 text-xs text-[#8595A8] pt-1" data-i18n="ft_hours">
+        <p class="m-0 text-xs text-[#94A3B5] pt-1" data-i18n="ft_hours">
           Giờ làm việc: Thứ 2 – Thứ 6, 07:30 – 17:00
         </p>
       </div>
     </div>
 
-    <div class="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#8595A8]">
-      <span>© Công ty Cổ phần Công nghệ Hóa dầu Việt Nam (PTTC JSC).</span>
+    <div class="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#94A3B5]">
+      <span data-i18n="ft_copy">© Công ty Cổ phần Công nghệ Hóa dầu Việt Nam (PTTC JSC).</span>
       <span>Vietnam Petrochemical Technology Joint Stock Company</span>
     </div>
   </footer>
@@ -2082,7 +2136,7 @@
   <dialog id="cert-dialog" class="cert-modal" aria-labelledby="cert-dialog-title">
     <div class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-white/15">
       <h3 id="cert-dialog-title" class="m-0 text-sm sm:text-base font-medium text-white"></h3>
-      <button type="button" id="cert-dialog-close" class="min-w-[40px] min-h-[40px] px-3 bg-white/10 hover:bg-white/20 text-white border-0 rounded-[2px] cursor-pointer text-sm font-medium">
+      <button type="button" id="cert-dialog-close" class="min-w-[44px] min-h-[44px] px-3.5 bg-white/10 hover:bg-white/20 text-white border-0 rounded-[2px] cursor-pointer text-sm font-medium" data-i18n="modal_close">
         Đóng (Esc)
       </button>
     </div>
@@ -2091,24 +2145,27 @@
     </div>
   </dialog>
 
-  <!-- Taste Skill 2.6 responsive menu script -->
-  <script src="menu.js" defer></script>
-
-  <!-- Interactive Application Logic: Proof Strip, Reframe Scroll, Chemical Registry, Hub Switcher, Lightbox, VI/EN, RFQ Composer -->
+  <!-- Interactive Application Logic -->
   <script>
     (() => {
       'use strict';
 
       /* ============================================================
-         1. BILINGUAL DICTIONARY (VI / EN — verified facts only)
+         1. COMPLETE BILINGUAL DICTIONARY (VI / EN — 100% coverage)
          ============================================================ */
       let currentLang = 'vi';
 
       const I18N = {
         vi: {
           skip: 'Chuyển tới nội dung chính',
-          brand_full: 'Công ty Cổ phần Công nghệ Hóa dầu Việt Nam',
-          hotline_label: 'Kinh doanh:',
+          brand_short: 'Công nghệ Hóa dầu Việt Nam',
+          menu_btn: 'Danh mục',
+          hotline_inline: 'Kinh doanh: 0974.609.103 (Mr. Duy)',
+          phone_sales_num: '0974.609.103',
+          phone_office_1: '0255 3719 179',
+          phone_office_2: '0903 540 179',
+          sales_rep: '(Mr. Duy — Zalo)',
+          sales_rep_short: '(Mr. Duy)',
           p0_label: 'Hóa chất & xúc tác lọc dầu',
           p0_sub: 'BSR · NSRP',
           p1_label: 'Lưu huỳnh hạt BSR 99.5%',
@@ -2128,7 +2185,6 @@
           nav_certs: 'Chứng chỉ',
           nav_partners: 'Đối tác',
           cta_primary: 'Yêu cầu báo giá',
-          sticky_cta: 'Phiếu báo giá',
           sulfur_cap: 'Bốc xếp lô hàng Lưu huỳnh hạt BSR đóng bao jumbo tại bãi xuất hàng Quảng Ngãi.',
           spec_origin_k: 'Nguồn sản xuất',
           spec_origin_v: 'Công ty CP Lọc hóa dầu Bình Sơn (BSR)',
@@ -2138,22 +2194,22 @@
           spec_direct_k: 'Phụ trách báo giá trực tiếp',
           sulfur_h2: 'Phân phối độc quyền Lưu huỳnh hạt BSR.',
           sulfur_lead: 'PTTC JSC cung ứng trực tiếp sản phẩm Lưu huỳnh hạt 99.5% từ Nhà máy Lọc dầu Dung Quất với nguồn gốc rõ ràng, chất lượng hạt đồng đều và tiến độ giao hàng toàn quốc.',
-          sulfur_cta: 'Nhận báo giá Lưu huỳnh BSR',
+          sulfur_cta: 'Yêu cầu báo giá Lưu huỳnh BSR',
           clue_h2: 'Hạt đồng đều, tồn kho sẵn sàng.',
           clue_p: 'Hạt lưu huỳnh thương phẩm đạt độ đồng đều cao, giảm bụi phát sinh trong quá trình nạp liệu lò đốt và vận chuyển đường dài. Hệ thống kho đóng kiện bao jumbo giúp PTTC JSC đáp ứng liên tục các hợp đồng cung ứng sản lượng lớn cho nhà máy phân bón và hóa chất.',
           clue_cap_whole: 'Khu vực bảo quản hàng bao jumbo trong kho kín — giữ khô ráo và kiểm soát xuất nhập theo lô.',
           clue_cap_macro: 'Cận cảnh mẫu Lưu huỳnh hạt 99.5% sản xuất tại Nhà máy Lọc dầu Bình Sơn (BSR).',
           chem_h2: 'Hóa chất công nghệ, xúc tác & cơ bản.',
-          chem_lead: 'Tra cứu trực tiếp theo nhóm phân xưởng hoặc công thức hóa học. Chọn các mặt hàng cần báo giá để chuyển thẳng vào phiếu yêu cầu kỹ thuật phía dưới.',
+          chem_lead: 'Tra cứu trực tiếp theo nhóm phân xưởng hoặc công thức hóa học. Chọn các mặt hàng cần báo giá để chuyển thẳng vào biểu mẫu yêu cầu báo giá phía dưới.',
           chem_search_label: 'Tìm nhanh theo tên, công thức hoặc phân xưởng',
+          chem_search_ph: 'Ví dụ: NaOH, H2SO4, Demulsifier, RFCC, RO, Unicat...',
           tab_process: 'Hóa chất công nghệ lọc dầu',
           tab_catalysts: 'Xúc tác & Hấp phụ',
           tab_additives: 'Phụ gia nhiên liệu & Polyme',
           tab_basic: 'Hóa chất cơ bản',
           tab_water: 'Xử lý nước & Dệt nhuộm',
-          rfq_basket_title: 'Mặt hàng đã chọn vào phiếu báo giá',
-          rfq_basket_empty: 'Chưa chọn mặt hàng cụ thể — bạn có thể chọn ở bảng bên trái hoặc nhập trực tiếp tại mục Liên hệ.',
-          rfq_basket_go: 'Chuyển tới phiếu yêu cầu báo giá',
+          rfq_basket_title: 'Mặt hàng đã chọn để yêu cầu báo giá',
+          rfq_basket_empty: 'Chưa chọn mặt hàng cụ thể — bạn có thể chọn ở bảng bên trái hoặc nhập trực tiếp tại mục Yêu cầu báo giá.',
           svc_h2: 'Thiết bị chính hãng & dịch vụ tại nhà máy.',
           svc_lead: 'Bên cạnh cung ứng hóa chất, PTTC JSC trực tiếp triển khai các hạng mục bảo dưỡng, làm sạch thiết bị công nghệ và cung cấp phụ tùng cơ khí chính hãng cho nhà máy lọc dầu và khu công nghiệp.',
           svc_left_h3: 'Dịch vụ kỹ thuật & làm sạch công nghiệp',
@@ -2176,12 +2232,23 @@
           log_h2: 'Ba điểm kho Quảng Ngãi & Thanh Hóa.',
           log_lead: 'Hệ thống kho bãi trang bị đầy đủ PCCC, thông gió, kiểm soát nhiệt độ và an ninh 24/7 — đáp ứng điều kiện bảo quản nghiêm ngặt cho hóa chất nguy hiểm và hạt nhựa PP.',
           hub1_title: 'Kho 1 — Cụm CN Đồng Dinh, Quảng Ngãi',
+          hub1_tag: 'Quảng Ngãi',
           hub1_addr: 'Lô 8–9 Khu A, Cụm công nghiệp Đồng Dinh, Xã Nghĩa Hành, Tỉnh Quảng Ngãi. Lưu trữ hóa chất công nghiệp, bao jumbo và điều phối đội xe chuyên dụng.',
           hub2_title: 'Kho 2 & Nhà xưởng — KCN Tịnh Phong',
+          hub2_tag: 'KCN Tịnh Phong',
           hub2_addr: 'Khu công nghiệp Tịnh Phong, Tỉnh Quảng Ngãi. Kho trung chuyển và nhà xưởng tiếp giáp hành lang lọc hóa dầu Dung Quất — BSR và các KCN miền Trung.',
           hub3_title: 'Kho 3 — Điểm kho Thanh Hóa',
+          hub3_tag: 'Thanh Hóa',
           hub3_addr: 'Hệ thống kho lưu trữ tại Thanh Hóa phục vụ cung ứng kịp thời hóa chất, hạt nhựa PP và vật tư kỹ thuật cho Nhà máy Lọc hóa dầu Nghi Sơn (NSRP) và khu vực phía Bắc.',
           corridor_label: 'Hành lang cung ứng Bắc Trung Bộ — Miền Trung',
+          svg_s1_t: 'Đồng Dinh',
+          svg_s1_s: 'Kho 1',
+          svg_s2_t: 'KCN Tịnh Phong',
+          svg_s2_s: 'Kho 2 & Xưởng',
+          svg_s3_t: 'BSR Dung Quất',
+          svg_s3_s: 'Lưu huỳnh 99.5%',
+          svg_s4_t: 'Thanh Hóa',
+          svg_s4_s: 'Kho 3 · NSRP',
           log_c1_t: 'Chuẩn HSE & PCCC',
           log_c1_p: 'Trang bị PCCC, thông gió, kiểm soát nhiệt độ và an ninh trực 24/7.',
           log_c2_t: 'Phương tiện chuyên dụng',
@@ -2191,6 +2258,7 @@
           cert_h2: 'Chứng chỉ ISO và năng lực từ năm 2014.',
           cert_lead: 'Mọi hoạt động cung ứng hóa chất và dịch vụ kỹ thuật tại PTTC JSC đều vận hành theo hệ thống ISO 9001:2015, ISO 14001:2015 và đầy đủ giấy phép an toàn hóa chất, PCCC.',
           cert_table_title: 'Hồ sơ năng lực & chứng nhận được công nhận',
+          tax_code_lbl: 'MST 4300731311',
           cert_r1: 'Hệ thống quản lý chất lượng do VIETCERT chứng nhận — áp dụng cho kinh doanh hóa chất công nghiệp, kho bãi và vận tải.',
           cert_r2: 'Hệ thống quản lý môi trường (VIETCERT) — kiểm soát chặt chẽ an toàn môi trường trong bảo quản và giao nhận hóa chất.',
           cert_r3_k: 'Giấy phép hóa chất & PCCC',
@@ -2217,35 +2285,62 @@
           bookend_cap: 'Tư vấn kỹ thuật và báo giá trực tiếp cho nhà máy lọc hóa dầu và sản xuất công nghiệp.',
           contact_dir_title: 'Thông tin liên hệ trực tiếp — PTTC JSC',
           c_hq_k: 'Trụ sở chính',
+          c_hq_v: 'Lô E5.10 Ngọc Bảo Viên, P. Nghĩa Lộ, TP. Quảng Ngãi',
           c_sales_k: 'Kinh doanh & Lưu huỳnh BSR',
           c_office_k: 'Văn phòng',
           c_hours_k: 'Giờ làm việc',
           c_hours_v: 'Thứ 2 – Thứ 6: 07:30 – 17:00',
           c_wh_k: 'Hệ thống kho bãi',
-          rfq_h2: 'Tạo phiếu yêu cầu báo giá kỹ thuật.',
+          c_wh_1: 'Kho 1: Lô 8–9 Khu A, CCN Đồng Dinh, Xã Nghĩa Hành, Quảng Ngãi.',
+          c_wh_2: 'Kho 2: Khu công nghiệp Tịnh Phong, Tỉnh Quảng Ngãi.',
+          c_wh_3: 'Kho 3: Kho tại Tỉnh Thanh Hóa.',
+          rfq_h2: 'Yêu cầu báo giá kỹ thuật.',
           rfq_desc: 'Điền thông tin đơn vị và danh mục cần cung ứng. Biểu mẫu sẽ tổng hợp bản nháp chuẩn B2B để bạn gửi ngay qua ứng dụng email tới admin@pttc.com.vn hoặc sao chép gửi qua Zalo 0974.609.103.',
           f_name: 'Họ và tên / Chức vụ *',
+          f_name_ph: 'Nguyễn Văn A — Phòng Vật tư',
           f_company: 'Doanh nghiệp / Nhà máy *',
+          f_company_ph: 'Tên công ty hoặc phân xưởng',
           f_phone: 'Số điện thoại / Zalo *',
+          f_phone_ph: '09xx xxx xxx',
           f_email: 'Email công việc',
+          f_email_ph: 'ten@doanhnghiep.com.vn',
           f_group: 'Nhóm hạng mục chính',
+          opt_sulfur: 'Lưu huỳnh hạt BSR 99.5% (Độc quyền)',
+          opt_process: 'Hóa chất công nghệ & Xúc tác lọc dầu',
+          opt_basic: 'Hóa chất cơ bản & Xử lý nước',
+          opt_equip: 'Vật tư, thiết bị & Phụ tùng công nghiệp',
+          opt_service: 'Dịch vụ làm sạch, nạp xúc tác & Kỹ thuật',
+          opt_logistics: 'Dịch vụ Logistics & Kho bãi hóa chất',
           f_location: 'Địa điểm giao hàng / Khối lượng dự kiến',
+          f_location_ph: 'Ví dụ: Dung Quất — 50 tấn / quý',
           f_items: 'Danh mục hàng hóa / yêu cầu kỹ thuật',
+          f_items_ph: 'Nêu rõ tên hóa chất, nồng độ, mã phụ tùng, tiêu chuẩn COA/MSDS hoặc tiến độ cần giao...',
           f_clear: 'Xóa danh sách đã chọn',
-          f_submit: 'Tạo bản nháp yêu cầu báo giá',
+          f_submit: 'Yêu cầu báo giá',
           f_call: 'Gọi ngay 0974.609.103',
-          draft_ready: 'Bản nháp RFQ đã sẵn sàng gửi (cần xác nhận gửi qua email hoặc Zalo)',
+          draft_ready: 'Bản nháp yêu cầu báo giá đã sẵn sàng (cần xác nhận gửi qua email hoặc Zalo)',
           draft_email: 'Mở email gửi admin@pttc.com.vn',
           draft_copy: 'Sao chép nội dung (gửi Zalo)',
           ft_about: 'Công ty Cổ phần Công nghệ Hóa dầu Việt Nam (PTTC JSC) — Cung ứng hóa chất, xúc tác, vật tư thiết bị và dịch vụ kỹ thuật cho ngành lọc hóa dầu và công nghiệp từ năm 2014.',
+          ft_legal: 'MST / ĐKKD: 4300731311 · ISO 9001:2015 · ISO 14001:2015',
           ft_nav: 'Danh mục chính',
           ft_contact: 'Liên hệ & Trụ sở',
+          ft_hotline_lbl: 'Kinh doanh:',
+          ft_office_lbl: 'VP:',
           ft_hours: 'Giờ làm việc: Thứ 2 – Thứ 6, 07:30 – 17:00',
+          ft_copy: '© Công ty Cổ phần Công nghệ Hóa dầu Việt Nam (PTTC JSC).',
+          modal_close: 'Đóng (Esc)',
         },
         en: {
           skip: 'Skip to main content',
-          brand_full: 'Vietnam Petrochemical Technology Joint Stock Company',
-          hotline_label: 'Sales:',
+          brand_short: 'Vietnam Petrochemical Technology',
+          menu_btn: 'Menu',
+          hotline_inline: 'Sales: +84 974 609 103 (Mr. Duy)',
+          phone_sales_num: '+84 974 609 103',
+          phone_office_1: '+84 255 3719 179',
+          phone_office_2: '+84 903 540 179',
+          sales_rep: '(Mr. Duy — Zalo)',
+          sales_rep_short: '(Mr. Duy)',
           p0_label: 'Refinery chemicals & catalysts',
           p0_sub: 'BSR · NSRP',
           p1_label: 'BSR Granular Sulfur 99.5%',
@@ -2265,7 +2360,6 @@
           nav_certs: 'Certificates',
           nav_partners: 'Partners',
           cta_primary: 'Request quotation',
-          sticky_cta: 'RFQ Draft',
           sulfur_cap: 'Loading jumbo bags of BSR Granular Sulfur 99.5% onto PTTC JSC flatbed fleet in Quang Ngai.',
           spec_origin_k: 'Manufacturer',
           spec_origin_v: 'Binh Son Refining and Petrochemical JSC (BSR)',
@@ -2275,22 +2369,22 @@
           spec_direct_k: 'Direct sales desk',
           sulfur_h2: 'Exclusive BSR Granular Sulfur 99.5%.',
           sulfur_lead: 'PTTC JSC supplies consistent, traceable Granular Sulfur directly from Dung Quat Refinery with competitive pricing and nationwide bulk delivery.',
-          sulfur_cta: 'Request BSR Sulfur quote',
+          sulfur_cta: 'Request BSR Sulfur quotation',
           clue_h2: 'Uniform granules, ready inventory.',
           clue_p: 'Uniform granular morphology minimizes dust during furnace feeding and long-haul transport. Covered jumbo-bag warehousing enables uninterrupted supply for high-volume fertilizer and industrial chemical plants.',
           clue_cap_whole: 'Indoor jumbo-bag storage bay managed by lot for moisture protection and dispatch control.',
           clue_cap_macro: 'Close-up sample of 99.5% Granular Sulfur produced at Binh Son Refinery (BSR).',
           chem_h2: 'Process chemicals, catalysts & reagents.',
-          chem_lead: 'Filter by refinery unit or chemical formula. Add items to carry your exact specification list directly into the technical quotation draft below.',
+          chem_lead: 'Filter by refinery unit or chemical formula. Add items to carry your exact specification list directly into the quotation request form below.',
           chem_search_label: 'Search by chemical name, formula, or unit',
+          chem_search_ph: 'e.g. NaOH, H2SO4, Demulsifier, RFCC, RO, Unicat...',
           tab_process: 'Refinery Process Chemicals',
           tab_catalysts: 'Catalysts & Absorbents',
           tab_additives: 'Fuel & Polymer Additives',
           tab_basic: 'Basic Chemicals',
           tab_water: 'Water Treatment & Textile',
           rfq_basket_title: 'Selected items for quotation',
-          rfq_basket_empty: 'No items picked yet — select from the registry or type requirements directly in the Contact section.',
-          rfq_basket_go: 'Go to quotation form',
+          rfq_basket_empty: 'No items picked yet — select from the catalog or type requirements directly in the Request quotation form.',
           svc_h2: 'OEM equipment & on-site refinery services.',
           svc_lead: 'Alongside chemical supply, PTTC JSC executes industrial cleaning, catalyst handling, corrosion protection, and genuine mechanical equipment sourcing.',
           svc_left_h3: 'Technical & industrial cleaning services',
@@ -2309,16 +2403,27 @@
           svc_r3: 'Mechanical, electrical & piping: Pump, crane, and compressor spares, hydraulic hoses, gaskets, alloy/carbon steel piping, Allen-Bradley controls.',
           svc_r4: 'Laboratory & raw materials: Laboratory instruments and tools, metallic solid sheets/plates, wire mesh, and toggle clamps.',
           svc_right_note: 'Supplied to BSR, NSRP, Bekaert, Hoya Lens, Millennium',
-          add_rfq_short: '+ Add to RFQ',
+          add_rfq_short: '+ Add to quotation',
           log_h2: 'Three Quang Ngai & Thanh Hoa hubs.',
           log_lead: 'Equipped with certified fire protection, ventilation, temperature control, and 24/7 security for hazardous industrial chemicals and polypropylene resins.',
-          hub1_title: 'Warehouse 1 — Dong Dinh Industrial Cluster, Quang Ngai',
-          hub1_addr: 'Lot 8–9 Zone A, Dong Dinh Industrial Cluster, Nghia Hanh, Quang Ngai. Industrial chemical storage, jumbo bags, and specialized fleet dispatch.',
-          hub2_title: 'Warehouse 2 & Factory — Tinh Phong IZ, Quang Ngai',
-          hub2_addr: 'Tinh Phong Industrial Zone, Quang Ngai. Staging hub serving the Dung Quat Refinery (BSR) corridor and Central Vietnam industrial parks.',
+          hub1_title: 'Warehouse 1 — Dong Dinh Industrial Cluster',
+          hub1_tag: 'Quang Ngai',
+          hub1_addr: 'Lot 8–9 Zone A, Dong Dinh Industrial Cluster, Nghia Hanh, Quang Ngai Province. Industrial chemical storage, jumbo bags, and specialized fleet dispatch.',
+          hub2_title: 'Warehouse 2 & Facility — Tinh Phong IZ',
+          hub2_tag: 'Tinh Phong IZ',
+          hub2_addr: 'Tinh Phong Industrial Zone, Quang Ngai Province. Staging hub serving the Dung Quat Refinery (BSR) corridor and Central Vietnam industrial parks.',
           hub3_title: 'Warehouse 3 — Thanh Hoa Hub',
-          hub3_addr: 'Dedicated storage in Thanh Hoa ensuring timely chemical, PP resin, and equipment delivery for Nghi Son Refinery (NSRP) and Northern plants.',
+          hub3_tag: 'Thanh Hoa',
+          hub3_addr: 'Dedicated storage in Thanh Hoa Province ensuring timely chemical, PP resin, and equipment delivery for Nghi Son Refinery (NSRP) and Northern plants.',
           corridor_label: 'Central & North-Central Refinery Supply Corridor',
+          svg_s1_t: 'Dong Dinh',
+          svg_s1_s: 'Warehouse 1',
+          svg_s2_t: 'Tinh Phong IZ',
+          svg_s2_s: 'Warehouse 2',
+          svg_s3_t: 'BSR Dung Quat',
+          svg_s3_s: 'Sulfur 99.5%',
+          svg_s4_t: 'Thanh Hoa',
+          svg_s4_s: 'Warehouse 3',
           log_c1_t: 'HSE & Fire Safety',
           log_c1_p: 'Certified fire suppression, ventilation, temperature monitoring, and 24/7 security.',
           log_c2_t: 'Specialized Fleet',
@@ -2328,6 +2433,7 @@
           cert_h2: 'ISO certifications & record since 2014.',
           cert_lead: 'Every chemical supply and technical service operates under ISO 9001:2015, ISO 14001:2015, official chemical business licensing, and certified HSE training.',
           cert_table_title: 'Verified credentials & regulatory compliance',
+          tax_code_lbl: 'Tax ID 4300731311',
           cert_r1: 'Quality Management System certified by VIETCERT covering industrial chemical trading, warehousing, and transport.',
           cert_r2: 'Environmental Management System certified by VIETCERT governing chemical storage and handling compliance.',
           cert_r3_k: 'Chemical & Fire Safety Licenses',
@@ -2354,35 +2460,93 @@
           bookend_cap: 'Direct technical consultation and quotation for refineries and heavy industrial plants.',
           contact_dir_title: 'Direct contact directory — PTTC JSC',
           c_hq_k: 'Headquarters',
+          c_hq_v: 'Lot E5.10 Ngoc Bao Vien, Nghia Lo Ward, Quang Ngai City, Vietnam',
           c_sales_k: 'Sales & BSR Sulfur Desk',
           c_office_k: 'Office',
           c_hours_k: 'Working hours',
-          c_hours_v: 'Mon – Fri: 07:30 – 17:00',
+          c_hours_v: 'Mon – Fri: 07:30 – 17:00 (ICT)',
           c_wh_k: 'Warehouse network',
-          rfq_h2: 'Prepare a technical quotation request (RFQ).',
-          rfq_desc: 'Enter your plant details and required chemicals or parts. This form builds a structured B2B draft you can open directly in your email client to admin@pttc.com.vn or copy for Zalo (+84 974 609 103).',
+          c_wh_1: 'Warehouse 1: Lot 8–9 Zone A, Dong Dinh Industrial Cluster, Nghia Hanh, Quang Ngai.',
+          c_wh_2: 'Warehouse 2: Tinh Phong Industrial Zone, Quang Ngai Province.',
+          c_wh_3: 'Warehouse 3: Thanh Hoa Province, Vietnam.',
+          rfq_h2: 'Request a technical quotation.',
+          rfq_desc: 'Enter your plant details and required chemicals or spare parts. This form prepares a structured B2B draft to open in your email client to admin@pttc.com.vn or copy for Zalo (+84 974 609 103).',
           f_name: 'Full name / Title *',
+          f_name_ph: 'John Smith — Procurement Manager',
           f_company: 'Company / Plant *',
+          f_company_ph: 'Company name or industrial plant',
           f_phone: 'Phone / Zalo *',
+          f_phone_ph: '+84 9xx xxx xxx',
           f_email: 'Work email',
+          f_email_ph: 'name@company.com',
           f_group: 'Primary inquiry category',
+          opt_sulfur: 'BSR Granular Sulfur 99.5% (Exclusive)',
+          opt_process: 'Refinery Process Chemicals & Catalysts',
+          opt_basic: 'Basic Chemicals & Water Treatment',
+          opt_equip: 'Industrial Equipment & OEM Spare Parts',
+          opt_service: 'Chemical Cleaning, Catalyst & Technical Services',
+          opt_logistics: 'Chemical Logistics & HSE Warehousing',
           f_location: 'Delivery location / Estimated volume',
+          f_location_ph: 'e.g. Dung Quat — 50 MT / quarter',
           f_items: 'Required items / Technical specifications',
+          f_items_ph: 'Specify chemical names, concentration, part numbers, COA/MSDS requirements, or delivery schedule...',
           f_clear: 'Clear selected items',
-          f_submit: 'Build RFQ draft',
+          f_submit: 'Request quotation',
           f_call: 'Call +84 974 609 103',
-          draft_ready: 'RFQ draft ready (confirm dispatch via email client or Zalo)',
+          draft_ready: 'Quotation draft ready (confirm dispatch via email client or Zalo)',
           draft_email: 'Open email to admin@pttc.com.vn',
           draft_copy: 'Copy text (for Zalo / internal)',
           ft_about: 'Vietnam Petrochemical Technology Joint Stock Company (PTTC JSC) — Supplying process chemicals, catalysts, industrial equipment, and technical services since 2014.',
+          ft_legal: 'Business Reg. / Tax ID: 4300731311 · ISO 9001:2015 · ISO 14001:2015',
           ft_nav: 'Navigation',
           ft_contact: 'Headquarters & Contacts',
-          ft_hours: 'Working hours: Monday – Friday, 07:30 – 17:00',
+          ft_hotline_lbl: 'Sales:',
+          ft_office_lbl: 'Office:',
+          ft_hours: 'Working hours: Monday – Friday, 07:30 – 17:00 (ICT)',
+          ft_copy: '© Vietnam Petrochemical Technology Joint Stock Company (PTTC JSC).',
+          modal_close: 'Close (Esc)',
         },
       };
 
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
       /* ============================================================
-         2. OPENING PROOF STRIP INTERACTION (Bases aligned, top lifts)
+         2. MOBILE / TABLET MENU DRAWER (< 1024px)
+         ============================================================ */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNavPanel = document.getElementById('mobile-nav-panel');
+
+      function closeMobileMenu(restoreFocus = false) {
+        if (!mobileNavPanel || mobileNavPanel.hidden) return;
+        mobileNavPanel.hidden = true;
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        if (restoreFocus) mobileMenuBtn.focus();
+      }
+
+      if (mobileMenuBtn && mobileNavPanel) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const opening = mobileNavPanel.hidden;
+          mobileNavPanel.hidden = !opening;
+          mobileMenuBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        });
+        mobileNavPanel.addEventListener('click', (e) => {
+          if (e.target.closest('a')) closeMobileMenu(false);
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !mobileNavPanel.hidden) closeMobileMenu(true);
+        });
+        document.addEventListener('click', (e) => {
+          if (!mobileNavPanel.hidden && !mobileNavPanel.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+            closeMobileMenu(false);
+          }
+        });
+        window.addEventListener('resize', () => {
+          if (window.innerWidth >= 1024) closeMobileMenu(false);
+        });
+      }
+
+      /* ============================================================
+         3. OPENING PROOF STRIP INTERACTION
          ============================================================ */
       const PROOF_ITEMS = [
         {
@@ -2391,7 +2555,6 @@
           enH1: 'Refinery chemicals & equipment.',
           viCtx: 'Thành lập năm 2014 tại Quảng Ngãi, PTTC JSC cung ứng hóa chất công nghệ, xúc tác, thiết bị và phân phối độc quyền Lưu huỳnh hạt BSR 99.5% cho ngành lọc hóa dầu và công nghiệp nặng.',
           enCtx: 'Established in 2014 in Quang Ngai, PTTC JSC supplies process chemicals, catalysts, industrial spare parts, and is the exclusive distributor of BSR Granular Sulfur 99.5%.',
-          href: '#danh-muc-hoa-chat',
           viCap: 'Tư vấn kỹ thuật và báo giá trực tiếp cho nhà máy lọc hóa dầu và sản xuất công nghiệp.',
           enCap: 'Direct technical consultation and quotation for refineries and heavy industrial plants.',
         },
@@ -2401,7 +2564,6 @@
           enH1: 'Exclusive BSR Granular Sulfur 99.5%.',
           viCtx: 'Nguồn hàng chính hãng từ Công ty CP Lọc hóa dầu Bình Sơn (BSR) — đáp ứng sản xuất phân bón, hóa chất công nghiệp, xử lý nước và luyện kim với tiến độ giao hàng toàn quốc.',
           enCtx: 'Direct, traceable 99.5% Granular Sulfur manufactured by Binh Son Refining and Petrochemical JSC (BSR) for fertilizers, chemicals, water treatment, and metallurgy.',
-          href: '#luu-huynh-bsr',
           viCap: 'Xuất hàng trực tiếp Lưu huỳnh hạt BSR 99.5% đóng bao jumbo — Liên hệ 0974.609.103 (Mr. Duy).',
           enCap: 'Direct BSR 99.5% Granular Sulfur jumbo-bag dispatch — Contact +84 974 609 103 (Mr. Duy).',
         },
@@ -2411,7 +2573,6 @@
           enH1: 'Refinery cleaning & field services.',
           viCtx: 'Đội ngũ kỹ thuật thực địa triển khai làm sạch tháp chưng cất, phân xưởng RFCC, thiết bị phản ứng Isomer hóa, bồn bể và chống ăn mòn bằng vật liệu Belzona.',
           enCtx: 'Field teams executing chemical and mechanical cleaning for distillation towers, RFCC units, isomerization reactors, pipelines, and Belzona corrosion protection.',
-          href: '#dich-vu-ky-thuat',
           viCap: 'Dịch vụ kỹ thuật thực địa tại nhà máy lọc dầu và phân xưởng công nghiệp.',
           enCap: 'On-site technical cleaning and maintenance services for refineries and industrial plants.',
         },
@@ -2421,7 +2582,6 @@
           enH1: 'HSE warehousing & chemical fleet.',
           viCtx: 'Hệ thống 3 điểm kho tại Đồng Dinh, KCN Tịnh Phong (Quảng Ngãi) và Thanh Hóa kết hợp đội xe chuyên dụng vận chuyển hóa chất và hạt nhựa PP kiểm soát 24/7.',
           enCtx: 'Three strategic warehouse hubs in Dong Dinh, Tinh Phong IZ (Quang Ngai), and Thanh Hoa operating specialized fleets for hazardous chemicals and PP resins.',
-          href: '#kho-bai-logistics',
           viCap: 'Hệ thống 3 kho bãi Quảng Ngãi – Thanh Hóa và đội xe chuyên dụng vận chuyển hóa chất.',
           enCap: 'Three Quang Ngai & Thanh Hoa warehouse hubs and specialized chemical transport fleet.',
         },
@@ -2431,7 +2591,6 @@
           enH1: 'Basic chemicals & water treatment.',
           viCtx: 'Cung ứng ổn định H₂SO₄, NaOH lỏng/rắn, PAC, PAM, màng RO Lanxess, nhựa trao đổi ion Nitto Denko, than hoạt tính Calgon Carbon và hóa chất dệt nhuộm.',
           enCtx: 'Reliable bulk supply of H₂SO₄, liquid/solid NaOH, PAC, PAM, Lanxess RO membranes, Nitto Denko ion-exchange resins, Calgon Carbon, and textile reagents.',
-          href: '#danh-muc-hoa-chat',
           viCap: 'Hóa chất cơ bản và hóa chất xử lý nước thải công nghiệp đóng kiện tiêu chuẩn.',
           enCap: 'Standard palletized industrial basic chemicals and wastewater treatment reagents.',
         },
@@ -2443,8 +2602,6 @@
       const heroContext = document.getElementById('hero-context');
       const bookendImg = document.getElementById('bookend-img');
       const bookendCaption = document.getElementById('bookend-caption');
-
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
       function swapImageSmooth(imgEl, newSrc, newAlt) {
         if (!imgEl || imgEl.getAttribute('src') === newSrc) {
@@ -2492,7 +2649,6 @@
           swapTextSmooth(heroHeadline, nextH1);
           swapTextSmooth(heroContext, nextCtx);
         }
-        // Carry the chosen visual into the closing bookend
         bookendImg.src = item.img;
         bookendCaption.textContent = currentLang === 'vi' ? item.viCap : item.enCap;
       }
@@ -2515,7 +2671,7 @@
       });
 
       /* ============================================================
-         3. CHEMICAL REGISTRY DATA (100% sourced from pttc.com.vn & PPTX)
+         4. CHEMICAL REGISTRY DATA
          ============================================================ */
       const CHEMICALS = {
         process: {
@@ -2575,14 +2731,14 @@
           viCaption: 'Dự trữ ổn định tại hệ thống kho Quảng Ngãi và Thanh Hóa, đáp ứng giao hàng linh hoạt bằng xe bồn, phuy, IBC tank và bao jumbo.',
           enCaption: 'Continuously stocked across Quang Ngai and Thanh Hoa warehouses for flexible bulk, IBC, drum, and jumbo-bag delivery.',
           items: [
-            { name: 'NaOH rắn & NaOH lỏng (32%, 45%, 50%)', vi: 'Xút ăn da dạng vảy/hạt và dung dịch xút công nghiệp nhiều nồng độ', en: 'Solid caustic soda & liquid NaOH (32%, 45%, 50%)' },
-            { name: 'H₂SO₄ (Axit Sunfuric)', vi: 'Axit sunfuric công nghiệp phục vụ lọc dầu, xử lý nước & phân bón', en: 'Industrial sulfuric acid' },
+            { name: 'NaOH (32%, 45%, 50% & Solid)', vi: 'Xút ăn da dạng vảy/hạt và dung dịch xút công nghiệp nhiều nồng độ', en: 'Solid caustic soda & liquid NaOH (32%, 45%, 50%)' },
+            { name: 'H₂SO₄ (Sulfuric Acid)', vi: 'Axit sunfuric công nghiệp phục vụ lọc dầu, xử lý nước & phân bón', en: 'Industrial sulfuric acid' },
             { name: 'HCl & H₃PO₄', vi: 'Axit Clohydric và Axit Photphoric công nghiệp', en: 'Hydrochloric acid (HCl) & Phosphoric acid (H₃PO₄)' },
             { name: 'Soda Ash Light (Na₂CO₃) & Na₂SO₄', vi: 'Soda nhẹ và Natri Sunfat công nghiệp', en: 'Soda ash light (Na₂CO₃) & Sodium sulfate (Na₂SO₄)' },
             { name: 'STPP (Sodium Tripolyphosphate)', vi: 'Hóa chất tẩy rửa và xử lý nước công nghiệp', en: 'Sodium tripolyphosphate (STPP)' },
             { name: 'Liquid Propylene', vi: 'Propylene lỏng nguyên liệu cho công nghiệp hóa dầu', en: 'Liquid propylene petrochemical feedstock' },
             { name: 'N-methylethanolamine (MDEA)', vi: 'Dung môi hấp thụ khí chua trong hệ thống xử lý khí lọc dầu', en: 'N-methylethanolamine for gas sweetening' },
-            { name: 'Rock-salt (Muối công nghiệp)', vi: 'Muối tinh/muối mỏ tái sinh hệ thống làm mềm nước & công nghiệp', en: 'Industrial rock-salt' },
+            { name: 'Rock-salt (Industrial Salt)', vi: 'Muối tinh/muối mỏ tái sinh hệ thống làm mềm nước & công nghiệp', en: 'Industrial rock-salt' },
           ],
         },
         water: {
@@ -2594,11 +2750,11 @@
           items: [
             { name: 'PAM+ / PAM- & PAC', vi: 'Polymer trợ lắng Cation/Anion và chất keo tụ Poly Aluminium Chloride', en: 'Cationic/anionic polyacrylamide (PAM) & PAC coagulant' },
             { name: 'NaOCl & Na₃PO₄', vi: 'Natri Hypoclorit khử trùng và Trinatri Photphat xử lý nồi hơi', en: 'Sodium hypochlorite & trisodium phosphate' },
-            { name: 'Phèn nhôm sunphat, FeSO₄, FeCl₃', vi: 'Hóa chất keo tụ, tạo bông cho trạm xử lý nước thải công nghiệp', en: 'Aluminum sulfate, ferrous sulfate & ferric chloride' },
-            { name: 'Màng RO / MF / UF (Lanxess)', vi: 'Màng lọc thẩm thấu ngược RO, siêu lọc UF/MF và hóa chất rửa màng', en: 'Lanxess RO / MF / UF membranes & membrane cleaners' },
-            { name: 'Nhựa trao đổi ion (Nitto Denko)', vi: 'Hạt nhựa trao đổi ion làm mềm và khử khoáng nước lò hơi', en: 'Nitto Denko ion-exchange resins for demineralization' },
-            { name: 'Than hoạt tính (Calgon Carbon)', vi: 'Than hoạt tính dạng hạt, cát lọc cho hệ thống lọc tinh công nghiệp', en: 'Calgon Carbon activated carbon & granular filter media' },
-            { name: 'Hóa chất dệt nhuộm (Na₂S₂O₄, H₂O₂)', vi: 'Natri hydrosunfit, chất nhuộm, Acid Acetic, Acid Citric, NaCl, H₂O₂', en: 'Textile dyeing reagents: Na₂S₂O₄, acetic/citric acid, H₂O₂, NaCl' },
+            { name: 'Aluminum Sulfate, FeSO₄, FeCl₃', vi: 'Phèn nhôm sunphat và hóa chất keo tụ cho trạm xử lý nước thải', en: 'Aluminum sulfate, ferrous sulfate & ferric chloride' },
+            { name: 'RO / MF / UF Membranes (Lanxess)', vi: 'Màng lọc thẩm thấu ngược RO, siêu lọc UF/MF và hóa chất rửa màng', en: 'Lanxess RO / MF / UF membranes & membrane cleaners' },
+            { name: 'Ion-Exchange Resins (Nitto Denko)', vi: 'Hạt nhựa trao đổi ion làm mềm và khử khoáng nước lò hơi', en: 'Nitto Denko ion-exchange resins for demineralization' },
+            { name: 'Activated Carbon (Calgon Carbon)', vi: 'Than hoạt tính dạng hạt, cát lọc cho hệ thống lọc tinh công nghiệp', en: 'Calgon Carbon activated carbon & granular filter media' },
+            { name: 'Textile Chemicals (Na₂S₂O₄, H₂O₂)', vi: 'Natri hydrosunfit, chất nhuộm, Acid Acetic, Acid Citric, NaCl, H₂O₂', en: 'Textile dyeing reagents: Na₂S₂O₄, acetic/citric acid, H₂O₂, NaCl' },
           ],
         },
       };
@@ -2641,8 +2797,8 @@
         if (!rows.length) {
           chemContainer.innerHTML = `<div class="py-8 text-sm text-steel-600">${
             currentLang === 'vi'
-              ? 'Không tìm thấy mặt hàng trùng khớp trong danh mục tóm tắt. Vui lòng nhập trực tiếp tên hoặc CAS vào phiếu báo giá — PTTC JSC cung ứng theo đặt hàng kỹ thuật.'
-              : 'No exact match in this summary index. Enter your specific chemical name or CAS in the RFQ form below for direct sourcing.'
+              ? 'Không tìm thấy mặt hàng trùng khớp trong danh mục tóm tắt. Vui lòng nhập trực tiếp tên hoặc mã CAS vào biểu mẫu yêu cầu báo giá — PTTC JSC cung ứng theo đặt hàng kỹ thuật.'
+              : 'No exact match in this summary index. Enter your specific chemical name or CAS in the quotation form below for direct sourcing.'
           }</div>`;
           return;
         }
@@ -2652,7 +2808,7 @@
           const desc = currentLang === 'vi' ? item.vi : item.en;
           const btnText = picked
             ? (currentLang === 'vi' ? '✓ Đã chọn' : '✓ Selected')
-            : (currentLang === 'vi' ? '+ Thêm báo giá' : '+ Add to RFQ');
+            : (currentLang === 'vi' ? '+ Thêm báo giá' : '+ Add to quote');
           return `
             <div class="chem-row" style="--row-i: ${idx};">
               <div class="font-medium text-steel-950 text-[0.95rem]">${item.name}</div>
@@ -2679,7 +2835,7 @@
       chemSearch.addEventListener('input', renderChemicals);
 
       /* ============================================================
-         4. RFQ SELECTION CARRY-OVER (data-choice across sections)
+         5. RFQ SELECTION CARRY-OVER (Touch-safe >= 44px chips)
          ============================================================ */
       const rfqCountPill = document.getElementById('rfq-count-pill');
       const basketCountText = document.getElementById('basket-count-text');
@@ -2707,11 +2863,12 @@
           clearRfqBtn.classList.add('hidden');
         }
 
+        const removeVerb = currentLang === 'vi' ? 'Bỏ chọn' : 'Remove';
         const pillHtml = list.map((name) => `
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-pttc-light text-pttc-dark text-xs font-medium rounded-[2px]">
+          <button type="button" class="rfq-chip-btn" data-remove-rfq="${name.replace(/"/g, '&quot;')}" aria-label="${removeVerb} ${name.replace(/"/g, '&quot;')}">
             <span>${name}</span>
-            <button type="button" data-remove-rfq="${name.replace(/"/g, '&quot;')}" aria-label="Bỏ ${name}" class="bg-transparent border-0 p-0 text-pttc-dark hover:text-signal cursor-pointer font-bold leading-none">×</button>
-          </span>
+            <span aria-hidden="true" class="font-bold text-base leading-none">×</span>
+          </button>
         `).join('');
 
         basketChips.innerHTML = count
@@ -2720,14 +2877,13 @@
 
         rfqSelectedPills.innerHTML = pillHtml;
 
-        // Sync static add buttons
         document.querySelectorAll('[data-add-rfq]').forEach((btn) => {
           const item = btn.dataset.addRfq;
           if (!btn.classList.contains('ts-button')) {
             const picked = selectedRfqItems.has(item);
             btn.setAttribute('aria-pressed', picked ? 'true' : 'false');
-            btn.innerHTML = picked
-              ? (currentLang === 'vi' ? '✓ Đã thêm vào phiếu' : '✓ Added to RFQ')
+            btn.textContent = picked
+              ? (currentLang === 'vi' ? '✓ Đã thêm vào báo giá' : '✓ Added to quotation')
               : I18N[currentLang].add_rfq_short;
           }
         });
@@ -2752,8 +2908,10 @@
             selectedRfqItems.add(name);
             syncRfqSelectionUI();
             const grp = document.getElementById('rfq-group');
-            if (grp && name.includes('Lưu huỳnh')) grp.selectedIndex = 0;
-            document.getElementById('lien-he').scrollIntoView({ behavior: 'smooth' });
+            if (grp && name.includes('Lưu huỳnh')) grp.value = 'sulfur';
+            document.getElementById('lien-he').scrollIntoView({
+              behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+            });
             document.getElementById('rfq-name').focus({ preventScroll: true });
           } else {
             if (selectedRfqItems.has(name)) selectedRfqItems.delete(name);
@@ -2776,15 +2934,13 @@
       });
 
       /* ============================================================
-         5. SERVICE & EQUIPMENT PHOTO SWITCHERS (One frame at a time)
+         6. SERVICE & EQUIPMENT PHOTO SWITCHERS
          ============================================================ */
       document.querySelectorAll('.svc-photo-toggle').forEach((btn) => {
         btn.addEventListener('click', () => {
           const targetId = btn.dataset.target;
           const img = document.getElementById(targetId);
-          if (img) {
-            swapImageSmooth(img, btn.dataset.src, btn.dataset.alt);
-          }
+          if (img) swapImageSmooth(img, btn.dataset.src, btn.dataset.alt);
           const group = btn.parentElement.querySelectorAll('.svc-photo-toggle');
           group.forEach((b) => {
             const active = b === btn;
@@ -2798,7 +2954,7 @@
       });
 
       /* ============================================================
-         6. WAREHOUSE & LOGISTICS 3-HUB SWITCHER
+         7. WAREHOUSE & LOGISTICS 3-HUB SWITCHER
          ============================================================ */
       const HUBS = {
         dongdinh: {
@@ -2818,13 +2974,12 @@
         },
       };
 
+      const HUB_CORRIDOR_X = { dongdinh: '36', tinhphong: '155', thanhhoa: '424' };
+      const corridorLine = document.getElementById('corridor-active-line');
       const hubButtons = [...document.querySelectorAll('.hub-btn')];
       const hubPhoto = document.getElementById('hub-photo');
       const hubCaption = document.getElementById('hub-caption');
       let activeHub = 'dongdinh';
-
-      const HUB_CORRIDOR_X = { dongdinh: '36', tinhphong: '155', thanhhoa: '424' };
-      const corridorLine = document.getElementById('corridor-active-line');
 
       function selectHub(key, immediate = false) {
         activeHub = key;
@@ -2854,7 +3009,7 @@
       hubButtons.forEach((btn) => btn.addEventListener('click', () => selectHub(btn.dataset.hub)));
 
       /* ============================================================
-         7. PARTNER & CLIENT DIRECTORY FILTER
+         8. PARTNER & CLIENT DIRECTORY FILTER
          ============================================================ */
       const partnerTabs = [...document.querySelectorAll('.partner-tab')];
       const logoTiles = [...document.querySelectorAll('#partner-grid .logo-tile')];
@@ -2878,7 +3033,7 @@
       });
 
       /* ============================================================
-         8. CERTIFICATE LIGHTBOX DIALOG (Keyboard & Focus Return)
+         9. CERTIFICATE LIGHTBOX DIALOG
          ============================================================ */
       const certDialog = document.getElementById('cert-dialog');
       const certDialogImg = document.getElementById('cert-dialog-img');
@@ -2889,9 +3044,10 @@
       document.querySelectorAll('.cert-open-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           lastCertTrigger = btn;
+          const title = currentLang === 'vi' ? btn.dataset.certTitleVi : btn.dataset.certTitleEn;
           certDialogImg.src = btn.dataset.certSrc;
-          certDialogImg.alt = btn.dataset.certTitle;
-          certDialogTitle.textContent = btn.dataset.certTitle;
+          certDialogImg.alt = title;
+          certDialogTitle.textContent = title;
           certDialog.showModal();
         });
       });
@@ -2905,7 +3061,7 @@
       });
 
       /* ============================================================
-         9. RFQ DRAFT BUILDER (Honest client-side composer)
+         10. RFQ DRAFT BUILDER (Bilingual VI / EN output)
          ============================================================ */
       const rfqForm = document.getElementById('rfq-form');
       const rfqError = document.getElementById('rfq-error');
@@ -2921,7 +3077,8 @@
         const company = document.getElementById('rfq-company').value.trim();
         const phone = document.getElementById('rfq-phone').value.trim();
         const email = document.getElementById('rfq-email').value.trim();
-        const group = document.getElementById('rfq-group').value;
+        const groupSelect = document.getElementById('rfq-group');
+        const groupLabel = groupSelect.options[groupSelect.selectedIndex]?.textContent || '';
         const location = document.getElementById('rfq-location').value.trim();
         const notes = document.getElementById('rfq-items').value.trim();
 
@@ -2941,19 +3098,29 @@
         rfqError.classList.add('hidden');
 
         const pickedList = [...selectedRfqItems];
-        const lines = [
-          `Kính gửi: Công ty Cổ phần Công nghệ Hóa dầu Việt Nam (PTTC JSC)`,
+        const lines = (currentLang === 'vi' ? [
+          'Kính gửi: Công ty Cổ phần Công nghệ Hóa dầu Việt Nam (PTTC JSC)',
           `Người liên hệ: ${name}`,
           `Đơn vị / Nhà máy: ${company}`,
           `Điện thoại / Zalo: ${phone}`,
           email ? `Email: ${email}` : null,
-          `Nhóm hạng mục: ${group}`,
+          `Nhóm hạng mục: ${groupLabel}`,
           location ? `Địa điểm giao / Khối lượng dự kiến: ${location}` : null,
           pickedList.length ? `Danh mục đã chọn:\n- ${pickedList.join('\n- ')}` : null,
           notes ? `Yêu cầu kỹ thuật bổ sung:\n${notes}` : null,
-        ].filter(Boolean).join('\n');
+        ] : [
+          'To: Vietnam Petrochemical Technology Joint Stock Company (PTTC JSC)',
+          `Contact person: ${name}`,
+          `Company / Plant: ${company}`,
+          `Phone / Zalo: ${phone}`,
+          email ? `Work email: ${email}` : null,
+          `Inquiry category: ${groupLabel}`,
+          location ? `Delivery location / Estimated volume: ${location}` : null,
+          pickedList.length ? `Selected items:\n- ${pickedList.join('\n- ')}` : null,
+          notes ? `Additional technical requirements:\n${notes}` : null,
+        ]).filter(Boolean).join('\n');
 
-        const subject = `[RFQ] ${company} — ${group}`;
+        const subject = `[RFQ] ${company} — ${groupLabel}`;
         rfqDraftPreview.textContent = lines;
         rfqMailtoBtn.href = `mailto:admin@pttc.com.vn?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines)}`;
         rfqDraftBox.classList.remove('hidden');
@@ -2975,7 +3142,7 @@
       });
 
       /* ============================================================
-         10. LANGUAGE SWITCHER (VI / EN)
+         11. LANGUAGE SWITCHER (VI / EN — including placeholders & options)
          ============================================================ */
       const langViBtn = document.getElementById('lang-vi');
       const langEnBtn = document.getElementById('lang-en');
@@ -2991,6 +3158,10 @@
           const key = el.dataset.i18n;
           if (dict[key] !== undefined) el.textContent = dict[key];
         });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const key = el.dataset.i18nPlaceholder;
+          if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+        });
 
         selectProof(activeProof, true);
         selectHub(activeHub, true);
@@ -3001,19 +3172,18 @@
       langEnBtn.addEventListener('click', () => applyLanguage('en'));
 
       /* ============================================================
-         11. TASTE SKILL REFRAME SCROLL TRANSITION (Native, Reduced-Motion Safe)
+         12. REFRAME SCROLL TRANSITION
          ============================================================ */
       function initReframe() {
         const root = document.querySelector('[data-taste-shift="reframe"]');
         if (!root) return;
         const scene = root.querySelector('.ts-scene');
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
         const desktop = window.matchMedia('(min-width: 901px)');
         let raf = 0;
 
         function update() {
           raf = 0;
-          if (reduced.matches || !desktop.matches) {
+          if (prefersReducedMotion.matches || !desktop.matches) {
             root.removeAttribute('data-running');
             scene.style.removeProperty('--shift-base');
             return;
@@ -3032,13 +3202,13 @@
         const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
         window.addEventListener('scroll', schedule, { passive: true });
         window.addEventListener('resize', schedule);
-        reduced.addEventListener('change', schedule);
+        prefersReducedMotion.addEventListener('change', schedule);
         desktop.addEventListener('change', schedule);
         update();
       }
 
       /* ============================================================
-         12. SMOOTH ANCHOR SCROLL, READING PROGRESS, SCROLL-SPY & REVEALS
+         13. SMOOTH ANCHOR SCROLL, READING PROGRESS, SCROLL-SPY & REVEALS
          ============================================================ */
       function initMotionSystem() {
         const stickyHeader = document.getElementById('sticky-header');
@@ -3048,7 +3218,6 @@
           .map((a) => document.getElementById(a.dataset.spy))
           .filter(Boolean);
 
-        // Smooth eased anchor scroll (keeps native wheel/touch untouched)
         document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
           anchor.addEventListener('click', (e) => {
             const id = anchor.getAttribute('href').slice(1);
@@ -3056,7 +3225,7 @@
             const target = document.getElementById(id);
             if (!target) return;
             e.preventDefault();
-            const offset = id === 'trang-chu' ? 0 : (stickyHeader ? stickyHeader.offsetHeight + 8 : 64);
+            const offset = id === 'trang-chu' ? 0 : (stickyHeader ? stickyHeader.offsetHeight + 6 : 70);
             const destY = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
             window.scrollTo({
               top: destY,
@@ -3066,7 +3235,6 @@
           });
         });
 
-        // Scroll progress hairline + sticky shadow + active section tracking
         let scrollRaf = 0;
         function syncScrollUI() {
           scrollRaf = 0;
@@ -3075,10 +3243,8 @@
           const ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll));
           if (progressBar) progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
           if (stickyHeader) {
-            const rect = stickyHeader.getBoundingClientRect();
-            stickyHeader.classList.toggle('is-scrolled', rect.top <= 1 && window.scrollY > 120);
+            stickyHeader.classList.toggle('is-scrolled', window.scrollY > 12);
           }
-          // Scroll spy
           let activeId = '';
           const probe = window.scrollY + (stickyHeader ? stickyHeader.offsetHeight + 120 : 180);
           for (const sec of spySections) {
@@ -3093,7 +3259,6 @@
         window.addEventListener('resize', onScroll);
         syncScrollUI();
 
-        // Architectural scroll reveals + tabular counter roll-up (disabled under reduced motion)
         if (prefersReducedMotion.matches || typeof IntersectionObserver !== 'function') return;
 
         document.documentElement.classList.add('has-motion');
@@ -3113,7 +3278,6 @@
           else revealObs.observe(el);
         });
 
-        // Subtle verified-stat roll-up once when entering view
         const counters = [...document.querySelectorAll('[data-count-to]')];
         const countObs = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
