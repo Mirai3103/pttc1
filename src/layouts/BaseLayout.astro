@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'PTTC JSC — Công ty Cổ phần Công nghệ Hóa dầu Việt Nam | Hóa chất, Vật tư & Dịch vụ Lọc dầu',
+  description = 'Công ty Cổ phần Công nghệ Hóa dầu Việt Nam (PTTC JSC) — Thành lập năm 2014 tại Quảng Ngãi. Phân phối độc quyền Lưu huỳnh hạt BSR 99.5%, cung ứng hóa chất công nghệ, xúc tác, vật tư thiết bị, làm sạch công nghiệp và logistics chuẩn ISO 9001:2015 & ISO 14001:2015.',
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/assets/logos/pttc-logo.png" type="image/png" />
+
+    <!-- Native Vietnamese humanist geometric sans matching Figtree metrics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      import { initGlobalMotion } from '../scripts/motion';
+      initGlobalMotion();
+    </script>
+  </body>
+</html>

@@ -3,6 +3,17 @@
 .taste-skill/
 skills-lock.json
 
+# Astro & Node build output
+dist/
+.astro/
+node_modules/
+npm-debug.log*
+bun.lockb
+
+# Environment
+.env
+.env.production
+
 # OS / editor noise
 .DS_Store
 Thumbs.db

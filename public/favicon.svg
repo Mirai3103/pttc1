@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect x="32" y="32" width="960" height="960" rx="210" fill="#FFFFFF" stroke="#CFDBEA" stroke-width="10"/>
+  <g fill="#2E76CB" transform="translate(90.8 220.8) scale(2.6)">
+    <defs>
+    <path id="p" fill-rule="evenodd" d="M0 0H44A26 26 0 0 1 70 26V37A26 26 0 0 1 44 63H22V100H0ZM22 22V41H46A4.5 4.5 0 0 0 46 22Z"/>
+    <path id="t" d="M0 0H70V21H46V100H24V21H0Z"/>
+    <clipPath id="mouth"><path clip-rule="evenodd" d="M-10 -10H90V110H-10ZM42 25L80 -4V104L42 75Z"/></clipPath>
+    <path id="c" clip-path="url(#mouth)" fill-rule="evenodd" d="M31 0A31 31 0 0 1 62 31V69A31 31 0 0 1 31 100A31 31 0 0 1 0 69V31A31 31 0 0 1 31 0ZM40 22A18 18 0 0 0 22 40V60A18 18 0 0 0 40 78H70V22Z"/>
+      <path id="j" d="M48 0H70V74A26 26 0 0 1 44 100H26A26 26 0 0 1 0 74V54H22V74A4 4 0 0 0 26 78H44A4 4 0 0 0 48 74Z"/>
+    <path id="s" d="M0 26A26 26 0 0 1 26 0H70V22H26A4 4 0 0 0 22 26V35A4 4 0 0 0 26 39H44A26 26 0 0 1 70 65V74A26 26 0 0 1 44 100H0V78H44A4 4 0 0 0 48 74V65A4 4 0 0 0 44 61H26A26 26 0 0 1 0 35Z"/>
+  </defs>
+    <g transform="translate(5 5)">
+    <use href="#p"/><use href="#t" x="84"/><use href="#t" x="168"/><use href="#c" x="252"/>
+    <use href="#j" x="42" y="114"/><use href="#s" x="126" y="114"/><use href="#c" x="210" y="114"/>
+  </g>
+  </g>
+</svg>
