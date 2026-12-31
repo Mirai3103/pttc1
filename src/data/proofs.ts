@@ -4,11 +4,18 @@ import type { PageKey } from './routes';
 export interface ProofItem {
   index: number;
   targetPage: PageKey;
+  targetQuery?: string;
   img: string;
   width: number;
   height: number;
-  alt: string;
-  ariaLabel: string;
+  viAlt: string;
+  enAlt: string;
+  viAriaLabel: string;
+  enAriaLabel: string;
+  viLinkLabel: string;
+  enLinkLabel: string;
+  viShortLabel: string;
+  enShortLabel: string;
   labelKey: I18nKey;
   subKey: I18nKey;
   viH1: string;
@@ -21,11 +28,18 @@ export const PROOF_ITEMS: ProofItem[] = [
   {
     index: 0,
     targetPage: 'chemicals',
+    targetQuery: '?group=process',
     img: '/assets/hero-refinery.jpg',
     width: 1600,
     height: 900,
-    alt: 'Tổ hợp nhà máy lọc hóa dầu ven biển với tháp chưng cất và hệ thống đường ống công nghệ',
-    ariaLabel: 'Hóa chất và xúc tác lọc dầu — BSR, NSRP',
+    viAlt: 'Tổ hợp nhà máy lọc hóa dầu ven biển với tháp chưng cất và hệ thống đường ống công nghệ',
+    enAlt: 'Coastal oil refinery complex with distillation towers and process piping',
+    viAriaLabel: 'Hóa chất và xúc tác lọc dầu — BSR, NSRP',
+    enAriaLabel: 'Refinery process chemicals and catalysts — BSR, NSRP',
+    viLinkLabel: 'Xem danh mục hóa chất',
+    enLinkLabel: 'Browse refinery chemicals',
+    viShortLabel: 'Hóa chất lọc dầu',
+    enShortLabel: 'Refinery chemicals',
     labelKey: 'p0_label',
     subKey: 'p0_sub',
     viH1: 'Hóa chất & vật tư cho nhà máy lọc dầu.',
@@ -41,8 +55,14 @@ export const PROOF_ITEMS: ProofItem[] = [
     img: '/assets/sulfur-truck.jpg',
     width: 1600,
     height: 901,
-    alt: 'Xe đầu kéo PTTC JSC vận chuyển các bao jumbo Lưu huỳnh hạt BSR tại bãi xuất hàng',
-    ariaLabel: 'Lưu huỳnh hạt BSR — Độc quyền phân phối',
+    viAlt: 'Xe đầu kéo PTTC JSC vận chuyển các bao jumbo Lưu huỳnh hạt BSR tại bãi xuất hàng',
+    enAlt: 'PTTC JSC flatbed truck loaded with BSR Granular Sulfur jumbo bags',
+    viAriaLabel: 'Lưu huỳnh hạt BSR — Độc quyền phân phối',
+    enAriaLabel: 'BSR Granular Sulfur — Exclusive distributor',
+    viLinkLabel: 'Xem Lưu huỳnh hạt BSR',
+    enLinkLabel: 'Explore BSR Sulfur',
+    viShortLabel: 'Lưu huỳnh BSR',
+    enShortLabel: 'BSR Sulfur',
     labelKey: 'p1_label',
     subKey: 'p1_sub',
     viH1: 'Độc quyền Lưu huỳnh hạt BSR.',
@@ -58,8 +78,14 @@ export const PROOF_ITEMS: ProofItem[] = [
     img: '/assets/chemical-cleaning.jpg',
     width: 1200,
     height: 797,
-    alt: 'Kỹ thuật viên PTTC JSC thực hiện làm sạch công nghiệp áp lực cao tại khu vực tháp công nghệ lọc dầu',
-    ariaLabel: 'Làm sạch công nghiệp và dịch vụ kỹ thuật phân xưởng lọc dầu',
+    viAlt: 'Kỹ thuật viên PTTC JSC thực hiện làm sạch công nghiệp áp lực cao tại khu vực tháp công nghệ lọc dầu',
+    enAlt: 'PTTC JSC technician performing high-pressure industrial cleaning at a refinery unit',
+    viAriaLabel: 'Làm sạch công nghiệp và dịch vụ kỹ thuật phân xưởng lọc dầu',
+    enAriaLabel: 'Industrial cleaning and on-site refinery technical services',
+    viLinkLabel: 'Xem vật tư & dịch vụ',
+    enLinkLabel: 'Explore equipment & services',
+    viShortLabel: 'Làm sạch & dịch vụ',
+    enShortLabel: 'Cleaning & services',
     labelKey: 'p2_label',
     subKey: 'p2_sub',
     viH1: 'Làm sạch & dịch vụ kỹ thuật phân xưởng.',
@@ -75,8 +101,14 @@ export const PROOF_ITEMS: ProofItem[] = [
     img: '/assets/logistics-fleet.jpg',
     width: 1600,
     height: 1200,
-    alt: 'Đội xe vận tải hóa chất chuyên dụng của PTTC JSC tại hệ thống kho Quảng Ngãi',
-    ariaLabel: 'Hệ thống kho bãi và logistics hóa chất chuẩn HSE tại Quảng Ngãi và Thanh Hóa',
+    viAlt: 'Đội xe vận tải hóa chất chuyên dụng của PTTC JSC tại hệ thống kho Quảng Ngãi',
+    enAlt: 'PTTC JSC dedicated chemical transport fleet at the Quang Ngai warehouse hub',
+    viAriaLabel: 'Hệ thống kho bãi và logistics hóa chất chuẩn HSE tại Quảng Ngãi và Thanh Hóa',
+    enAriaLabel: 'HSE chemical warehousing and logistics in Quang Ngai and Thanh Hoa',
+    viLinkLabel: 'Xem kho bãi & năng lực',
+    enLinkLabel: 'Explore warehouses & capabilities',
+    viShortLabel: 'Kho bãi HSE',
+    enShortLabel: 'HSE warehouses',
     labelKey: 'p3_label',
     subKey: 'p3_sub',
     viH1: 'Kho bãi PCCC & logistics chuẩn HSE.',
@@ -89,11 +121,18 @@ export const PROOF_ITEMS: ProofItem[] = [
   {
     index: 4,
     targetPage: 'chemicals',
+    targetQuery: '?group=basic',
     img: '/assets/chemical-drums.jpg',
     width: 1600,
     height: 1200,
-    alt: 'Lô phuy và bồn hóa chất công nghiệp đóng kiện pallet chuẩn xuất xưởng của PTTC JSC',
-    ariaLabel: 'Hóa chất cơ bản và xử lý nước thải công nghiệp',
+    viAlt: 'Lô phuy và bồn hóa chất công nghiệp đóng kiện pallet chuẩn xuất xưởng của PTTC JSC',
+    enAlt: 'Palletized industrial chemical drums and totes ready for dispatch at PTTC JSC',
+    viAriaLabel: 'Hóa chất cơ bản và xử lý nước thải công nghiệp',
+    enAriaLabel: 'Basic industrial chemicals and water treatment reagents',
+    viLinkLabel: 'Xem hóa chất cơ bản',
+    enLinkLabel: 'Browse basic chemicals',
+    viShortLabel: 'Hóa chất cơ bản',
+    enShortLabel: 'Basic chemicals',
     labelKey: 'p4_label',
     subKey: 'p4_sub',
     viH1: 'Hóa chất cơ bản & xử lý nước thải.',

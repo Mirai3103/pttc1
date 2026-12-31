@@ -73,7 +73,11 @@ export default function LogisticsHubs({ lang }: LogisticsHubsProps) {
                 viewBox="0 0 460 92"
                 className="w-full h-auto block"
                 role="img"
-                aria-label="Sơ đồ tuyến vận chuyển PTTC JSC kết nối Kho Đồng Dinh, KCN Tịnh Phong, Lọc dầu Bình Sơn và Kho Thanh Hóa"
+                aria-label={
+                  lang === 'vi'
+                    ? 'Sơ đồ tuyến vận chuyển PTTC JSC kết nối Kho Đồng Dinh, KCN Tịnh Phong, Lọc dầu Bình Sơn và Kho Thanh Hóa'
+                    : 'PTTC JSC supply corridor connecting Dong Dinh Warehouse, Tinh Phong IZ, BSR Dung Quat Refinery, and Thanh Hoa Warehouse'
+                }
               >
                 <line x1="36" y1="36" x2="424" y2="36" className="stroke-track" strokeWidth="2" />
                 <line
@@ -149,7 +153,7 @@ export default function LogisticsHubs({ lang }: LogisticsHubsProps) {
               <img
                 id="hub-photo"
                 src={activeHub.img}
-                alt={activeHub.alt}
+                alt={lang === 'vi' ? activeHub.viAlt : activeHub.enAlt}
                 className={`w-full h-auto block object-cover aspect-[16/10] max-h-[420px] ${mediaSwap}`}
                 width={1600}
                 height={1200}

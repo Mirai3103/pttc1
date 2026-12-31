@@ -1,0 +1,81 @@
+# PTTC JSC — 301 Redirects for legacy pttc.com.vn URLs & canonical URL normalization
+# Format: Cloudflare Pages / Netlify _redirects (translate to Nginx/Apache rewrite rules if self-hosted)
+
+# --- Canonical URL normalization ---
+/en /en/ 301
+/luu-huynh-bsr/ /luu-huynh-bsr 301
+/hoa-chat/ /hoa-chat 301
+/vat-tu-dich-vu/ /vat-tu-dich-vu 301
+/nang-luc/ /nang-luc 301
+/lien-he/ /lien-he 301
+/en/bsr-sulfur/ /en/bsr-sulfur 301
+/en/chemicals/ /en/chemicals 301
+/en/services/ /en/services 301
+/en/capabilities/ /en/capabilities 301
+/en/contact/ /en/contact 301
+
+# --- Legacy WordPress sitemap aliases ---
+/sitemap_index.xml /sitemap.xml 301
+/sitemap-index.xml /sitemap.xml 301
+
+# --- Legacy VI URLs -> New VI destinations ---
+/chung-chi-nang-luc-duoc-cong-nhan/ /nang-luc#chung-chi-nang-luc 301
+/chung-chi-nang-luc-duoc-cong-nhan /nang-luc#chung-chi-nang-luc 301
+/dich-vu-lam-sach/ /vat-tu-dich-vu?focus=cleaning 301
+/dich-vu-lam-sach /vat-tu-dich-vu?focus=cleaning 301
+/dich-vu-xu-ly-nuoc-thai/ /vat-tu-dich-vu?focus=water 301
+/dich-vu-xu-ly-nuoc-thai /vat-tu-dich-vu?focus=water 301
+/dich-vu-khac/ /vat-tu-dich-vu?focus=services 301
+/dich-vu-khac /vat-tu-dich-vu?focus=services 301
+/dich-vu-logistic/ /nang-luc#kho-bai-logistics 301
+/dich-vu-logistic /nang-luc#kho-bai-logistics 301
+/vat-tu/ /nang-luc#kho-bai-logistics 301
+/vat-tu /nang-luc#kho-bai-logistics 301
+/doi-tac/ /nang-luc#doi-tac-khach-hang 301
+/doi-tac /nang-luc#doi-tac-khach-hang 301
+/ve-chung-toi/ /nang-luc#chung-chi-nang-luc 301
+/ve-chung-toi /nang-luc#chung-chi-nang-luc 301
+/tam-nhin-su-menh/ /luu-huynh-bsr 301
+/tam-nhin-su-menh /luu-huynh-bsr 301
+/hoa-chat-cho-nha-may-loc-dau/ /hoa-chat?group=process 301
+/hoa-chat-cho-nha-may-loc-dau /hoa-chat?group=process 301
+/hoa-chat-co-ban/ /hoa-chat?group=basic 301
+/hoa-chat-co-ban /hoa-chat?group=basic 301
+/hoa-chat-xu-ly-nuoc-nuoc-thai/ /hoa-chat?group=water 301
+/hoa-chat-xu-ly-nuoc-nuoc-thai /hoa-chat?group=water 301
+
+# --- Legacy EN URLs -> New EN destinations ---
+/en/about-us/ /en/capabilities#chung-chi-nang-luc 301
+/en/about-us /en/capabilities#chung-chi-nang-luc 301
+/en/vision-mission/ /en/capabilities#chung-chi-nang-luc 301
+/en/vision-mission /en/capabilities#chung-chi-nang-luc 301
+/en/cooperation/ /en/capabilities#doi-tac-khach-hang 301
+/en/cooperation /en/capabilities#doi-tac-khach-hang 301
+/en/logistic-service/ /en/capabilities#kho-bai-logistics 301
+/en/logistic-service /en/capabilities#kho-bai-logistics 301
+/en/basic-chemical/ /en/chemicals?group=basic 301
+/en/basic-chemical /en/chemicals?group=basic 301
+/en/chemicals-for-refinery/ /en/chemicals?group=process 301
+/en/chemicals-for-refinery /en/chemicals?group=process 301
+/en/chemicals-for-water-wastewater-treatment/ /en/chemicals?group=water 301
+/en/chemicals-for-water-wastewater-treatment /en/chemicals?group=water 301
+/en/cleaning-service/ /en/services?focus=cleaning 301
+/en/cleaning-service /en/services?focus=cleaning 301
+/en/wastewater-treatment-service/ /en/services?focus=water 301
+/en/wastewater-treatment-service /en/services?focus=water 301
+/en/other-technical-service/ /en/services?focus=services 301
+/en/other-technical-service /en/services?focus=services 301
+/en/equipments/ /en/services?focus=equipment 301
+/en/equipments /en/services?focus=equipment 301
+/en/granular-sulfur-99-5/ /en/bsr-sulfur 301
+/en/granular-sulfur-99-5 /en/bsr-sulfur 301
+/en/contact-us/ /en/contact 301
+/en/contact-us /en/contact 301
+
+# NOTE: Archived news & corporate name-change notice URLs should be restored as dedicated archive pages
+# (or assigned explicit 301/410 decisions) before production domain cutover:
+#   /tin-tuc/
+#   /thong-bao-thay-doi-ten-va-mau-dau-cua-cong-ty/
+#   /en/news/
+#   /en/notice-of-change-of-company-name-and-seal/
+#   /vi/ (confirm target: legacy site redirected to /en/vision-mission/)

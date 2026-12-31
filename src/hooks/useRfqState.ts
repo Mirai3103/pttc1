@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { useStore } from '@nanostores/react';
 import {
-  $rfqCategory,
+  $rfqCategories,
   $selectedRfqItems,
   hydrateRfqStore,
   type RfqCategory,
@@ -25,10 +25,11 @@ export function useHydratedRfqItems(): string[] {
 }
 
 /**
- * Hydration-safe hook for persisted RFQ category across multiple Astro React islands.
+ * Hydration-safe hook for persisted/derived RFQ categories across multiple Astro React islands.
+ * Defaults to an empty array (never implicitly selects Sulfur).
  */
-export function useHydratedRfqCategory(): RfqCategory {
-  const category = useStore($rfqCategory);
+export function useHydratedRfqCategories(): RfqCategory[] {
+  const categories = useStore($rfqCategories);
   const [hydrated, setHydrated] = React.useState(false);
 
   React.useEffect(() => {
@@ -36,5 +37,5 @@ export function useHydratedRfqCategory(): RfqCategory {
     setHydrated(true);
   }, []);
 
-  return hydrated ? category : 'sulfur';
+  return hydrated ? categories : [];
 }

@@ -3,6 +3,7 @@ import { Button } from '@base-ui/react/button';
 import { Toggle } from '@base-ui/react/toggle';
 import { ToggleGroup } from '@base-ui/react/toggle-group';
 import { addRfqItemAndJump, hydrateRfqStore, type Lang } from '../stores/siteStore';
+import { SULFUR_RFQ_ID } from '../data/rfqCatalog';
 import { t, type I18nKey } from '../data/i18n';
 import { bandSurface, btnOutline, btnPrimary, mediaSwap, svcPhotoToggle } from '../styles/ui';
 
@@ -10,14 +11,13 @@ interface SulfurFlagshipProps {
   lang: Lang;
 }
 
-const SULFUR_RFQ_LABEL = 'Lưu huỳnh hạt BSR 99.5% (Độc quyền phân phối)';
-
 const SULFUR_VIEWS = {
   truck: {
     src: '/assets/sulfur-truck.jpg',
     width: 1600,
     height: 901,
-    alt: 'Xe đầu kéo chở bao jumbo Lưu huỳnh hạt BSR do PTTC JSC phân phối độc quyền',
+    viAlt: 'Xe đầu kéo chở bao jumbo Lưu huỳnh hạt BSR do PTTC JSC phân phối độc quyền',
+    enAlt: 'PTTC JSC flatbed truck loaded with exclusive BSR Granular Sulfur jumbo bags',
     labelKey: 'sulfur_view_truck' as I18nKey,
     capKey: 'sulfur_cap_truck' as I18nKey,
   },
@@ -25,7 +25,8 @@ const SULFUR_VIEWS = {
     src: '/assets/sulfur-warehouse.jpg',
     width: 1600,
     height: 846,
-    alt: 'Bao jumbo lưu huỳnh xếp gọn trong nhà kho kín của PTTC JSC',
+    viAlt: 'Bao jumbo lưu huỳnh xếp gọn trong nhà kho kín của PTTC JSC',
+    enAlt: 'BSR Granular Sulfur jumbo bags stacked inside PTTC JSC covered warehouse',
     labelKey: 'sulfur_view_warehouse' as I18nKey,
     capKey: 'sulfur_cap_warehouse' as I18nKey,
   },
@@ -33,7 +34,8 @@ const SULFUR_VIEWS = {
     src: '/assets/sulfur-granules.jpg',
     width: 1400,
     height: 1495,
-    alt: 'Cận cảnh hạt lưu huỳnh thương phẩm sản xuất tại Nhà máy Lọc dầu Bình Sơn',
+    viAlt: 'Cận cảnh hạt lưu huỳnh thương phẩm sản xuất tại Nhà máy Lọc dầu Bình Sơn',
+    enAlt: 'Close-up of commercial Granular Sulfur produced at Binh Son Refinery',
     labelKey: 'sulfur_view_macro' as I18nKey,
     capKey: 'sulfur_cap_macro' as I18nKey,
   },
@@ -54,19 +56,23 @@ export default function SulfurFlagship({ lang }: SulfurFlagshipProps) {
     <section className={bandSurface} id="luu-huynh-bsr" aria-label={t(lang, 'nav_sulfur')}>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         {/* Left (7 cols): Single consolidated media stage with 3-view switcher */}
-        <div className="lg:col-span-7 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="lg:col-span-7 space-y-4 min-w-0">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3">
             <p className="m-0 text-base text-steel-700 leading-relaxed max-w-xl">{t(lang, 'sulfur_p')}</p>
             <ToggleGroup
               value={[view]}
               onValueChange={(next) => {
                 if (next.length > 0) setView(next[0] as SulfurView);
               }}
-              className="inline-flex flex-wrap border border-control-border rounded-[2px] overflow-hidden shrink-0"
+              className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto max-w-full border border-control-border rounded-[2px] overflow-hidden divide-x divide-steel-200"
               aria-label={lang === 'vi' ? 'Chọn góc ảnh Lưu huỳnh BSR' : 'Switch BSR Sulfur photo'}
             >
               {(Object.keys(SULFUR_VIEWS) as SulfurView[]).map((key) => (
-                <Toggle key={key} value={key} className={svcPhotoToggle}>
+                <Toggle
+                  key={key}
+                  value={key}
+                  className={`${svcPhotoToggle} whitespace-normal text-center leading-snug text-xs sm:text-[0.84rem] px-2 sm:px-[0.95rem]`}
+                >
                   {t(lang, SULFUR_VIEWS[key].labelKey)}
                 </Toggle>
               ))}
@@ -76,7 +82,7 @@ export default function SulfurFlagship({ lang }: SulfurFlagshipProps) {
           <figure className="m-0 bg-steel-100 border border-steel-200 overflow-hidden">
             <img
               src={activePhoto.src}
-              alt={activePhoto.alt}
+              alt={lang === 'vi' ? activePhoto.viAlt : activePhoto.enAlt}
               className={`w-full h-auto block object-cover aspect-[16/10] max-h-[44svh] ${mediaSwap}`}
               width={activePhoto.width}
               height={activePhoto.height}
@@ -97,13 +103,14 @@ export default function SulfurFlagship({ lang }: SulfurFlagshipProps) {
                   type="button"
                   onClick={() => setView(key)}
                   aria-pressed={isSelected}
+                  aria-label={t(lang, photo.labelKey)}
                   className={`p-0 bg-surface border cursor-pointer overflow-hidden text-left transition-colors focus-visible:outline-2 focus-visible:outline-pttc ${
                     isSelected ? 'border-pttc ring-1 ring-pttc' : 'border-steel-200 hover:border-steel-300'
                   }`}
                 >
                   <img
                     src={photo.src}
-                    alt={photo.alt}
+                    alt={lang === 'vi' ? photo.viAlt : photo.enAlt}
                     className="w-full h-20 sm:h-24 object-cover block"
                     loading="lazy"
                   />
@@ -155,7 +162,7 @@ export default function SulfurFlagship({ lang }: SulfurFlagshipProps) {
             <Button
               type="button"
               className={`${btnPrimary} w-full sm:w-auto flex-1`}
-              onClick={() => addRfqItemAndJump(SULFUR_RFQ_LABEL, 'sulfur', lang)}
+              onClick={() => addRfqItemAndJump(SULFUR_RFQ_ID, 'sulfur', lang)}
             >
               <span>{t(lang, 'sulfur_cta')}</span>
             </Button>

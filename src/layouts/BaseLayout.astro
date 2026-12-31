@@ -10,14 +10,19 @@ interface Props {
   lang: Lang;
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const { page, lang, title, description } = Astro.props;
+const { page, lang, title, description, noindex = false } = Astro.props;
 const routeMeta = getRouteMeta(page, lang);
 const resolvedTitle = title ?? routeMeta.title;
 const resolvedDescription = description ?? routeMeta.description;
+const siteOrigin = (Astro.site?.toString() ?? 'https://pttc.com.vn').replace(/\/$/, '');
 const viPath = getRoutePath(page, 'vi');
 const enPath = getRoutePath(page, 'en');
+const canonicalUrl = `${siteOrigin}${getRoutePath(page, lang)}`;
+const viUrl = `${siteOrigin}${viPath}`;
+const enUrl = `${siteOrigin}${enPath}`;
 ---
 
 <!DOCTYPE html>
@@ -27,8 +32,16 @@ const enPath = getRoutePath(page, 'en');
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{resolvedTitle}</title>
     <meta name="description" content={resolvedDescription} />
-    <link rel="alternate" hreflang="vi" href={viPath} />
-    <link rel="alternate" hreflang="en" href={enPath} />
+    {noindex ? (
+      <meta name="robots" content="noindex, follow" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonicalUrl} />
+        <link rel="alternate" hreflang="vi" href={viUrl} />
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="x-default" href={viUrl} />
+      </>
+    )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/assets/logos/pttc-logo.png" type="image/png" />
 

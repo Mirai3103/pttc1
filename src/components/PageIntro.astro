@@ -3,14 +3,20 @@ import { getRoutePath } from '../data/routes';
 import { t, type I18nKey } from '../data/i18n';
 import type { Lang } from '../stores/siteStore';
 
+export interface QuickLink {
+  href: string;
+  label: string;
+}
+
 interface Props {
   lang: Lang;
   headingKey: I18nKey;
   crumbKey: I18nKey;
   subtitleKey?: I18nKey;
+  quickLinks?: QuickLink[];
 }
 
-const { lang, headingKey, crumbKey, subtitleKey } = Astro.props;
+const { lang, headingKey, crumbKey, subtitleKey, quickLinks } = Astro.props;
 const homeHref = getRoutePath('home', lang);
 ---
 
@@ -22,12 +28,35 @@ const homeHref = getRoutePath('home', lang);
     <span aria-hidden="true">/</span>
     <span class="text-white font-medium">{t(lang, crumbKey)}</span>
   </nav>
-  <h1 class="m-0 font-sans font-semibold text-[clamp(1.35rem,2vw,1.875rem)] tracking-[-0.02em] leading-[1.2] text-white text-balance">
-    {t(lang, headingKey)}
-  </h1>
-  {subtitleKey && (
-    <p class="mt-2.5 mb-0 text-[clamp(0.95rem,1.1vw,1.05rem)] text-shadow-muted max-w-[62ch] leading-[1.55]">
-      {t(lang, subtitleKey)}
-    </p>
-  )}
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div>
+      <h1 class="m-0 font-sans font-semibold text-[clamp(1.35rem,2vw,1.875rem)] tracking-[-0.02em] leading-[1.2] text-white text-balance">
+        {t(lang, headingKey)}
+      </h1>
+      {subtitleKey && (
+        <p class="mt-2.5 mb-0 text-[clamp(0.95rem,1.1vw,1.05rem)] text-shadow-muted max-w-[62ch] leading-[1.55]">
+          {t(lang, subtitleKey)}
+        </p>
+      )}
+    </div>
+
+    {quickLinks && quickLinks.length > 0 && (
+      <nav
+        class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm"
+        aria-label={lang === 'vi' ? 'Chuyển nhanh mục trong trang' : 'Jump to section'}
+      >
+        {quickLinks.map((item, idx) => (
+          <>
+            {idx > 0 && <span aria-hidden="true" class="text-white/35">•</span>}
+            <a
+              href={item.href}
+              class="inline-flex items-center min-h-[44px] px-1.5 text-shadow-link hover:text-white hover:underline no-underline font-medium"
+            >
+              {item.label}
+            </a>
+          </>
+        ))}
+      </nav>
+    )}
+  </div>
 </section>

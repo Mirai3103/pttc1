@@ -4,10 +4,16 @@ import PageIntro from '../../components/PageIntro.astro';
 import LogisticsHubs from '../../components/LogisticsHubs';
 import CertificatesSection from '../../components/CertificatesSection';
 import PartnersDirectory from '../../components/PartnersDirectory';
+
+const quickLinks = [
+  { href: '#kho-bai-logistics', label: 'Warehouses' },
+  { href: '#chung-chi-nang-luc', label: 'Certifications' },
+  { href: '#doi-tac-khach-hang', label: 'Partners' },
+];
 ---
 
 <BaseLayout page="capabilities" lang="en">
-  <PageIntro lang="en" crumbKey="nav_capabilities" headingKey="cap_h1" />
+  <PageIntro lang="en" crumbKey="nav_capabilities" headingKey="cap_h1" quickLinks={quickLinks} />
 
   <main id="noi-dung-chinh" class="pb-flow-end">
     <LogisticsHubs client:load lang="en" />

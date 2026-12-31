@@ -23,7 +23,8 @@ interface HomeGroupCard {
   descKey: I18nKey;
   linkKey: I18nKey;
   img: string;
-  alt: string;
+  viAlt: string;
+  enAlt: string;
 }
 
 const HOME_GROUPS: HomeGroupCard[] = [
@@ -34,7 +35,8 @@ const HOME_GROUPS: HomeGroupCard[] = [
     descKey: 'home_g1_desc',
     linkKey: 'home_g1_link',
     img: '/assets/sulfur-truck.jpg',
-    alt: 'Bao jumbo Lưu huỳnh hạt BSR tại bãi xuất hàng PTTC JSC',
+    viAlt: 'Bao jumbo Lưu huỳnh hạt BSR tại bãi xuất hàng PTTC JSC',
+    enAlt: 'BSR Granular Sulfur jumbo bags loaded for dispatch at PTTC JSC',
   },
   {
     page: 'chemicals',
@@ -43,7 +45,8 @@ const HOME_GROUPS: HomeGroupCard[] = [
     descKey: 'home_g2_desc',
     linkKey: 'home_g2_link',
     img: '/assets/refinery-columns.jpg',
-    alt: 'Hệ thống tháp công nghệ xử lý hóa chất tại nhà máy lọc dầu',
+    viAlt: 'Hệ thống tháp công nghệ xử lý hóa chất tại nhà máy lọc dầu',
+    enAlt: 'Refinery process columns and piping supplied with specialty chemicals',
   },
   {
     page: 'services',
@@ -52,7 +55,8 @@ const HOME_GROUPS: HomeGroupCard[] = [
     descKey: 'home_g3_desc',
     linkKey: 'home_g3_link',
     img: '/assets/chemical-cleaning.jpg',
-    alt: 'Đội kỹ thuật PTTC JSC làm sạch thiết bị công nghệ nhà máy lọc dầu',
+    viAlt: 'Đội kỹ thuật PTTC JSC làm sạch thiết bị công nghệ nhà máy lọc dầu',
+    enAlt: 'PTTC JSC field team performing industrial cleaning at an oil refinery',
   },
   {
     page: 'capabilities',
@@ -61,7 +65,8 @@ const HOME_GROUPS: HomeGroupCard[] = [
     descKey: 'home_g4_desc',
     linkKey: 'home_g4_link',
     img: '/assets/logistics-fleet.jpg',
-    alt: 'Hệ thống kho bãi và đội xe vận tải hóa chất chuyên dụng PTTC JSC',
+    viAlt: 'Hệ thống kho bãi và đội xe vận tải hóa chất chuyên dụng PTTC JSC',
+    enAlt: 'PTTC JSC HSE warehouse and dedicated chemical transport fleet',
   },
 ];
 
@@ -96,7 +101,7 @@ export default function HomeOverview({ lang }: HomeOverviewProps) {
                 <div className="bg-steel-100 overflow-hidden border-b border-steel-200">
                   <img
                     src={group.img}
-                    alt={group.alt}
+                    alt={lang === 'vi' ? group.viAlt : group.enAlt}
                     className="w-full h-auto block object-cover aspect-[16/10] transition-transform duration-300 group-hover:scale-[1.02]"
                     width={1200}
                     height={750}
@@ -131,7 +136,11 @@ export default function HomeOverview({ lang }: HomeOverviewProps) {
           <div className="lg:col-span-5">
             <img
               src="/assets/pttc-hq-team.jpg"
-              alt="Tập thể cán bộ nhân viên PTTC JSC trước trụ sở chính tại Quảng Ngãi"
+              alt={
+                lang === 'vi'
+                  ? 'Tập thể cán bộ nhân viên PTTC JSC trước trụ sở chính tại Quảng Ngãi'
+                  : 'PTTC JSC team in front of company headquarters in Quang Ngai'
+              }
               className="w-full h-auto block object-cover object-[center_62%] aspect-[5/4] border border-steel-200"
               width={1200}
               height={1600}

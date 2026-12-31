@@ -2,15 +2,19 @@ import * as React from 'react';
 import { Button } from '@base-ui/react/button';
 import { Field } from '@base-ui/react/field';
 import { Form } from '@base-ui/react/form';
-import { Select } from '@base-ui/react/select';
+import { Toggle } from '@base-ui/react/toggle';
+import { ToggleGroup } from '@base-ui/react/toggle-group';
 import {
   clearRfqItems,
+  readSessionFormDraft,
   removeRfqItem,
-  setRfqCategory,
+  setRfqCategories,
+  writeSessionFormDraft,
   type Lang,
   type RfqCategory,
 } from '../stores/siteStore';
-import { useHydratedRfqCategory, useHydratedRfqItems } from '../hooks/useRfqState';
+import { useHydratedRfqCategories, useHydratedRfqItems } from '../hooks/useRfqState';
+import { getRfqItemLabel } from '../data/rfqCatalog';
 import { t, type I18nKey } from '../data/i18n';
 import { getRoutePath } from '../data/routes';
 import {
@@ -35,9 +39,12 @@ const CATEGORY_OPTIONS: { value: RfqCategory; labelKey: I18nKey }[] = [
   { value: 'logistics', labelKey: 'opt_logistics' },
 ];
 
+const categoryChipClass =
+  'inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 border-[1.5px] border-control-border rounded-[2px] bg-surface text-steel-800 font-sans text-xs sm:text-sm font-medium text-left cursor-pointer transition-colors duration-150 hover:border-pttc hover:text-pttc data-[pressed]:bg-pttc data-[pressed]:border-pttc data-[pressed]:text-surface aria-pressed:bg-pttc aria-pressed:border-pttc aria-pressed:text-surface focus-visible:outline-2 focus-visible:outline-pttc focus-visible:outline-offset-2';
+
 export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
-  const selectedItems = useHydratedRfqItems();
-  const category = useHydratedRfqCategory();
+  const selectedItemIds = useHydratedRfqItems();
+  const categories = useHydratedRfqCategories();
 
   const [name, setName] = React.useState('');
   const [company, setCompany] = React.useState('');
@@ -45,20 +52,47 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
   const [email, setEmail] = React.useState('');
   const [location, setLocation] = React.useState('');
   const [notes, setNotes] = React.useState('');
+  const [formHydrated, setFormHydrated] = React.useState(false);
 
   const [errorMsg, setErrorMsg] = React.useState('');
   const [draftText, setDraftText] = React.useState('');
   const [mailtoHref, setMailtoHref] = React.useState('mailto:admin@pttc.com.vn');
   const [copyStatus, setCopyStatus] = React.useState('');
 
+  React.useEffect(() => {
+    const saved = readSessionFormDraft();
+    setName(saved.name);
+    setCompany(saved.company);
+    setPhone(saved.phone);
+    setEmail(saved.email);
+    setLocation(saved.location);
+    setNotes(saved.notes);
+    setFormHydrated(true);
+  }, []);
+
+  React.useEffect(() => {
+    if (!formHydrated) return;
+    writeSessionFormDraft({ name, company, phone, email, location, notes });
+  }, [formHydrated, name, company, phone, email, location, notes]);
+
   const removeVerb = lang === 'vi' ? 'Bỏ chọn' : 'Remove';
   const chemicalsHref = getRoutePath('chemicals', lang);
+  const servicesHref = getRoutePath('services', lang);
   const capabilitiesHref = getRoutePath('capabilities', lang);
 
-  const selectItems = React.useMemo(
+  const categoryItems = React.useMemo(
     () => CATEGORY_OPTIONS.map((opt) => ({ value: opt.value, label: t(lang, opt.labelKey) })),
     [lang]
   );
+
+  const selectedLabels = React.useMemo(
+    () => selectedItemIds.map((id) => ({ id, label: getRfqItemLabel(id, lang) })),
+    [selectedItemIds, lang]
+  );
+
+  const handleCategoryChange = (nextValues: string[]) => {
+    setRfqCategories(nextValues as RfqCategory[]);
+  };
 
   const handleSubmit: React.ComponentProps<typeof Form>['onSubmit'] = (event) => {
     event.preventDefault();
@@ -86,8 +120,25 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
 
     setErrorMsg('');
 
-    const currentOption = selectItems.find((o) => o.value === category);
-    const groupLabel = currentOption ? currentOption.label : '';
+    const activeCategoryLabels = categoryItems
+      .filter((opt) => categories.includes(opt.value))
+      .map((opt) => opt.label);
+
+    const groupSummary =
+      activeCategoryLabels.length > 0
+        ? activeCategoryLabels.join('; ')
+        : lang === 'vi'
+          ? 'Yêu cầu báo giá chung'
+          : 'General inquiry';
+
+    const categoryLine =
+      activeCategoryLabels.length > 0
+        ? lang === 'vi'
+          ? `Nhóm hạng mục: ${activeCategoryLabels.join('; ')}`
+          : `${activeCategoryLabels.length > 1 ? 'Inquiry categories' : 'Inquiry category'}: ${activeCategoryLabels.join('; ')}`
+        : null;
+
+    const itemLines = selectedLabels.map((item) => item.label);
 
     const lines = (
       lang === 'vi'
@@ -97,9 +148,9 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
             `Đơn vị / Nhà máy: ${cleanCompany}`,
             `Điện thoại / Zalo: ${cleanPhone}`,
             cleanEmail ? `Email: ${cleanEmail}` : null,
-            `Nhóm hạng mục: ${groupLabel}`,
+            categoryLine,
             cleanLocation ? `Địa điểm giao / Khối lượng dự kiến: ${cleanLocation}` : null,
-            selectedItems.length > 0 ? `Danh mục đã chọn:\n- ${selectedItems.join('\n- ')}` : null,
+            itemLines.length > 0 ? `Danh mục đã chọn:\n- ${itemLines.join('\n- ')}` : null,
             cleanNotes ? `Yêu cầu kỹ thuật / COA, MSDS:\n${cleanNotes}` : null,
           ]
         : [
@@ -108,16 +159,16 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
             `Company / Plant: ${cleanCompany}`,
             `Phone / Zalo: ${cleanPhone}`,
             cleanEmail ? `Work email: ${cleanEmail}` : null,
-            `Inquiry category: ${groupLabel}`,
+            categoryLine,
             cleanLocation ? `Delivery location / Estimated volume: ${cleanLocation}` : null,
-            selectedItems.length > 0 ? `Selected items:\n- ${selectedItems.join('\n- ')}` : null,
+            itemLines.length > 0 ? `Selected items:\n- ${itemLines.join('\n- ')}` : null,
             cleanNotes ? `Technical / COA & MSDS requirements:\n${cleanNotes}` : null,
           ]
     )
       .filter((line): line is string => Boolean(line))
       .join('\n');
 
-    const subject = `[RFQ] ${cleanCompany} — ${groupLabel}`;
+    const subject = `[RFQ] ${cleanCompany} — ${groupSummary}`;
     setDraftText(lines);
     setMailtoHref(`mailto:admin@pttc.com.vn?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines)}`);
     setCopyStatus('');
@@ -216,72 +267,51 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
               </Field.Root>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <Field.Root name="group">
-                <Select.Root
-                  items={selectItems}
-                  value={category}
-                  onValueChange={(val) => {
-                    if (val) setRfqCategory(val as RfqCategory);
-                  }}
-                >
-                  <Select.Label className="block text-sm font-medium text-steel-800 mb-1.5 cursor-default">
-                    {t(lang, 'f_group')}
-                  </Select.Label>
-                  <Select.Trigger
-                    id="rfq-group"
-                    className={`${fieldInput} flex items-center justify-between gap-2 text-left cursor-pointer`}
-                  >
-                    <Select.Value className="truncate" />
-                    <Select.Icon className="shrink-0 text-steel-600">
-                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                        <path
-                          d="M3.5 5.25L7 8.75L10.5 5.25"
-                          stroke="currentColor"
-                          strokeWidth="1.75"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </Select.Icon>
-                  </Select.Trigger>
-                  <Select.Portal>
-                    <Select.Positioner className="outline-none z-50" sideOffset={4}>
-                      <Select.Popup className="min-w-[var(--anchor-width)] origin-[var(--transform-origin)] bg-surface border-[1.5px] border-control-border rounded-[2px] text-ink shadow-select transition-[opacity,transform] duration-140 data-[starting-style]:opacity-0 data-[starting-style]:scale-[0.98] data-[ending-style]:opacity-0 data-[ending-style]:scale-[0.98]">
-                        <Select.List className="py-1 overflow-y-auto max-h-[var(--available-height)]">
-                          {selectItems.map((item) => (
-                            <Select.Item
-                              key={item.value}
-                              value={item.value}
-                              className="grid grid-cols-[1.25rem_1fr] items-center gap-2 px-3 py-2.5 text-sm cursor-pointer select-none outline-none data-[highlighted]:bg-steel-950 data-[highlighted]:text-white"
-                            >
-                              <Select.ItemIndicator className="col-start-1 text-xs font-bold">
-                                ✓
-                              </Select.ItemIndicator>
-                              <Select.ItemText className="col-start-2">{item.label}</Select.ItemText>
-                            </Select.Item>
-                          ))}
-                        </Select.List>
-                      </Select.Popup>
-                    </Select.Positioner>
-                  </Select.Portal>
-                </Select.Root>
-              </Field.Root>
+            {/* Multi-select Inquiry Categories (auto-derived from cart, never defaults to Sulfur) */}
+            <fieldset className="m-0 p-0 border-0 space-y-2">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <legend className="text-sm font-medium text-steel-800 p-0">
+                  {t(lang, 'f_group')}
+                </legend>
+                <span className="text-xs text-steel-500">
+                  {t(lang, 'f_group_hint')}
+                </span>
+              </div>
+              <ToggleGroup
+                id="rfq-groups"
+                multiple
+                value={categories}
+                onValueChange={handleCategoryChange}
+                className="flex flex-wrap gap-2"
+                aria-label={t(lang, 'f_group')}
+              >
+                {categoryItems.map((item) => {
+                  const isActive = categories.includes(item.value);
+                  return (
+                    <Toggle key={item.value} value={item.value} className={categoryChipClass}>
+                      <span aria-hidden="true" className="text-xs font-bold">
+                        {isActive ? '✓' : '+'}
+                      </span>
+                      <span>{item.label}</span>
+                    </Toggle>
+                  );
+                })}
+              </ToggleGroup>
+            </fieldset>
 
-              <Field.Root name="location">
-                <Field.Label htmlFor="rfq-location" className="block text-sm font-medium text-steel-800 mb-1.5">
-                  {t(lang, 'f_location')}
-                </Field.Label>
-                <Field.Control
-                  id="rfq-location"
-                  type="text"
-                  value={location}
-                  onChange={(e) => setLocation(e.target.value)}
-                  className={fieldInput}
-                  placeholder={t(lang, 'f_location_ph')}
-                />
-              </Field.Root>
-            </div>
+            <Field.Root name="location">
+              <Field.Label htmlFor="rfq-location" className="block text-sm font-medium text-steel-800 mb-1.5">
+                {t(lang, 'f_location')}
+              </Field.Label>
+              <Field.Control
+                id="rfq-location"
+                type="text"
+                value={location}
+                onChange={(e) => setLocation(e.target.value)}
+                className={fieldInput}
+                placeholder={t(lang, 'f_location_ph')}
+              />
+            </Field.Root>
 
             {/* Selected items persisted across pages via localStorage */}
             <Field.Root name="items">
@@ -289,14 +319,20 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
                 <Field.Label htmlFor="rfq-items" className="block text-sm font-medium text-steel-800">
                   {t(lang, 'f_items')}
                 </Field.Label>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <a
                     href={chemicalsHref}
                     className="inline-flex items-center min-h-[44px] text-xs font-medium text-pttc hover:underline no-underline"
                   >
                     {t(lang, 'f_browse_chem')}
                   </a>
-                  {selectedItems.length > 0 && (
+                  <a
+                    href={servicesHref}
+                    className="inline-flex items-center min-h-[44px] text-xs font-medium text-pttc hover:underline no-underline"
+                  >
+                    {t(lang, 'f_browse_svc')}
+                  </a>
+                  {selectedLabels.length > 0 && (
                     <Button
                       type="button"
                       id="clear-rfq-items"
@@ -309,17 +345,17 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
                 </div>
               </div>
 
-              {selectedItems.length > 0 && (
+              {selectedLabels.length > 0 && (
                 <div id="rfq-selected-pills" className="flex flex-wrap gap-2 mb-2.5">
-                  {selectedItems.map((item) => (
+                  {selectedLabels.map((item) => (
                     <Button
-                      key={item}
+                      key={item.id}
                       type="button"
                       className={rfqChipBtn}
-                      aria-label={`${removeVerb} ${item}`}
-                      onClick={() => removeRfqItem(item)}
+                      aria-label={`${removeVerb} ${item.label}`}
+                      onClick={() => removeRfqItem(item.id)}
                     >
-                      <span>{item}</span>
+                      <span>{item.label}</span>
                       <span aria-hidden="true" className="font-bold text-base leading-none">
                         ×
                       </span>

@@ -100,7 +100,9 @@ export default function SiteHeader({ lang, currentPage }: SiteHeaderProps) {
       const nextLang = nextValues[0] as Lang;
       if (nextLang !== lang) {
         setLanguage(nextLang);
-        window.location.href = getRoutePath(currentPage, nextLang);
+        const search = window.location.search ?? '';
+        const hash = window.location.hash ?? '';
+        window.location.href = `${getRoutePath(currentPage, nextLang)}${search}${hash}`;
       }
     }
   };
@@ -125,14 +127,14 @@ export default function SiteHeader({ lang, currentPage }: SiteHeaderProps) {
         }`}
       >
         <Collapsible.Root open={menuOpen} onOpenChange={setMenuOpen}>
-          <div className="py-[0.55rem] px-side flex items-center justify-between gap-4 min-h-16">
+          <div className="py-[0.55rem] px-side flex items-center justify-between gap-2 sm:gap-4 min-h-16">
             <a
               href={homeHref}
               rel="home"
               className="inline-flex items-center gap-3 no-underline text-steel-950 min-h-[44px] shrink-0"
               aria-label={`PTTC JSC — ${t(lang, 'nav_home')}`}
             >
-              <PttcLogo className="h-8 w-auto block shrink-0" />
+              <PttcLogo className="h-7 sm:h-8 w-auto block shrink-0" />
               <span className="hidden 2xl:inline text-sm text-steel-600 font-normal whitespace-nowrap">
                 {t(lang, 'brand_short')}
               </span>
@@ -197,7 +199,7 @@ export default function SiteHeader({ lang, currentPage }: SiteHeaderProps) {
 
               <Collapsible.Trigger
                 id="mobile-menu-btn"
-                className="inline-flex lg:hidden items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-[0.85rem] max-[359px]:px-0 [&>span]:max-[359px]:hidden bg-surface text-ink border-[1.5px] border-control-border rounded-[2px] font-sans text-[0.9375rem] font-medium whitespace-nowrap cursor-pointer transition-[border-color,background-color] duration-160 hover:border-ink hover:bg-paper focus-visible:outline-2 focus-visible:outline-pttc focus-visible:outline-offset-2"
+                className="inline-flex lg:hidden items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-[0.85rem] max-[389px]:px-0 [&>span]:max-[389px]:hidden bg-surface text-ink border-[1.5px] border-control-border rounded-[2px] font-sans text-[0.9375rem] font-medium whitespace-nowrap cursor-pointer transition-[border-color,background-color] duration-160 hover:border-ink hover:bg-paper focus-visible:outline-2 focus-visible:outline-pttc focus-visible:outline-offset-2"
                 aria-label={lang === 'vi' ? 'Danh mục điều hướng' : 'Navigation menu'}
               >
                 <span>{t(lang, 'menu_btn')}</span>

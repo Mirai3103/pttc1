@@ -86,15 +86,22 @@ export default function CertificatesSection({ lang }: CertificatesSectionProps) 
           >
             <img
               src={featuredCert.src}
-              alt={featuredCert.alt}
+              alt={lang === 'vi' ? featuredCert.viAlt : featuredCert.enAlt}
               className="w-full h-auto block object-cover"
               width={featuredCert.width}
               height={featuredCert.height}
               loading="lazy"
             />
-            <span className="flex items-center justify-between min-h-[44px] px-4 py-2.5 text-sm text-steel-700 border-t border-steel-200 group-hover:text-pttc">
-              <span>{t(lang, featuredCert.labelKey)}</span>
-              <span aria-hidden="true">↗</span>
+            <span className="flex flex-col gap-1 px-4 py-3 border-t border-steel-200">
+              <span className="flex items-center justify-between text-sm font-medium text-steel-800 group-hover:text-pttc">
+                <span>{t(lang, featuredCert.labelKey)}</span>
+                <span aria-hidden="true">↗</span>
+              </span>
+              {(featuredCert.validityVi || featuredCert.validityEn) && (
+                <span className="text-xs text-steel-600 tabular-nums">
+                  {lang === 'vi' ? featuredCert.validityVi : featuredCert.validityEn}
+                </span>
+              )}
             </span>
           </Button>
 
@@ -108,7 +115,7 @@ export default function CertificatesSection({ lang }: CertificatesSectionProps) 
               >
                 <img
                   src={cert.src}
-                  alt={cert.alt}
+                  alt={lang === 'vi' ? cert.viAlt : cert.enAlt}
                   className="w-full h-auto block object-cover aspect-[4/3]"
                   width={cert.width}
                   height={cert.height}

@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { btnOutline, btnPrimary } from '../styles/ui';
+---
+
+<BaseLayout
+  page="home"
+  lang="vi"
+  title="404 — Không tìm thấy trang | PTTC JSC"
+  description="Đường dẫn bạn truy cập không tồn tại hoặc đã được di chuyển trên website PTTC JSC."
+  noindex={true}
+>
+  <main id="noi-dung-chinh" class="bg-paper px-side py-16 sm:py-24">
+    <div class="max-w-2xl bg-surface border border-steel-200 p-6 sm:p-10 space-y-6">
+      <div class="text-xs font-semibold uppercase tracking-wider text-pttc tabular-nums">HTTP 404</div>
+      <div class="space-y-2">
+        <h1 class="m-0 text-2xl sm:text-3xl font-semibold text-steel-950 tracking-[-0.02em]">
+          Không tìm thấy trang / Page not found
+        </h1>
+        <p class="m-0 text-sm sm:text-base text-steel-600 leading-relaxed">
+          Đường dẫn này không tồn tại hoặc đã được chuyển sang địa chỉ mới. Vui lòng chọn một trong các trang chính bên dưới.
+        </p>
+        <p class="m-0 text-sm text-steel-500 leading-relaxed">
+          This URL does not exist or has been moved. Please select one of the main sections below.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a href="/" class={btnPrimary}>Về trang chủ (VI)</a>
+        <a href="/en/" class={btnOutline}>English Home (EN)</a>
+      </div>
+
+      <nav class="pt-4 border-t border-steel-200 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm" aria-label="Liên kết chính / Main links">
+        <a href="/luu-huynh-bsr" class="text-pttc hover:underline py-1.5">Lưu huỳnh hạt BSR (VI)</a>
+        <a href="/en/bsr-sulfur" class="text-pttc hover:underline py-1.5">BSR Granular Sulfur (EN)</a>
+        <a href="/hoa-chat" class="text-pttc hover:underline py-1.5">Danh mục Hóa chất (VI)</a>
+        <a href="/en/chemicals" class="text-pttc hover:underline py-1.5">Chemical Catalog (EN)</a>
+        <a href="/vat-tu-dich-vu" class="text-pttc hover:underline py-1.5">Vật tư &amp; Dịch vụ (VI)</a>
+        <a href="/en/services" class="text-pttc hover:underline py-1.5">Equipment &amp; Services (EN)</a>
+        <a href="/nang-luc" class="text-pttc hover:underline py-1.5">Kho bãi, ISO &amp; Đối tác (VI)</a>
+        <a href="/en/capabilities" class="text-pttc hover:underline py-1.5">Warehouses, ISO &amp; Partners (EN)</a>
+        <a href="/lien-he" class="text-pttc hover:underline py-1.5">Yêu cầu báo giá &amp; Liên hệ (VI)</a>
+        <a href="/en/contact" class="text-pttc hover:underline py-1.5">Request a Quote &amp; Contact (EN)</a>
+      </nav>
+    </div>
+  </main>
+</BaseLayout>

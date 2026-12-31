@@ -107,7 +107,7 @@ export const I18N = {
     tab_basic: 'Hóa chất cơ bản',
     tab_water: 'Xử lý nước & Dệt nhuộm',
     rfq_basket_title: 'Danh mục đã chọn để báo giá',
-    rfq_basket_empty: 'Chưa chọn món — bấm "+ Thêm" ở bảng bên trái để mang sang trang Báo giá.',
+    rfq_basket_empty: 'Chưa chọn hạng mục — bấm "+ Thêm báo giá" ở bảng bên trái để mang sang trang Báo giá.',
     rfq_go_quote: 'Chuyển sang trang báo giá',
 
     // Services & Equipment page (group names visible, bullet lists collapsible)
@@ -134,6 +134,8 @@ export const I18N = {
     svc_expand_list: 'Xem danh sách hạng mục (4)',
     svc_collapse_list: 'Thu gọn hạng mục',
     add_rfq_short: '+ Thêm báo giá',
+    add_service_short: '+ Thêm dịch vụ',
+    add_equip_short: '+ Thêm thiết bị',
     added_rfq_short: '✓ Đã chọn',
 
     // Capabilities page (Warehouses + Certificates + Partners)
@@ -161,10 +163,10 @@ export const I18N = {
 
     // Certificates & Company (heavily trimmed, legal history collapsible)
     cert_h2: 'Chứng chỉ & hồ sơ pháp nhân.',
-    cert_table_title: 'Chứng nhận & giấy phép đang hiệu lực',
+    cert_table_title: 'Chứng nhận & hồ sơ pháp nhân',
     tax_code_lbl: 'MST 4300731311',
-    cert_r1: 'Quản lý chất lượng (VIETCERT) — kinh doanh hóa chất công nghiệp, kho bãi và vận tải.',
-    cert_r2: 'Quản lý môi trường (VIETCERT) — kiểm soát an toàn bảo quản và giao nhận hóa chất.',
+    cert_r1: 'Quản lý chất lượng (VIETCERT, số 1254505630) — kinh doanh hóa chất công nghiệp, kho bãi và vận tải (bản scan: 03/03/2023 – 02/03/2026).',
+    cert_r2: 'Quản lý môi trường (VIETCERT, số 1224505930) — kiểm soát an toàn bảo quản và giao nhận hóa chất (bản scan: 03/03/2023 – 02/03/2026).',
     cert_r3_k: 'Giấy phép hóa chất & PCCC',
     cert_r3_v: 'Giấy phép kinh doanh hóa chất và chứng nhận PCCC cho toàn bộ kho bãi, nhà xưởng.',
     cert_r4_k: 'An toàn hóa chất',
@@ -198,7 +200,7 @@ export const I18N = {
     c_office_k: 'Văn phòng',
     c_hours_k: 'Giờ làm việc',
     c_hours_v: 'Thứ 2 – Thứ 6: 07:30 – 17:00',
-    c_wh_link: 'Xem địa chỉ 3 kho Quảng Ngãi & Thanh Hóa →',
+    c_wh_link: 'Xem hệ thống 3 kho Quảng Ngãi & Thanh Hóa →',
     rfq_h2: 'Gửi yêu cầu báo giá.',
     rfq_desc:
       'Điền thông tin để tạo bản nháp gửi email tới admin@pttc.com.vn hoặc sao chép gửi Zalo 0974.609.103.',
@@ -210,7 +212,8 @@ export const I18N = {
     f_phone_ph: '09xx xxx xxx',
     f_email: 'Email công việc',
     f_email_ph: 'ten@doanhnghiep.com.vn',
-    f_group: 'Nhóm hạng mục chính',
+    f_group: 'Nhóm hạng mục',
+    f_group_hint: 'Tự chọn theo danh sách — có thể chọn nhiều nhóm',
     opt_sulfur: 'Lưu huỳnh hạt BSR (Độc quyền)',
     opt_process: 'Hóa chất công nghệ & Xúc tác lọc dầu',
     opt_basic: 'Hóa chất cơ bản & Xử lý nước',
@@ -223,6 +226,7 @@ export const I18N = {
     f_items_ph: 'Tên hóa chất, nồng độ, quy cách đóng gói, yêu cầu COA/MSDS hoặc tiến độ giao...',
     f_clear: 'Xóa danh sách đã chọn',
     f_browse_chem: '+ Chọn thêm hóa chất từ bảng',
+    f_browse_svc: '+ Chọn thêm dịch vụ / thiết bị',
     f_submit: 'Tạo bản nháp báo giá',
     f_call: 'Gọi 0974.609.103',
     draft_ready: 'Bản nháp sẵn sàng — xác nhận gửi qua ứng dụng email hoặc Zalo',
@@ -259,8 +263,8 @@ export const I18N = {
     nav_chem: 'Chemicals',
     nav_services: 'Equipment & Services',
     nav_capabilities: 'Capabilities',
-    nav_contact: 'Quotation & Contact',
-    cta_primary: 'Request quotation',
+    nav_contact: 'Quote & Contact',
+    cta_primary: 'Request a quote',
 
     // Hero proof strip
     p0_label: 'Refinery chemicals & catalysts',
@@ -316,7 +320,7 @@ export const I18N = {
     // Sulfur BSR page
     sulfur_h1: 'Exclusive BSR Granular Sulfur.',
     sulfur_p: 'Uniform granules, low dust on furnace feed. Packed in jumbo bags, stocked in Quang Ngai and Thanh Hoa.',
-    sulfur_cta: 'Request BSR Sulfur quotation',
+    sulfur_cta: 'Request a quote for BSR Sulfur',
     sulfur_view_truck: 'Jumbo bag dispatch',
     sulfur_view_warehouse: 'Covered warehouse',
     sulfur_view_macro: 'Granule close-up',
@@ -346,9 +350,9 @@ export const I18N = {
     tab_additives: 'Fuel & Polymer Additives',
     tab_basic: 'Basic Chemicals',
     tab_water: 'Water & Textile',
-    rfq_basket_title: 'Selected items for quotation',
-    rfq_basket_empty: 'No items selected — click "+ Add" on the table to carry them to the Quotation page.',
-    rfq_go_quote: 'Go to quotation form',
+    rfq_basket_title: 'Selected items for quote request',
+    rfq_basket_empty: 'No items selected — click "+ Add to quote" in the table to carry them to the quote form.',
+    rfq_go_quote: 'Continue to quote request',
 
     // Services & Equipment page
     svc_h1: 'OEM equipment & on-site refinery services.',
@@ -374,11 +378,13 @@ export const I18N = {
     svc_expand_list: 'View full scope (4)',
     svc_collapse_list: 'Hide scope details',
     add_rfq_short: '+ Add to quote',
+    add_service_short: '+ Add service',
+    add_equip_short: '+ Add equipment',
     added_rfq_short: '✓ Selected',
 
     // Capabilities page
     cap_h1: 'Warehouses, ISO credentials & partners.',
-    log_h2: 'Three Quang Ngai & Thanh Hoa hubs.',
+    log_h2: 'Three warehouses in Quang Ngai and Thanh Hoa.',
     log_lead: 'Three warehouses with fire protection, temperature control, and 24/7 security.',
     hub1_title: 'Warehouse 1 — Dong Dinh Industrial Cluster',
     hub1_tag: 'Quang Ngai',
@@ -401,10 +407,10 @@ export const I18N = {
 
     // Certificates & Company
     cert_h2: 'Certifications & corporate profile.',
-    cert_table_title: 'Active certifications & licenses',
+    cert_table_title: 'Certifications & corporate licenses',
     tax_code_lbl: 'Tax ID 4300731311',
-    cert_r1: 'Quality Management System (VIETCERT) — industrial chemical trading, warehousing, and transport.',
-    cert_r2: 'Environmental Management System (VIETCERT) — compliant chemical storage and handling.',
+    cert_r1: 'Quality Management System (VIETCERT, No. 1254505630) — industrial chemical trading, warehousing, and transport (scan validity: 03/03/2023 – 02/03/2026).',
+    cert_r2: 'Environmental Management System (VIETCERT, No. 1224505930) — compliant chemical storage and handling (scan validity: 03/03/2023 – 02/03/2026).',
     cert_r3_k: 'Chemical & Fire Licenses',
     cert_r3_v: 'Authorized chemical trading license and fire-safety certification across all hubs.',
     cert_r4_k: 'Chemical Safety Training',
@@ -430,7 +436,7 @@ export const I18N = {
     partners_show_less: 'Show fewer',
 
     // Contact & RFQ page
-    contact_h1: 'Request quotation & contact.',
+    contact_h1: 'Request a quote & contact.',
     contact_dir_title: 'Direct contacts — PTTC JSC',
     c_hq_k: 'Headquarters',
     c_hq_v: 'Lot E5.10 Ngoc Bao Vien, Nghia Lo Ward, Quang Ngai City, Vietnam',
@@ -438,8 +444,8 @@ export const I18N = {
     c_office_k: 'Office',
     c_hours_k: 'Working hours',
     c_hours_v: 'Mon – Fri: 07:30 – 17:00 (ICT)',
-    c_wh_link: 'View 3 warehouse locations in Quang Ngai & Thanh Hoa →',
-    rfq_h2: 'Send a quotation request.',
+    c_wh_link: 'View our 3 warehouses in Quang Ngai & Thanh Hoa →',
+    rfq_h2: 'Request a quote.',
     rfq_desc:
       'Fill in your requirements to prepare an email draft to admin@pttc.com.vn or copy for Zalo (+84 974 609 103).',
     f_name: 'Full name / Title *',
@@ -450,7 +456,8 @@ export const I18N = {
     f_phone_ph: '+84 9xx xxx xxx',
     f_email: 'Work email',
     f_email_ph: 'name@company.com',
-    f_group: 'Primary inquiry category',
+    f_group: 'Inquiry categories',
+    f_group_hint: 'Auto-matched to selected items — select multiple if needed',
     opt_sulfur: 'BSR Granular Sulfur (Exclusive)',
     opt_process: 'Refinery Process Chemicals & Catalysts',
     opt_basic: 'Basic Chemicals & Water Treatment',
@@ -463,7 +470,8 @@ export const I18N = {
     f_items_ph: 'Chemical names, concentration, packaging, COA/MSDS requirements, or delivery schedule...',
     f_clear: 'Clear selected items',
     f_browse_chem: '+ Pick more chemicals from catalog',
-    f_submit: 'Prepare quotation draft',
+    f_browse_svc: '+ Pick services / equipment',
+    f_submit: 'Prepare email draft',
     f_call: 'Call +84 974 609 103',
     draft_ready: 'Draft ready — confirm sending in your email client or paste to Zalo',
     draft_email: 'Open email to admin@pttc.com.vn',
