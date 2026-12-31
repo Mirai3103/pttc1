@@ -1,0 +1,9 @@
+# Local agent skills & Taste Skill build/audit cache
+.agents/
+.taste-skill/
+skills-lock.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
