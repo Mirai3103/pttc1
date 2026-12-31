@@ -122,25 +122,6 @@ export default function CertificatesSection({ lang }: CertificatesSectionProps) 
         </div>
       </div>
 
-      {/* Concise About strip (no redundant ISO or 99.5% counters) */}
-      <div className="mt-10 pt-8 border-t border-steel-200 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-        <div className="lg:col-span-3">
-          <img
-            src="/assets/pttc-hq-team.jpg"
-            alt="Tập thể cán bộ nhân viên PTTC JSC trước trụ sở chính tại Quảng Ngãi"
-            className="w-full h-auto block object-cover object-[center_64%] aspect-[4/3] border border-steel-200"
-            width={1200}
-            height={1600}
-            loading="lazy"
-          />
-        </div>
-        <div className="lg:col-span-9 space-y-2.5">
-          <h3 className="text-lg sm:text-xl font-semibold text-steel-950 m-0">{t(lang, 'about_h3')}</h3>
-          <p className="m-0 text-base text-steel-700 leading-relaxed max-w-2xl">{t(lang, 'about_p')}</p>
-          <p className="m-0 text-sm text-steel-500">{t(lang, 'about_leader')}</p>
-        </div>
-      </div>
-
       {/* Base UI Dialog Lightbox for Certificates & Field Photos */}
       <Dialog.Root
         open={Boolean(activeCert)}

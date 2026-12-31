@@ -147,7 +147,7 @@ export default function LogisticsHubs({ lang }: LogisticsHubsProps) {
                 id="hub-photo"
                 src={activeHub.img}
                 alt={activeHub.alt}
-                className="w-full h-auto block object-cover aspect-[16/10] media-swap"
+                className="w-full h-auto block object-cover aspect-[16/10] max-h-[420px] media-swap"
                 width={1600}
                 height={1200}
               />

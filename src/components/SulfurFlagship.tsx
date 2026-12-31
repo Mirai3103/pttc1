@@ -76,7 +76,7 @@ export default function SulfurFlagship({ lang }: SulfurFlagshipProps) {
             <img
               src={activePhoto.src}
               alt={activePhoto.alt}
-              className="w-full h-auto block object-cover aspect-[16/10] max-h-[54svh] media-swap"
+              className="w-full h-auto block object-cover aspect-[16/10] max-h-[44svh] media-swap"
               width={activePhoto.width}
               height={activePhoto.height}
             />

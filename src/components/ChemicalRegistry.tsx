@@ -185,7 +185,7 @@ export default function ChemicalRegistry({ lang }: ChemicalRegistryProps) {
                 id="chem-preview-img"
                 src={activeCategory.img}
                 alt={summaryText}
-                className="w-full h-auto block object-cover aspect-[16/10] media-swap"
+                className="w-full h-auto block object-cover aspect-[16/10] max-h-[260px] media-swap"
                 width={1600}
                 height={1064}
                 loading="lazy"

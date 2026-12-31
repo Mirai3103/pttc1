@@ -137,7 +137,7 @@ export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         {/* Form FIRST (7 cols on desktop, top on mobile) */}
         <div className="lg:col-span-7 bg-white border border-steel-200 p-6 sm:p-8">
-          <h2 className="ts-heading text-[clamp(1.45rem,2.3vw,2.1rem)]" id="heading-contact">
+          <h2 className="ts-heading" id="heading-contact">
             {t(lang, 'rfq_h2')}
           </h2>
           <p className="mt-2.5 text-sm sm:text-[0.95rem] text-steel-600 leading-relaxed">

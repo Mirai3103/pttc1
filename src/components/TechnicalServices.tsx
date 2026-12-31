@@ -58,18 +58,18 @@ export default function TechnicalServices({ lang }: TechnicalServicesProps) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
         {/* Left: Technical & Cleaning Services */}
         <article className="bg-white border border-steel-200 flex flex-col">
-          <div className="relative bg-steel-100 overflow-hidden">
+          <div className="relative bg-steel-100 overflow-hidden border-b border-steel-200">
             <img
               id="svc-cleaning-img"
               src={activeCleanPhoto.src}
               alt={activeCleanPhoto.alt}
-              className="w-full h-auto block object-cover aspect-[16/10] media-swap"
+              className="w-full h-[220px] sm:h-[260px] lg:h-[280px] block object-cover media-swap"
               width={1200}
               height={797}
             />
           </div>
 
-          <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
+          <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-steel-200">
                 <h2 className="text-xl sm:text-2xl font-medium text-steel-950 m-0">
@@ -140,18 +140,18 @@ export default function TechnicalServices({ lang }: TechnicalServicesProps) {
 
         {/* Right: Industrial Equipment & Genuine Spare Parts */}
         <article className="bg-white border border-steel-200 flex flex-col">
-          <div className="relative bg-steel-100 overflow-hidden">
+          <div className="relative bg-steel-100 overflow-hidden border-b border-steel-200">
             <img
               id="svc-equip-img"
               src={activeEquipPhoto.src}
               alt={activeEquipPhoto.alt}
-              className="w-full h-auto block object-cover aspect-[16/10] media-swap"
+              className="w-full h-[220px] sm:h-[260px] lg:h-[280px] block object-cover media-swap"
               width={1000}
               height={620}
             />
           </div>
 
-          <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
+          <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-steel-200">
                 <h2 className="text-xl sm:text-2xl font-medium text-steel-950 m-0">

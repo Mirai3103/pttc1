@@ -305,30 +305,37 @@
   display: grid;
   isolation: isolate;
   --space: var(--side);
-  padding: clamp(1.1rem, 2.2svh, 1.85rem) var(--space) clamp(1.35rem, 2.6svh, 2.25rem);
-  gap: clamp(1rem, 2svh, 1.65rem);
+  padding: clamp(1.35rem, 2.8svh, 2.5rem) var(--space) clamp(1.5rem, 3svh, 2.5rem);
+  gap: clamp(1.25rem, 2.6svh, 2.25rem);
   align-items: end;
   grid-template-columns: minmax(0, 6.2fr) minmax(0, 5.8fr);
+  grid-template-rows: auto 1fr;
   grid-template-areas:
     "title intro"
     "work work";
   column-gap: clamp(1.5rem, 3.5vw, 3.5rem);
 }
 
+@media (min-width: 961px) {
+  .ts-proofs {
+    min-block-size: calc(100svh - 65px);
+  }
+}
+
 /* Sub-page compact top banner */
 .page-intro {
   background-color: var(--shadow-ground);
   color: var(--shadow-ink);
-  padding: clamp(1.4rem, 3svh, 2.25rem) var(--side) clamp(1.6rem, 3.2svh, 2.4rem);
+  padding: clamp(1rem, 2svh, 1.5rem) var(--side) clamp(1.15rem, 2.2svh, 1.65rem);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 .page-intro-title {
   margin: 0;
   font-family: "Be Vietnam Pro", "Figtree", system-ui, sans-serif;
-  font-weight: 500;
-  font-size: clamp(1.55rem, 3vw, 2.65rem);
-  letter-spacing: -0.025em;
-  line-height: 1.12;
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2vw, 1.875rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   color: #FFFFFF;
   text-wrap: balance;
 }
@@ -348,10 +355,10 @@
 .ts-proofs > .title {
   grid-area: title;
   font-family: "Be Vietnam Pro", "Figtree", system-ui, sans-serif;
-  font-weight: 500;
-  font-size: clamp(1.6rem, min(3.3vw, 5.6svh), 3.35rem);
-  letter-spacing: -0.025em;
-  line-height: 1.09;
+  font-weight: 600;
+  font-size: clamp(1.65rem, 2.6vw, 2.55rem);
+  letter-spacing: -0.022em;
+  line-height: 1.15;
   text-wrap: balance;
   color: #FFFFFF;
   align-self: end;
@@ -442,12 +449,12 @@
   overflow: hidden;
   background: #1B2532;
   aspect-ratio: 4 / 3;
-  max-block-size: clamp(110px, 24svh, 210px);
+  max-block-size: clamp(120px, 26svh, 235px);
   transition: aspect-ratio 360ms cubic-bezier(0.22, 1, 0.36, 1), max-block-size 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .proof-slot[aria-current="true"] .proof-frame {
   aspect-ratio: 16 / 10;
-  max-block-size: clamp(220px, 48svh, 440px);
+  max-block-size: clamp(240px, 56svh, 520px);
 }
 
 .proof-frame img {
@@ -627,25 +634,27 @@
   background-color: var(--paper);
 }
 
-.ts-heading {
-  font-family: "Be Vietnam Pro", "Figtree", system-ui, sans-serif;
-  font-weight: 500;
-  font-size: clamp(1.38rem, 2.75vw, 2.75rem);
-  letter-spacing: -0.024em;
-  line-height: 1.15;
-  text-wrap: balance;
-  color: var(--ink);
-  margin: 0;
-  overflow-wrap: break-word;
-}
+@layer components {
+  .ts-heading {
+    font-family: "Be Vietnam Pro", "Figtree", system-ui, sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+    letter-spacing: -0.018em;
+    line-height: 1.22;
+    text-wrap: balance;
+    color: var(--ink);
+    margin: 0;
+    overflow-wrap: break-word;
+  }
 
-.ts-lead {
-  font-size: clamp(0.95rem, 1.12vw, 1.08rem);
-  line-height: 1.62;
-  color: var(--muted);
-  max-inline-size: 56ch;
-  margin: 0;
-  overflow-wrap: break-word;
+  .ts-lead {
+    font-size: clamp(0.9375rem, 1vw, 1rem);
+    line-height: 1.6;
+    color: var(--muted);
+    max-inline-size: 56ch;
+    margin: 0;
+    overflow-wrap: break-word;
+  }
 }
 
 .ts-band, .ts-band * {

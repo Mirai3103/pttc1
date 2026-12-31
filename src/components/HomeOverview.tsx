@@ -74,7 +74,7 @@ export default function HomeOverview({ lang }: HomeOverviewProps) {
           {t(lang, 'home_groups_h2')}
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mt-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-7">
           {HOME_GROUPS.map((group) => {
             const href = getRoutePath(group.page, lang);
             return (
@@ -88,16 +88,16 @@ export default function HomeOverview({ lang }: HomeOverviewProps) {
                   <img
                     src={group.img}
                     alt={group.alt}
-                    className="w-full h-auto block object-cover aspect-[16/9] transition-transform duration-300 group-hover:scale-[1.02]"
+                    className="w-full h-auto block object-cover aspect-[16/10] transition-transform duration-300 group-hover:scale-[1.02]"
                     width={1200}
-                    height={675}
+                    height={750}
                     loading="lazy"
                   />
                 </div>
-                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
                   <div className="space-y-2">
                     <div className="text-xs font-medium text-pttc tabular">{t(lang, group.factKey)}</div>
-                    <h3 className="text-lg sm:text-xl font-semibold text-steel-950 m-0 group-hover:text-pttc transition-colors">
+                    <h3 className="text-base sm:text-lg font-semibold text-steel-950 m-0 leading-snug group-hover:text-pttc transition-colors">
                       {t(lang, group.titleKey)}
                     </h3>
                     <p className="m-0 text-sm text-steel-600 leading-relaxed">{t(lang, group.descKey)}</p>
@@ -113,9 +113,34 @@ export default function HomeOverview({ lang }: HomeOverviewProps) {
         </div>
       </section>
 
-      {/* Band 2: Key Facts + Curated Client & Principal Logos */}
-      <section className="ts-band ts-band--paper" aria-labelledby="home-proof-heading">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pb-8 border-b border-steel-200" data-reveal="">
+      {/* Band 2: About PTTC JSC + Key Facts + Curated Client & Principal Logos */}
+      <section className="ts-band ts-band--paper" aria-labelledby="home-about-heading">
+        <div
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center pb-8 border-b border-steel-200"
+          data-reveal=""
+        >
+          <div className="lg:col-span-5">
+            <img
+              src="/assets/pttc-hq-team.jpg"
+              alt="Tập thể cán bộ nhân viên PTTC JSC trước trụ sở chính tại Quảng Ngãi"
+              className="w-full h-auto block object-cover object-[center_62%] aspect-[5/4] border border-steel-200"
+              width={1200}
+              height={1600}
+              loading="lazy"
+            />
+          </div>
+          <div className="lg:col-span-7 space-y-3">
+            <h2 className="ts-heading" id="home-about-heading">
+              {t(lang, 'about_h3')}
+            </h2>
+            <p className="m-0 text-base sm:text-lg text-steel-700 leading-relaxed max-w-xl">
+              {t(lang, 'about_p')}
+            </p>
+            <p className="m-0 text-sm text-steel-500">{t(lang, 'about_leader')}</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 py-8 border-b border-steel-200" data-reveal="">
           <div>
             <div className="text-2xl sm:text-3xl font-semibold tabular text-steel-950">
               {t(lang, 'home_stat_yr_v')}
@@ -144,7 +169,7 @@ export default function HomeOverview({ lang }: HomeOverviewProps) {
 
         <div className="pt-8">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <h2 className="ts-heading text-[clamp(1.3rem,2.2vw,2rem)]" id="home-proof-heading">
+            <h2 className="ts-heading" id="home-proof-heading">
               {t(lang, 'home_partners_h2')}
             </h2>
             <a
@@ -173,7 +198,7 @@ export default function HomeOverview({ lang }: HomeOverviewProps) {
       <section className="ts-band ts-band--surface" aria-labelledby="home-cta-heading">
         <div className="bg-steel-50 border border-steel-200 p-6 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">
-            <h2 className="ts-heading text-[clamp(1.35rem,2.2vw,2rem)]" id="home-cta-heading">
+            <h2 className="ts-heading" id="home-cta-heading">
               {t(lang, 'home_cta_h2')}
             </h2>
             <p className="m-0 text-sm sm:text-base text-steel-600">{t(lang, 'home_cta_desc')}</p>
