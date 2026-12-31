@@ -1,24 +1,34 @@
 ---
 import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader';
+import SiteFooter from '../components/SiteFooter';
+import { getRouteMeta, getRoutePath, type PageKey } from '../data/routes';
+import type { Lang } from '../stores/siteStore';
 
 interface Props {
+  page: PageKey;
+  lang: Lang;
   title?: string;
   description?: string;
 }
 
-const {
-  title = 'PTTC JSC — Công ty Cổ phần Công nghệ Hóa dầu Việt Nam | Hóa chất, Vật tư & Dịch vụ Lọc dầu',
-  description = 'Công ty Cổ phần Công nghệ Hóa dầu Việt Nam (PTTC JSC) — Thành lập năm 2014 tại Quảng Ngãi. Phân phối độc quyền Lưu huỳnh hạt BSR 99.5%, cung ứng hóa chất công nghệ, xúc tác, vật tư thiết bị, làm sạch công nghiệp và logistics chuẩn ISO 9001:2015 & ISO 14001:2015.',
-} = Astro.props;
+const { page, lang, title, description } = Astro.props;
+const routeMeta = getRouteMeta(page, lang);
+const resolvedTitle = title ?? routeMeta.title;
+const resolvedDescription = description ?? routeMeta.description;
+const viPath = getRoutePath(page, 'vi');
+const enPath = getRoutePath(page, 'en');
 ---
 
 <!DOCTYPE html>
-<html lang="vi">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{resolvedTitle}</title>
+    <meta name="description" content={resolvedDescription} />
+    <link rel="alternate" hreflang="vi" href={viPath} />
+    <link rel="alternate" hreflang="en" href={enPath} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/assets/logos/pttc-logo.png" type="image/png" />
 
@@ -31,7 +41,11 @@ const {
     />
   </head>
   <body>
+    <SiteHeader client:load lang={lang} currentPage={page} />
+
     <slot />
+
+    <SiteFooter client:idle lang={lang} currentPage={page} />
 
     <script>
       import { initGlobalMotion } from '../scripts/motion';

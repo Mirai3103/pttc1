@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ChemicalRegistry from '../../components/ChemicalRegistry';
+---
+
+<BaseLayout page="chemicals" lang="en">
+  <PageIntro lang="en" crumbKey="nav_chem" headingKey="chem_h1" />
+
+  <main id="noi-dung-chinh" class="ts-flow">
+    <ChemicalRegistry client:load lang="en" />
+  </main>
+</BaseLayout>

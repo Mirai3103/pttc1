@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ContactRfqSection from '../components/ContactRfqSection';
+---
+
+<BaseLayout page="contact" lang="vi">
+  <PageIntro lang="vi" crumbKey="nav_contact" headingKey="contact_h1" />
+
+  <main id="noi-dung-chinh" class="ts-flow">
+    <ContactRfqSection client:load lang="vi" />
+  </main>
+</BaseLayout>

@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import LogisticsHubs from '../../components/LogisticsHubs';
+import CertificatesSection from '../../components/CertificatesSection';
+import PartnersDirectory from '../../components/PartnersDirectory';
+---
+
+<BaseLayout page="capabilities" lang="en">
+  <PageIntro lang="en" crumbKey="nav_capabilities" headingKey="cap_h1" />
+
+  <main id="noi-dung-chinh" class="ts-flow">
+    <LogisticsHubs client:load lang="en" />
+    <CertificatesSection client:idle lang="en" />
+    <PartnersDirectory client:idle lang="en" />
+  </main>
+</BaseLayout>

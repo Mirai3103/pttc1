@@ -1,33 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SiteHeader from '../components/SiteHeader';
 import HeroProofStrip from '../components/HeroProofStrip';
-import SulfurFlagship from '../components/SulfurFlagship';
-import SulfurMacroClue from '../components/SulfurMacroClue';
-import ChemicalRegistry from '../components/ChemicalRegistry';
-import TechnicalServices from '../components/TechnicalServices';
-import LogisticsHubs from '../components/LogisticsHubs';
-import CertificatesSection from '../components/CertificatesSection';
-import PartnersDirectory from '../components/PartnersDirectory';
-import ContactRfqSection from '../components/ContactRfqSection';
-import SiteFooter from '../components/SiteFooter';
+import HomeOverview from '../components/HomeOverview';
 ---
 
-<BaseLayout>
-  <SiteHeader client:load />
-
-  <HeroProofStrip client:load />
+<BaseLayout page="home" lang="vi">
+  <HeroProofStrip client:load lang="vi" />
 
   <main id="noi-dung-chinh" class="ts-flow">
-    <SulfurFlagship client:idle />
-    <SulfurMacroClue client:idle />
-    <ChemicalRegistry client:idle />
-    <TechnicalServices client:idle />
-    <LogisticsHubs client:idle />
-    <CertificatesSection client:idle />
-    <PartnersDirectory client:idle />
-    <ContactRfqSection client:idle />
+    <HomeOverview lang="vi" />
   </main>
-
-  <SiteFooter client:idle />
 </BaseLayout>

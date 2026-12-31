@@ -1,12 +1,16 @@
 import * as React from 'react';
 import { useStore } from '@nanostores/react';
 import { Button } from '@base-ui/react/button';
-import { $activeProof, $lang, setActiveProof } from '../stores/siteStore';
+import { $activeProof, setActiveProof, type Lang } from '../stores/siteStore';
 import { t } from '../data/i18n';
 import { PROOF_ITEMS } from '../data/proofs';
+import { getRoutePath } from '../data/routes';
 
-export default function HeroProofStrip() {
-  const lang = useStore($lang);
+interface HeroProofStripProps {
+  lang: Lang;
+}
+
+export default function HeroProofStrip({ lang }: HeroProofStripProps) {
   const activeIndex = useStore($activeProof);
   const [swapping, setSwapping] = React.useState(false);
   const [displayIndex, setDisplayIndex] = React.useState(activeIndex);
@@ -34,6 +38,8 @@ export default function HeroProofStrip() {
   const currentProof = PROOF_ITEMS[displayIndex] ?? PROOF_ITEMS[0];
   const headline = lang === 'vi' ? currentProof.viH1 : currentProof.enH1;
   const context = lang === 'vi' ? currentProof.viCtx : currentProof.enCtx;
+  const contactHref = getRoutePath('contact', lang);
+  const detailHref = getRoutePath(currentProof.targetPage, lang);
 
   const handleKeyDown = (idx: number, e: React.KeyboardEvent<HTMLElement>) => {
     if (e.key === 'ArrowRight') {
@@ -50,7 +56,11 @@ export default function HeroProofStrip() {
   };
 
   return (
-    <section className="opening-shell" id="trang-chu" aria-label="Giới thiệu PTTC JSC">
+    <section
+      className="opening-shell"
+      id="trang-chu"
+      aria-label={lang === 'vi' ? 'Giới thiệu PTTC JSC' : 'PTTC JSC overview'}
+    >
       <div className="ts-proofs">
         <h1 className={`title text-swap${swapping ? ' is-swapping' : ''}`} id="hero-headline">
           {headline}
@@ -61,8 +71,11 @@ export default function HeroProofStrip() {
             {context}
           </p>
           <div className="hero-actions">
-            <a className="ts-button" href="#lien-he">
+            <a className="ts-button" href={contactHref}>
               <span>{t(lang, 'cta_primary')}</span>
+            </a>
+            <a href={detailHref} className="hero-hotline font-medium">
+              <span>{t(lang, 'hero_view_page')} →</span>
             </a>
             <a href="tel:+84974609103" className="hero-hotline tabular">
               <span>{t(lang, 'hotline_inline')}</span>
@@ -70,7 +83,11 @@ export default function HeroProofStrip() {
           </div>
         </div>
 
-        <div className="work" role="region" aria-label="Trình xem lĩnh vực hoạt động PTTC JSC">
+        <div
+          className="work"
+          role="region"
+          aria-label={lang === 'vi' ? 'Trình xem lĩnh vực hoạt động PTTC JSC' : 'PTTC JSC core operations preview'}
+        >
           {PROOF_ITEMS.map((item, idx) => {
             const isCurrent = activeIndex === idx;
             return (

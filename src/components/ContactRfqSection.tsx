@@ -1,20 +1,22 @@
 import * as React from 'react';
-import { useStore } from '@nanostores/react';
 import { Button } from '@base-ui/react/button';
 import { Field } from '@base-ui/react/field';
 import { Form } from '@base-ui/react/form';
 import { Select } from '@base-ui/react/select';
 import {
-  $activeProof,
-  $lang,
-  $rfqCategory,
-  $selectedRfqItems,
   clearRfqItems,
   removeRfqItem,
+  setRfqCategory,
+  type Lang,
   type RfqCategory,
 } from '../stores/siteStore';
+import { useHydratedRfqCategory, useHydratedRfqItems } from '../hooks/useRfqState';
 import { t, type I18nKey } from '../data/i18n';
-import { PROOF_ITEMS } from '../data/proofs';
+import { getRoutePath } from '../data/routes';
+
+interface ContactRfqSectionProps {
+  lang: Lang;
+}
 
 const CATEGORY_OPTIONS: { value: RfqCategory; labelKey: I18nKey }[] = [
   { value: 'sulfur', labelKey: 'opt_sulfur' },
@@ -25,11 +27,9 @@ const CATEGORY_OPTIONS: { value: RfqCategory; labelKey: I18nKey }[] = [
   { value: 'logistics', labelKey: 'opt_logistics' },
 ];
 
-export default function ContactRfqSection() {
-  const lang = useStore($lang);
-  const activeProofIdx = useStore($activeProof);
-  const selectedItems = useStore($selectedRfqItems);
-  const category = useStore($rfqCategory);
+export default function ContactRfqSection({ lang }: ContactRfqSectionProps) {
+  const selectedItems = useHydratedRfqItems();
+  const category = useHydratedRfqCategory();
 
   const [name, setName] = React.useState('');
   const [company, setCompany] = React.useState('');
@@ -43,9 +43,9 @@ export default function ContactRfqSection() {
   const [mailtoHref, setMailtoHref] = React.useState('mailto:admin@pttc.com.vn');
   const [copyStatus, setCopyStatus] = React.useState('');
 
-  const activeProof = PROOF_ITEMS[activeProofIdx] ?? PROOF_ITEMS[0];
-  const bookendCaption = lang === 'vi' ? activeProof.viCap : activeProof.enCap;
   const removeVerb = lang === 'vi' ? 'Bỏ chọn' : 'Remove';
+  const chemicalsHref = getRoutePath('chemicals', lang);
+  const capabilitiesHref = getRoutePath('capabilities', lang);
 
   const selectItems = React.useMemo(
     () => CATEGORY_OPTIONS.map((opt) => ({ value: opt.value, label: t(lang, opt.labelKey) })),
@@ -92,7 +92,7 @@ export default function ContactRfqSection() {
             `Nhóm hạng mục: ${groupLabel}`,
             cleanLocation ? `Địa điểm giao / Khối lượng dự kiến: ${cleanLocation}` : null,
             selectedItems.length > 0 ? `Danh mục đã chọn:\n- ${selectedItems.join('\n- ')}` : null,
-            cleanNotes ? `Yêu cầu kỹ thuật bổ sung:\n${cleanNotes}` : null,
+            cleanNotes ? `Yêu cầu kỹ thuật / COA, MSDS:\n${cleanNotes}` : null,
           ]
         : [
             'To: Vietnam Petrochemical Technology Joint Stock Company (PTTC JSC)',
@@ -103,7 +103,7 @@ export default function ContactRfqSection() {
             `Inquiry category: ${groupLabel}`,
             cleanLocation ? `Delivery location / Estimated volume: ${cleanLocation}` : null,
             selectedItems.length > 0 ? `Selected items:\n- ${selectedItems.join('\n- ')}` : null,
-            cleanNotes ? `Additional technical requirements:\n${cleanNotes}` : null,
+            cleanNotes ? `Technical / COA & MSDS requirements:\n${cleanNotes}` : null,
           ]
     )
       .filter((line): line is string => Boolean(line))
@@ -134,86 +134,13 @@ export default function ContactRfqSection() {
 
   return (
     <section className="ts-band ts-band--paper" id="lien-he" aria-labelledby="heading-contact">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        {/* Left column (5 cols): Bookend visual + direct verified office contacts */}
-        <div className="lg:col-span-5 space-y-6">
-          <figure className="m-0 bg-white border border-steel-200">
-            <img
-              id="bookend-img"
-              src={activeProof.img}
-              alt="Tổ hợp lọc hóa dầu — đối tượng phục vụ trọng tâm của PTTC JSC"
-              className="w-full h-auto block object-cover aspect-[16/10]"
-              width={1600}
-              height={900}
-              loading="lazy"
-            />
-            <figcaption id="bookend-caption" className="px-4 py-3 text-sm text-steel-700 border-t border-steel-200">
-              {bookendCaption}
-            </figcaption>
-          </figure>
-
-          <div className="bg-white border border-steel-200 p-6 space-y-4 text-sm">
-            <h3 className="text-base font-semibold text-steel-950 m-0">{t(lang, 'contact_dir_title')}</h3>
-            <dl className="m-0 space-y-3.5">
-              <div>
-                <dt className="text-steel-500">{t(lang, 'c_hq_k')}</dt>
-                <dd className="m-0 mt-0.5 text-steel-950 font-medium">{t(lang, 'c_hq_v')}</dd>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <dt className="text-steel-500">{t(lang, 'c_sales_k')}</dt>
-                  <dd className="m-0 mt-0.5 font-semibold tabular">
-                    <a href="tel:+84974609103" className="text-pttc hover:underline whitespace-nowrap">
-                      {t(lang, 'phone_sales_num')}
-                    </a>{' '}
-                    <span>{t(lang, 'sales_rep')}</span>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-steel-500">{t(lang, 'c_office_k')}</dt>
-                  <dd className="m-0 mt-0.5 font-semibold tabular">
-                    <a href="tel:+842553719179" className="text-steel-950 hover:text-pttc whitespace-nowrap">
-                      {t(lang, 'phone_office_1')}
-                    </a>{' '}
-                    ·{' '}
-                    <a href="tel:+84903540179" className="text-steel-950 hover:text-pttc whitespace-nowrap">
-                      {t(lang, 'phone_office_2')}
-                    </a>
-                  </dd>
-                </div>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <dt className="text-steel-500">Email</dt>
-                  <dd className="m-0 mt-0.5 font-medium">
-                    <a href="mailto:admin@pttc.com.vn" className="text-pttc hover:underline">
-                      admin@pttc.com.vn
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-steel-500">{t(lang, 'c_hours_k')}</dt>
-                  <dd className="m-0 mt-0.5 text-steel-800 tabular">{t(lang, 'c_hours_v')}</dd>
-                </div>
-              </div>
-              <div className="pt-3 border-t border-steel-200">
-                <dt className="text-steel-500">{t(lang, 'c_wh_k')}</dt>
-                <dd className="m-0 mt-1 text-steel-700 leading-relaxed space-y-1">
-                  <div>{t(lang, 'c_wh_1')}</div>
-                  <div>{t(lang, 'c_wh_2')}</div>
-                  <div>{t(lang, 'c_wh_3')}</div>
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-
-        {/* Right column (7 cols): Base UI Form + Field + Select B2B RFQ Draft Composer */}
-        <div className="lg:col-span-7 bg-white border border-steel-200 p-6 sm:p-9">
-          <h2 className="ts-heading text-[clamp(1.65rem,2.6vw,2.45rem)]" id="heading-contact">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        {/* Form FIRST (7 cols on desktop, top on mobile) */}
+        <div className="lg:col-span-7 bg-white border border-steel-200 p-6 sm:p-8">
+          <h2 className="ts-heading text-[clamp(1.45rem,2.3vw,2.1rem)]" id="heading-contact">
             {t(lang, 'rfq_h2')}
           </h2>
-          <p className="mt-3 text-sm sm:text-[0.96875rem] text-steel-600 leading-relaxed">
+          <p className="mt-2.5 text-sm sm:text-[0.95rem] text-steel-600 leading-relaxed">
             {t(lang, 'rfq_desc')}
           </p>
 
@@ -287,7 +214,7 @@ export default function ContactRfqSection() {
                   items={selectItems}
                   value={category}
                   onValueChange={(val) => {
-                    if (val) $rfqCategory.set(val as RfqCategory);
+                    if (val) setRfqCategory(val as RfqCategory);
                   }}
                 >
                   <Select.Label className="block text-sm font-medium text-steel-800 mb-1.5 cursor-default">
@@ -348,26 +275,34 @@ export default function ContactRfqSection() {
               </Field.Root>
             </div>
 
-            {/* Selected items carried from Section 4 & 5 */}
+            {/* Selected items persisted across pages via localStorage */}
             <Field.Root name="items">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                 <Field.Label htmlFor="rfq-items" className="block text-sm font-medium text-steel-800">
                   {t(lang, 'f_items')}
                 </Field.Label>
-                {selectedItems.length > 0 && (
-                  <Button
-                    type="button"
-                    id="clear-rfq-items"
-                    onClick={clearRfqItems}
-                    className="inline-flex items-center min-h-[44px] px-2 text-xs font-medium text-steel-600 hover:text-signal bg-transparent border-0 cursor-pointer"
+                <div className="flex items-center gap-3">
+                  <a
+                    href={chemicalsHref}
+                    className="inline-flex items-center min-h-[44px] text-xs font-medium text-pttc hover:underline no-underline"
                   >
-                    {t(lang, 'f_clear')}
-                  </Button>
-                )}
+                    {t(lang, 'f_browse_chem')}
+                  </a>
+                  {selectedItems.length > 0 && (
+                    <Button
+                      type="button"
+                      id="clear-rfq-items"
+                      onClick={clearRfqItems}
+                      className="inline-flex items-center min-h-[44px] px-2 text-xs font-medium text-steel-600 hover:text-signal bg-transparent border-0 cursor-pointer"
+                    >
+                      {t(lang, 'f_clear')}
+                    </Button>
+                  )}
+                </div>
               </div>
 
               {selectedItems.length > 0 && (
-                <div id="rfq-selected-pills" className="flex flex-wrap gap-2 mb-2">
+                <div id="rfq-selected-pills" className="flex flex-wrap gap-2 mb-2.5">
                   {selectedItems.map((item) => (
                     <Button
                       key={item}
@@ -412,7 +347,7 @@ export default function ContactRfqSection() {
             </div>
           </Form>
 
-          {/* Transparent Draft Output */}
+          {/* Draft Output */}
           {draftText && (
             <div
               id="rfq-draft-box"
@@ -445,6 +380,59 @@ export default function ContactRfqSection() {
             </div>
           )}
         </div>
+
+        {/* Direct verified contacts (5 cols on desktop, below form on mobile — NO warehouse list repetition) */}
+        <aside className="lg:col-span-5 bg-white border border-steel-200 p-6 sm:p-7 space-y-5 text-sm">
+          <h3 className="text-base font-semibold text-steel-950 m-0">{t(lang, 'contact_dir_title')}</h3>
+          <dl className="m-0 divide-y divide-steel-200">
+            <div className="pb-3.5">
+              <dt className="text-steel-500">{t(lang, 'c_sales_k')}</dt>
+              <dd className="m-0 mt-1 text-base font-semibold tabular">
+                <a href="tel:+84974609103" className="text-pttc hover:underline whitespace-nowrap">
+                  {t(lang, 'phone_sales_num')}
+                </a>{' '}
+                <span className="text-sm font-normal text-steel-700">{t(lang, 'sales_rep')}</span>
+              </dd>
+            </div>
+            <div className="py-3.5">
+              <dt className="text-steel-500">Email</dt>
+              <dd className="m-0 mt-1 font-medium">
+                <a href="mailto:admin@pttc.com.vn" className="text-pttc hover:underline">
+                  admin@pttc.com.vn
+                </a>
+              </dd>
+            </div>
+            <div className="py-3.5">
+              <dt className="text-steel-500">{t(lang, 'c_office_k')}</dt>
+              <dd className="m-0 mt-1 font-semibold tabular">
+                <a href="tel:+842553719179" className="text-steel-950 hover:text-pttc whitespace-nowrap">
+                  {t(lang, 'phone_office_1')}
+                </a>{' '}
+                ·{' '}
+                <a href="tel:+84903540179" className="text-steel-950 hover:text-pttc whitespace-nowrap">
+                  {t(lang, 'phone_office_2')}
+                </a>
+              </dd>
+            </div>
+            <div className="py-3.5">
+              <dt className="text-steel-500">{t(lang, 'c_hq_k')}</dt>
+              <dd className="m-0 mt-1 text-steel-950 font-medium">{t(lang, 'c_hq_v')}</dd>
+            </div>
+            <div className="pt-3.5">
+              <dt className="text-steel-500">{t(lang, 'c_hours_k')}</dt>
+              <dd className="m-0 mt-1 text-steel-800 tabular">{t(lang, 'c_hours_v')}</dd>
+            </div>
+          </dl>
+
+          <div className="pt-3 border-t border-steel-200">
+            <a
+              href={`${capabilitiesHref}#kho-bai-logistics`}
+              className="inline-flex items-center min-h-[44px] text-sm font-medium text-pttc hover:underline no-underline"
+            >
+              {t(lang, 'c_wh_link')}
+            </a>
+          </div>
+        </aside>
       </div>
     </section>
   );

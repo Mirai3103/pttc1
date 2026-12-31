@@ -1,24 +1,32 @@
 import * as React from 'react';
-import { useStore } from '@nanostores/react';
 import { Collapsible } from '@base-ui/react/collapsible';
 import { Toggle } from '@base-ui/react/toggle';
 import { ToggleGroup } from '@base-ui/react/toggle-group';
-import { $lang, $selectedRfqItems, setLanguage, type Lang } from '../stores/siteStore';
+import { setLanguage, type Lang } from '../stores/siteStore';
+import { useHydratedRfqItems } from '../hooks/useRfqState';
 import { t } from '../data/i18n';
 import { NAV_LINKS } from '../data/navigation';
+import { getRoutePath, type PageKey } from '../data/routes';
 import PttcLogo from './PttcLogo';
 
-export default function SiteHeader() {
-  const lang = useStore($lang);
-  const selectedItems = useStore($selectedRfqItems);
+interface SiteHeaderProps {
+  lang: Lang;
+  currentPage: PageKey;
+}
+
+export default function SiteHeader({ lang, currentPage }: SiteHeaderProps) {
+  const selectedItems = useHydratedRfqItems();
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [isScrolled, setIsScrolled] = React.useState(false);
-  const [activeSection, setActiveSection] = React.useState('');
   const [popKey, setPopKey] = React.useState(0);
 
   const headerRef = React.useRef<HTMLElement>(null);
   const progressBarRef = React.useRef<HTMLDivElement>(null);
   const prevCountRef = React.useRef(selectedItems.length);
+
+  React.useEffect(() => {
+    setLanguage(lang);
+  }, [lang]);
 
   React.useEffect(() => {
     if (selectedItems.length > 0 && selectedItems.length !== prevCountRef.current) {
@@ -27,7 +35,6 @@ export default function SiteHeader() {
     prevCountRef.current = selectedItems.length;
   }, [selectedItems.length]);
 
-  // Close mobile drawer on Escape, outside click, or resize >= 1024px
   React.useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && menuOpen) {
@@ -52,7 +59,6 @@ export default function SiteHeader() {
     };
   }, [menuOpen]);
 
-  // Scroll shadow, reading progress bar, and scroll-spy active section
   React.useEffect(() => {
     let rafId = 0;
 
@@ -65,17 +71,6 @@ export default function SiteHeader() {
         progressBarRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
       }
       setIsScrolled(window.scrollY > 12);
-
-      const headerHeight = headerRef.current ? headerRef.current.offsetHeight : 64;
-      const probe = window.scrollY + headerHeight + 120;
-      let current = '';
-      for (const item of NAV_LINKS) {
-        const el = document.getElementById(item.id);
-        if (el && el.offsetTop <= probe) {
-          current = item.id;
-        }
-      }
-      setActiveSection(current);
     };
 
     const onScroll = () => {
@@ -95,9 +90,16 @@ export default function SiteHeader() {
 
   const handleLangChange = (nextValues: string[]) => {
     if (nextValues.length > 0) {
-      setLanguage(nextValues[0] as Lang);
+      const nextLang = nextValues[0] as Lang;
+      if (nextLang !== lang) {
+        setLanguage(nextLang);
+        window.location.href = getRoutePath(currentPage, nextLang);
+      }
     }
   };
+
+  const homeHref = getRoutePath('home', lang);
+  const contactHref = getRoutePath('contact', lang);
 
   return (
     <>
@@ -109,10 +111,10 @@ export default function SiteHeader() {
         <Collapsible.Root open={menuOpen} onOpenChange={setMenuOpen}>
           <div className="site-header-inner">
             <a
-              href="#trang-chu"
+              href={homeHref}
               rel="home"
               className="inline-flex items-center gap-3 no-underline text-steel-950 min-h-[44px] shrink-0"
-              aria-label="PTTC JSC — Trang chủ"
+              aria-label={`PTTC JSC — ${t(lang, 'nav_home')}`}
             >
               <PttcLogo className="h-8 w-auto block shrink-0" />
               <span className="hidden 2xl:inline text-sm text-steel-600 font-normal whitespace-nowrap">
@@ -121,20 +123,23 @@ export default function SiteHeader() {
             </a>
 
             {/* Desktop Navigation (>= 1024px) */}
-            <nav className="hidden lg:flex items-center gap-4 xl:gap-6 shrink-0" aria-label="Điều hướng chính">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  className={`sticky-nav-link${activeSection === link.id ? ' is-active' : ''}`}
-                >
-                  {t(lang, link.labelKey)}
-                </a>
-              ))}
+            <nav className="hidden lg:flex items-center gap-5 xl:gap-7 shrink-0" aria-label={lang === 'vi' ? 'Điều hướng chính' : 'Primary navigation'}>
+              {NAV_LINKS.map((link) => {
+                const isActive = currentPage === link.page;
+                return (
+                  <a
+                    key={link.page}
+                    href={getRoutePath(link.page, lang)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`sticky-nav-link${isActive ? ' is-active' : ''}`}
+                  >
+                    {t(lang, link.labelKey)}
+                  </a>
+                );
+              })}
             </nav>
 
             <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-              {/* Base UI ToggleGroup for VI / EN language switch */}
               <ToggleGroup
                 value={[lang]}
                 onValueChange={handleLangChange}
@@ -149,7 +154,12 @@ export default function SiteHeader() {
                 </Toggle>
               </ToggleGroup>
 
-              <a href="#lien-he" id="sticky-rfq-link" className="ts-button ts-button--compact hidden sm:inline-flex">
+              <a
+                href={contactHref}
+                id="sticky-rfq-link"
+                aria-current={currentPage === 'contact' ? 'page' : undefined}
+                className="ts-button ts-button--compact hidden sm:inline-flex"
+              >
                 <span>{t(lang, 'cta_primary')}</span>
                 {selectedItems.length > 0 && (
                   <span
@@ -165,7 +175,7 @@ export default function SiteHeader() {
               <Collapsible.Trigger
                 id="mobile-menu-btn"
                 className="menu-toggle-btn"
-                aria-label="Danh mục điều hướng"
+                aria-label={lang === 'vi' ? 'Danh mục điều hướng' : 'Navigation menu'}
               >
                 <span>{t(lang, 'menu_btn')}</span>
                 <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
@@ -178,11 +188,20 @@ export default function SiteHeader() {
 
           {/* Base UI Collapsible Mobile/Tablet Drawer (< 1024px) */}
           <Collapsible.Panel id="mobile-nav-panel" className="mobile-nav-drawer">
-            <nav className="mobile-nav-drawer-inner" aria-label="Menu di động">
+            <nav className="mobile-nav-drawer-inner" aria-label={lang === 'vi' ? 'Menu di động' : 'Mobile navigation'}>
+              <a
+                href={homeHref}
+                aria-current={currentPage === 'home' ? 'page' : undefined}
+                className="drawer-link"
+                onClick={() => setMenuOpen(false)}
+              >
+                {t(lang, 'nav_home')}
+              </a>
               {NAV_LINKS.map((link) => (
                 <a
-                  key={link.id}
-                  href={link.href}
+                  key={link.page}
+                  href={getRoutePath(link.page, lang)}
+                  aria-current={currentPage === link.page ? 'page' : undefined}
                   className="drawer-link"
                   onClick={() => setMenuOpen(false)}
                 >
@@ -191,11 +210,16 @@ export default function SiteHeader() {
               ))}
               <div className="pt-4 flex flex-wrap items-center gap-3">
                 <a
-                  href="#lien-he"
+                  href={contactHref}
                   className="ts-button w-full sm:w-auto"
                   onClick={() => setMenuOpen(false)}
                 >
                   <span>{t(lang, 'cta_primary')}</span>
+                  {selectedItems.length > 0 && (
+                    <span className="tabular bg-white/25 px-1.5 py-0.5 text-xs rounded-[2px]">
+                      {selectedItems.length}
+                    </span>
+                  )}
                 </a>
                 <a
                   href="tel:+84974609103"

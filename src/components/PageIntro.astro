@@ -1,0 +1,27 @@
+---
+import { getRoutePath } from '../data/routes';
+import { t, type I18nKey } from '../data/i18n';
+import type { Lang } from '../stores/siteStore';
+
+interface Props {
+  lang: Lang;
+  headingKey: I18nKey;
+  crumbKey: I18nKey;
+  subtitleKey?: I18nKey;
+}
+
+const { lang, headingKey, crumbKey, subtitleKey } = Astro.props;
+const homeHref = getRoutePath('home', lang);
+---
+
+<section class="page-intro">
+  <nav class="text-xs sm:text-sm text-steel-300 flex items-center gap-2 mb-3" aria-label="Breadcrumb">
+    <a href={homeHref} class="text-steel-300 hover:text-white no-underline">
+      {t(lang, 'breadcrumb_home')}
+    </a>
+    <span aria-hidden="true">/</span>
+    <span class="text-white font-medium">{t(lang, crumbKey)}</span>
+  </nav>
+  <h1 class="page-intro-title">{t(lang, headingKey)}</h1>
+  {subtitleKey && <p class="page-intro-sub">{t(lang, subtitleKey)}</p>}
+</section>

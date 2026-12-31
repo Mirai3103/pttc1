@@ -305,14 +305,39 @@
   display: grid;
   isolation: isolate;
   --space: var(--side);
-  padding: clamp(1.5rem, 3.2svh, 2.75rem) var(--space) clamp(1.75rem, 3.6svh, 3rem);
-  gap: clamp(1.25rem, 2.6svh, 2.25rem);
+  padding: clamp(1.1rem, 2.2svh, 1.85rem) var(--space) clamp(1.35rem, 2.6svh, 2.25rem);
+  gap: clamp(1rem, 2svh, 1.65rem);
   align-items: end;
   grid-template-columns: minmax(0, 6.2fr) minmax(0, 5.8fr);
   grid-template-areas:
     "title intro"
     "work work";
-  column-gap: clamp(1.5rem, 3.5vw, 4rem);
+  column-gap: clamp(1.5rem, 3.5vw, 3.5rem);
+}
+
+/* Sub-page compact top banner */
+.page-intro {
+  background-color: var(--shadow-ground);
+  color: var(--shadow-ink);
+  padding: clamp(1.4rem, 3svh, 2.25rem) var(--side) clamp(1.6rem, 3.2svh, 2.4rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.page-intro-title {
+  margin: 0;
+  font-family: "Be Vietnam Pro", "Figtree", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.55rem, 3vw, 2.65rem);
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: #FFFFFF;
+  text-wrap: balance;
+}
+.page-intro-sub {
+  margin: 0.65rem 0 0;
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  color: var(--shadow-muted);
+  max-inline-size: 62ch;
+  line-height: 1.55;
 }
 
 .ts-proofs > * {
@@ -516,78 +541,81 @@
 
 /* ============================================================
    UNIFIED PRIMARY ACTION BUTTON (.ts-button — Signal Orange #BD3A12)
+   Wrapped in @layer components so Tailwind v4 utilities (hidden, sm:inline-flex) win
    ============================================================ */
-.ts-button {
-  --ts-fill: #BD3A12;
-  --ts-label: #FFFFFF;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  position: relative;
-  isolation: isolate;
-  box-sizing: border-box;
-  max-inline-size: 100%;
-  min-inline-size: 2.75rem;
-  min-block-size: 46px;
-  padding: 0.7em 1.35em;
-  appearance: none;
-  border: 0;
-  border-radius: 2px;
-  color: var(--ts-label);
-  background: var(--ts-fill);
-  text-decoration: none;
-  font: inherit;
-  font-size: 0.96875rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: 0;
-  text-align: center;
-  white-space: normal;
-  overflow-wrap: break-word;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: background-color 200ms ease, color 200ms ease, transform 120ms ease;
-}
-.ts-button:hover {
-  background: #982C0B;
-  color: #FFFFFF;
-}
-.ts-button:active {
-  transform: translateY(1px);
-}
-.ts-button:focus-visible {
-  outline: 2px solid #FFFFFF;
-  outline-offset: 3px;
-  box-shadow: 0 0 0 5px #101720;
-}
-.ts-button--compact {
-  min-block-size: 44px;
-  padding: 0.55em 1.1em;
-  font-size: 0.9rem;
-  white-space: nowrap;
-}
-.ts-button--outline {
-  background: #FFFFFF;
-  color: var(--ink);
-  border: 1.5px solid #8A94A3;
-}
-.ts-button--outline:hover {
-  background: var(--ink);
-  color: #FFFFFF;
-  border-color: var(--ink);
+@layer components {
+  .ts-button {
+    --ts-fill: #BD3A12;
+    --ts-label: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    min-inline-size: 2.75rem;
+    min-block-size: 46px;
+    padding: 0.7em 1.35em;
+    appearance: none;
+    border: 0;
+    border-radius: 2px;
+    color: var(--ts-label);
+    background: var(--ts-fill);
+    text-decoration: none;
+    font: inherit;
+    font-size: 0.96875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: break-word;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 200ms ease, color 200ms ease, transform 120ms ease;
+  }
+  .ts-button:hover {
+    background: #982C0B;
+    color: #FFFFFF;
+  }
+  .ts-button:active {
+    transform: translateY(1px);
+  }
+  .ts-button:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px #101720;
+  }
+  .ts-button--compact {
+    min-block-size: 44px;
+    padding: 0.55em 1.1em;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .ts-button--outline {
+    background: #FFFFFF;
+    color: var(--ink);
+    border: 1.5px solid #8A94A3;
+  }
+  .ts-button--outline:hover {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
 }
 
 /* ============================================================
    STORY FLOW
    ============================================================ */
 .ts-flow {
-  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .ts-band {
   padding-inline: var(--side);
-  padding-block: clamp(2.5rem, 5.5svh, 4.75rem);
+  padding-block: clamp(2rem, 4svh, 3.5rem);
   scroll-margin-top: 70px;
 }
 
@@ -982,32 +1010,34 @@
   transition: x2 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Partner / Client Logo Wall */
-.logo-tile {
-  background: #FFFFFF;
-  border: 1px solid #D6DDE5;
-  height: 86px;
-  padding: 0.85rem 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: border-color 200ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
-}
-.logo-tile:hover {
-  border-color: #8A94A3;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px -12px rgba(16, 23, 32, 0.18);
-}
-.has-motion .logo-tile.is-filtering {
-  animation: rowFadeIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--tile-i, 0) * 14ms);
-}
-.logo-tile img {
-  max-height: 52px;
-  max-width: 138px;
-  width: auto;
-  height: auto;
-  object-fit: contain;
+/* Partner / Client Logo Wall (layered in components so Tailwind hidden / md:flex work) */
+@layer components {
+  .logo-tile {
+    background: #FFFFFF;
+    border: 1px solid #D6DDE5;
+    height: 86px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 200ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+  }
+  .logo-tile:hover {
+    border-color: #8A94A3;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -12px rgba(16, 23, 32, 0.18);
+  }
+  .has-motion .logo-tile.is-filtering {
+    animation: rowFadeIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--tile-i, 0) * 14ms);
+  }
+  .logo-tile img {
+    max-height: 52px;
+    max-width: 138px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
 }
 
 /* Form inputs — accessible border (#8A94A3 >= 3.1:1) and placeholder (#667085 >= 5.0:1) */

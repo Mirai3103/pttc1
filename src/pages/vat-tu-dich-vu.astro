@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import TechnicalServices from '../components/TechnicalServices';
+---
+
+<BaseLayout page="services" lang="vi">
+  <PageIntro lang="vi" crumbKey="nav_services" headingKey="svc_h1" />
+
+  <main id="noi-dung-chinh" class="ts-flow">
+    <TechnicalServices client:load lang="vi" />
+  </main>
+</BaseLayout>

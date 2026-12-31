@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SulfurFlagship from '../components/SulfurFlagship';
+---
+
+<BaseLayout page="sulfur" lang="vi">
+  <PageIntro lang="vi" crumbKey="nav_sulfur" headingKey="sulfur_h1" />
+
+  <main id="noi-dung-chinh" class="ts-flow">
+    <SulfurFlagship client:load lang="vi" />
+  </main>
+</BaseLayout>

@@ -1,90 +1,33 @@
 import * as React from 'react';
-import { useStore } from '@nanostores/react';
 import { Button } from '@base-ui/react/button';
+import { Collapsible } from '@base-ui/react/collapsible';
 import { Dialog } from '@base-ui/react/dialog';
-import { $lang } from '../stores/siteStore';
 import { t } from '../data/i18n';
 import { CERT_IMAGES, type CertImageItem } from '../data/certificates';
+import type { Lang } from '../stores/siteStore';
 
-interface CountUpProps {
-  from: number;
-  to: number;
-  decimals?: number;
-  suffix?: string;
+interface CertificatesSectionProps {
+  lang: Lang;
 }
 
-function CountUp({ from, to, decimals = 0, suffix = '' }: CountUpProps) {
-  const formattedFinal = (decimals ? to.toFixed(decimals) : String(to)) + suffix;
-  const [display, setDisplay] = React.useState(formattedFinal);
-  const elRef = React.useRef<HTMLDivElement>(null);
-
-  React.useEffect(() => {
-    const el = elRef.current;
-    if (!el || typeof IntersectionObserver !== 'function') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let rafId = 0;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0]?.isIntersecting) return;
-        obs.disconnect();
-        const start = performance.now();
-        const duration = 680;
-        const step = (now: number) => {
-          const p = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - p, 3);
-          const val = from + (to - from) * eased;
-          if (p < 1) {
-            setDisplay((decimals ? val.toFixed(decimals) : String(Math.round(val))) + suffix);
-            rafId = requestAnimationFrame(step);
-          } else {
-            setDisplay(formattedFinal);
-          }
-        };
-        rafId = requestAnimationFrame(step);
-      },
-      { threshold: 0.4 }
-    );
-
-    obs.observe(el);
-    return () => {
-      obs.disconnect();
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, [from, to, decimals, suffix, formattedFinal]);
-
-  return (
-    <div ref={elRef} className="text-2xl sm:text-3xl font-semibold tabular text-steel-950">
-      {display}
-    </div>
-  );
-}
-
-export default function CertificatesSection() {
-  const lang = useStore($lang);
+export default function CertificatesSection({ lang }: CertificatesSectionProps) {
   const [activeCert, setActiveCert] = React.useState<CertImageItem | null>(null);
+  const [historyOpen, setHistoryOpen] = React.useState(false);
 
   const featuredCert = CERT_IMAGES[0];
   const secondaryCerts = CERT_IMAGES.slice(1);
-
   const modalTitle = activeCert ? (lang === 'vi' ? activeCert.titleVi : activeCert.titleEn) : '';
 
   return (
     <section className="ts-band ts-band--paper" id="chung-chi-nang-luc" aria-labelledby="heading-certs">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-        <div className="lg:col-span-7" data-reveal="">
-          <h2 className="ts-heading" id="heading-certs">
-            {t(lang, 'cert_h2')}
-          </h2>
-        </div>
-        <div className="lg:col-span-5">
-          <p className="ts-lead text-[0.98rem]">{t(lang, 'cert_lead')}</p>
-        </div>
-      </div>
+      <h2 className="ts-heading" id="heading-certs">
+        {t(lang, 'cert_h2')}
+      </h2>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 mt-10 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 mt-7 items-start">
+        {/* Credentials table + collapsible legal history */}
         <div className="lg:col-span-7 bg-white border border-steel-200">
-          <div className="px-6 py-4 border-b border-steel-200 flex flex-wrap items-center justify-between gap-2">
+          <div className="px-5 sm:px-6 py-4 border-b border-steel-200 flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-base font-semibold text-steel-950 m-0">{t(lang, 'cert_table_title')}</h3>
             <span className="text-xs text-steel-500 tabular whitespace-nowrap shrink-0">
               {t(lang, 'tax_code_lbl')}
@@ -92,33 +35,47 @@ export default function CertificatesSection() {
           </div>
 
           <div className="divide-y divide-steel-200 text-sm">
-            <div className="px-6 py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+            <div className="px-5 sm:px-6 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-2 items-baseline">
               <div className="sm:col-span-4 font-semibold text-steel-950">ISO 9001:2015</div>
               <div className="sm:col-span-8 text-steel-700">{t(lang, 'cert_r1')}</div>
             </div>
-            <div className="px-6 py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+            <div className="px-5 sm:px-6 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-2 items-baseline">
               <div className="sm:col-span-4 font-semibold text-steel-950">ISO 14001:2015</div>
               <div className="sm:col-span-8 text-steel-700">{t(lang, 'cert_r2')}</div>
             </div>
-            <div className="px-6 py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+            <div className="px-5 sm:px-6 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-2 items-baseline">
               <div className="sm:col-span-4 font-semibold text-steel-950">{t(lang, 'cert_r3_k')}</div>
               <div className="sm:col-span-8 text-steel-700">{t(lang, 'cert_r3_v')}</div>
             </div>
-            <div className="px-6 py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+            <div className="px-5 sm:px-6 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-2 items-baseline">
               <div className="sm:col-span-4 font-semibold text-steel-950">{t(lang, 'cert_r4_k')}</div>
               <div className="sm:col-span-8 text-steel-700">{t(lang, 'cert_r4_v')}</div>
             </div>
-            <div className="px-6 py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+            <div className="px-5 sm:px-6 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-2 items-baseline">
               <div className="sm:col-span-4 font-semibold text-steel-950">{t(lang, 'cert_r5_k')}</div>
               <div className="sm:col-span-8 text-steel-700">{t(lang, 'cert_r5_v')}</div>
             </div>
-            <div className="px-6 py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline bg-steel-50/70">
-              <div className="sm:col-span-4 font-semibold text-steel-950">{t(lang, 'cert_r6_k')}</div>
-              <div className="sm:col-span-8 text-steel-700">{t(lang, 'cert_r6_v')}</div>
+
+            {/* Folded Corporate History using Base UI Collapsible */}
+            <div className="bg-steel-50/70">
+              <Collapsible.Root open={historyOpen} onOpenChange={setHistoryOpen}>
+                <Collapsible.Trigger className="w-full px-5 sm:px-6 py-3.5 min-h-[46px] flex items-center justify-between gap-2 bg-transparent border-0 text-left text-sm font-semibold text-pttc cursor-pointer hover:bg-steel-100/70 focus-visible:outline-2 focus-visible:outline-pttc">
+                  <span>{t(lang, 'cert_history_toggle')}</span>
+                  <span aria-hidden="true" className="text-base leading-none">
+                    {historyOpen ? '−' : '+'}
+                  </span>
+                </Collapsible.Trigger>
+                <Collapsible.Panel className="overflow-hidden">
+                  <div className="px-5 sm:px-6 pb-4 text-sm text-steel-700 leading-relaxed">
+                    {t(lang, 'cert_r6_v')}
+                  </div>
+                </Collapsible.Panel>
+              </Collapsible.Root>
             </div>
           </div>
         </div>
 
+        {/* Visual evidence scans (Lightbox via Base UI Dialog) */}
         <div className="lg:col-span-5 space-y-4">
           <Button
             type="button"
@@ -165,39 +122,22 @@ export default function CertificatesSection() {
         </div>
       </div>
 
-      {/* About PTTC JSC Team & Leadership strip */}
-      <div className="mt-12 pt-10 border-t border-steel-200 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-4">
+      {/* Concise About strip (no redundant ISO or 99.5% counters) */}
+      <div className="mt-10 pt-8 border-t border-steel-200 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <div className="lg:col-span-3">
           <img
             src="/assets/pttc-hq-team.jpg"
             alt="Tập thể cán bộ nhân viên PTTC JSC trước trụ sở chính tại Quảng Ngãi"
-            className="w-full h-auto block object-cover object-[center_64%] aspect-[4/4] border border-steel-200"
+            className="w-full h-auto block object-cover object-[center_64%] aspect-[4/3] border border-steel-200"
             width={1200}
             height={1600}
             loading="lazy"
           />
         </div>
-        <div className="lg:col-span-8 space-y-4">
-          <h3 className="text-xl sm:text-2xl font-medium text-steel-950 m-0">{t(lang, 'about_h3')}</h3>
-          <p className="ts-lead text-[0.98rem] max-w-none">{t(lang, 'about_p')}</p>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-4 pt-2" data-reveal="">
-            <div>
-              <CountUp from={2000} to={2014} />
-              <div className="text-xs sm:text-sm text-steel-600 mt-0.5">{t(lang, 'stat_yr')}</div>
-            </div>
-            <div>
-              <CountUp from={0} to={3} />
-              <div className="text-xs sm:text-sm text-steel-600 mt-0.5">{t(lang, 'stat_wh')}</div>
-            </div>
-            <div>
-              <CountUp from={0} to={2} suffix=" ISO" />
-              <div className="text-xs sm:text-sm text-steel-600 mt-0.5">9001:2015 &amp; 14001:2015</div>
-            </div>
-            <div>
-              <CountUp from={90} to={99.5} decimals={1} suffix="%" />
-              <div className="text-xs sm:text-sm text-steel-600 mt-0.5">{t(lang, 'stat_sf')}</div>
-            </div>
-          </div>
+        <div className="lg:col-span-9 space-y-2.5">
+          <h3 className="text-lg sm:text-xl font-semibold text-steel-950 m-0">{t(lang, 'about_h3')}</h3>
+          <p className="m-0 text-base text-steel-700 leading-relaxed max-w-2xl">{t(lang, 'about_p')}</p>
+          <p className="m-0 text-sm text-steel-500">{t(lang, 'about_leader')}</p>
         </div>
       </div>
 

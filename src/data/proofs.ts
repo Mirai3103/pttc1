@@ -1,7 +1,9 @@
 import type { I18nKey } from './i18n';
+import type { PageKey } from './routes';
 
 export interface ProofItem {
   index: number;
+  targetPage: PageKey;
   img: string;
   width: number;
   height: number;
@@ -13,13 +15,12 @@ export interface ProofItem {
   enH1: string;
   viCtx: string;
   enCtx: string;
-  viCap: string;
-  enCap: string;
 }
 
 export const PROOF_ITEMS: ProofItem[] = [
   {
     index: 0,
+    targetPage: 'chemicals',
     img: '/assets/hero-refinery.jpg',
     width: 1600,
     height: 900,
@@ -30,32 +31,30 @@ export const PROOF_ITEMS: ProofItem[] = [
     viH1: 'Hóa chất & vật tư cho nhà máy lọc dầu.',
     enH1: 'Refinery chemicals & equipment.',
     viCtx:
-      'Thành lập năm 2014 tại Quảng Ngãi, PTTC JSC cung ứng hóa chất công nghệ, xúc tác, thiết bị và phân phối độc quyền Lưu huỳnh hạt BSR 99.5% cho ngành lọc hóa dầu và công nghiệp nặng.',
+      'Thành lập năm 2014 tại Quảng Ngãi, PTTC JSC cung ứng hóa chất công nghệ, xúc tác, thiết bị và phân phối độc quyền Lưu huỳnh hạt BSR.',
     enCtx:
-      'Established in 2014 in Quang Ngai, PTTC JSC supplies process chemicals, catalysts, industrial spare parts, and is the exclusive distributor of BSR Granular Sulfur 99.5%.',
-    viCap: 'Tư vấn kỹ thuật và báo giá trực tiếp cho nhà máy lọc hóa dầu và sản xuất công nghiệp.',
-    enCap: 'Direct technical consultation and quotation for refineries and heavy industrial plants.',
+      'Founded in 2014 in Quang Ngai, PTTC JSC supplies refinery chemicals, catalysts, OEM spare parts, and exclusive BSR Granular Sulfur.',
   },
   {
     index: 1,
+    targetPage: 'sulfur',
     img: '/assets/sulfur-truck.jpg',
     width: 1600,
     height: 901,
-    alt: 'Xe đầu kéo PTTC JSC vận chuyển các bao jumbo Lưu huỳnh hạt BSR 99.5% tại bãi xuất hàng',
-    ariaLabel: 'Lưu huỳnh hạt BSR 99.5% — Độc quyền phân phối',
+    alt: 'Xe đầu kéo PTTC JSC vận chuyển các bao jumbo Lưu huỳnh hạt BSR tại bãi xuất hàng',
+    ariaLabel: 'Lưu huỳnh hạt BSR — Độc quyền phân phối',
     labelKey: 'p1_label',
     subKey: 'p1_sub',
-    viH1: 'Độc quyền Lưu huỳnh hạt BSR 99.5%.',
-    enH1: 'Exclusive BSR Granular Sulfur 99.5%.',
+    viH1: 'Độc quyền Lưu huỳnh hạt BSR.',
+    enH1: 'Exclusive BSR Granular Sulfur.',
     viCtx:
-      'Nguồn hàng chính hãng từ Công ty CP Lọc hóa dầu Bình Sơn (BSR) — đáp ứng sản xuất phân bón, hóa chất công nghiệp, xử lý nước và luyện kim với tiến độ giao hàng toàn quốc.',
+      'Hạt đều 99.5% từ Nhà máy Lọc dầu Bình Sơn, đóng bao jumbo, sẵn kho cho phân bón, hóa chất và luyện kim.',
     enCtx:
-      'Direct, traceable 99.5% Granular Sulfur manufactured by Binh Son Refining and Petrochemical JSC (BSR) for fertilizers, chemicals, water treatment, and metallurgy.',
-    viCap: 'Xuất hàng trực tiếp Lưu huỳnh hạt BSR 99.5% đóng bao jumbo — Liên hệ 0974.609.103 (Mr. Duy).',
-    enCap: 'Direct BSR 99.5% Granular Sulfur jumbo-bag dispatch — Contact +84 974 609 103 (Mr. Duy).',
+      '99.5% uniform granules from Binh Son Refinery, packed in jumbo bags for fertilizer, chemical, and metallurgy plants.',
   },
   {
     index: 2,
+    targetPage: 'services',
     img: '/assets/chemical-cleaning.jpg',
     width: 1200,
     height: 797,
@@ -66,14 +65,13 @@ export const PROOF_ITEMS: ProofItem[] = [
     viH1: 'Làm sạch & dịch vụ kỹ thuật phân xưởng.',
     enH1: 'Refinery cleaning & field services.',
     viCtx:
-      'Đội ngũ kỹ thuật thực địa triển khai làm sạch tháp chưng cất, phân xưởng RFCC, thiết bị phản ứng Isomer hóa, bồn bể và chống ăn mòn bằng vật liệu Belzona.',
+      'Làm sạch tháp chưng cất, phân xưởng RFCC, nạp xúc tác và chống ăn mòn bằng vật liệu Belzona.',
     enCtx:
-      'Field teams executing chemical and mechanical cleaning for distillation towers, RFCC units, isomerization reactors, pipelines, and Belzona corrosion protection.',
-    viCap: 'Dịch vụ kỹ thuật thực địa tại nhà máy lọc dầu và phân xưởng công nghiệp.',
-    enCap: 'On-site technical cleaning and maintenance services for refineries and industrial plants.',
+      'Distillation tower and RFCC cleaning, reactor catalyst loading, and Belzona corrosion protection.',
   },
   {
     index: 3,
+    targetPage: 'capabilities',
     img: '/assets/logistics-fleet.jpg',
     width: 1600,
     height: 1200,
@@ -84,14 +82,13 @@ export const PROOF_ITEMS: ProofItem[] = [
     viH1: 'Kho bãi PCCC & logistics chuẩn HSE.',
     enH1: 'HSE warehousing & chemical fleet.',
     viCtx:
-      'Hệ thống 3 điểm kho tại Đồng Dinh, KCN Tịnh Phong (Quảng Ngãi) và Thanh Hóa kết hợp đội xe chuyên dụng vận chuyển hóa chất và hạt nhựa PP kiểm soát 24/7.',
+      'Ba kho tại Đồng Dinh, KCN Tịnh Phong (Quảng Ngãi) và Thanh Hóa có PCCC, kiểm soát nhiệt độ và an ninh 24/7.',
     enCtx:
-      'Three strategic warehouse hubs in Dong Dinh, Tinh Phong IZ (Quang Ngai), and Thanh Hoa operating specialized fleets for hazardous chemicals and PP resins.',
-    viCap: 'Hệ thống 3 kho bãi Quảng Ngãi – Thanh Hóa và đội xe chuyên dụng vận chuyển hóa chất.',
-    enCap: 'Three Quang Ngai & Thanh Hoa warehouse hubs and specialized chemical transport fleet.',
+      'Three warehouses in Dong Dinh, Tinh Phong IZ (Quang Ngai), and Thanh Hoa with fire safety, temperature control, and 24/7 security.',
   },
   {
     index: 4,
+    targetPage: 'chemicals',
     img: '/assets/chemical-drums.jpg',
     width: 1600,
     height: 1200,
@@ -102,10 +99,8 @@ export const PROOF_ITEMS: ProofItem[] = [
     viH1: 'Hóa chất cơ bản & xử lý nước thải.',
     enH1: 'Basic chemicals & water treatment.',
     viCtx:
-      'Cung ứng ổn định H₂SO₄, NaOH lỏng/rắn, PAC, PAM, màng RO Lanxess, nhựa trao đổi ion Nitto Denko, than hoạt tính Calgon Carbon và hóa chất dệt nhuộm.',
+      'Cung ứng H₂SO₄, NaOH lỏng/rắn, PAC, PAM, màng RO Lanxess, nhựa trao đổi ion Nitto Denko và than hoạt tính Calgon Carbon.',
     enCtx:
-      'Reliable bulk supply of H₂SO₄, liquid/solid NaOH, PAC, PAM, Lanxess RO membranes, Nitto Denko ion-exchange resins, Calgon Carbon, and textile reagents.',
-    viCap: 'Hóa chất cơ bản và hóa chất xử lý nước thải công nghiệp đóng kiện tiêu chuẩn.',
-    enCap: 'Standard palletized industrial basic chemicals and wastewater treatment reagents.',
+      'Bulk supply of H₂SO₄, liquid/solid NaOH, PAC, PAM, Lanxess RO membranes, Nitto Denko resins, and Calgon Carbon.',
   },
 ];

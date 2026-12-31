@@ -1,15 +1,20 @@
 import * as React from 'react';
-import { useStore } from '@nanostores/react';
+import { Button } from '@base-ui/react/button';
 import { Tabs } from '@base-ui/react/tabs';
-import { $lang } from '../stores/siteStore';
 import { t } from '../data/i18n';
 import { PARTNERS, type PartnerGroup } from '../data/partners';
+import type { Lang } from '../stores/siteStore';
+
+interface PartnersDirectoryProps {
+  lang: Lang;
+}
 
 type PartnerFilter = 'all' | PartnerGroup;
+const MOBILE_INITIAL_LIMIT = 8;
 
-export default function PartnersDirectory() {
-  const lang = useStore($lang);
+export default function PartnersDirectory({ lang }: PartnersDirectoryProps) {
   const [filter, setFilter] = React.useState<PartnerFilter>('all');
+  const [mobileExpanded, setMobileExpanded] = React.useState(false);
 
   const visiblePartners = React.useMemo(
     () => (filter === 'all' ? PARTNERS : PARTNERS.filter((p) => p.group === filter)),
@@ -19,21 +24,21 @@ export default function PartnersDirectory() {
   const handleFilterChange = (value: string | number | null) => {
     if (value === 'all' || value === 'client' || value === 'partner') {
       setFilter(value);
+      setMobileExpanded(false);
     }
   };
+
+  const hasMoreOnMobile = visiblePartners.length > MOBILE_INITIAL_LIMIT;
 
   return (
     <section className="ts-band ts-band--surface" id="doi-tac-khach-hang" aria-labelledby="heading-partners">
       <Tabs.Root value={filter} onValueChange={handleFilterChange}>
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-2xl" data-reveal="">
-            <h2 className="ts-heading" id="heading-partners">
-              {t(lang, 'part_h2')}
-            </h2>
-            <p className="ts-lead mt-4">{t(lang, 'part_lead')}</p>
-          </div>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <h2 className="ts-heading" id="heading-partners">
+            {t(lang, 'part_h2')}
+          </h2>
 
-          <Tabs.List className="tab-rail shrink-0" aria-label="Lọc danh sách khách hàng và đối tác">
+          <Tabs.List className="tab-rail shrink-0" aria-label={lang === 'vi' ? 'Lọc khách hàng và đối tác' : 'Filter clients and principals'}>
             <Tabs.Tab value="all" className="tab-btn">
               {t(lang, 'ptab_all')}
             </Tabs.Tab>
@@ -46,18 +51,38 @@ export default function PartnersDirectory() {
           </Tabs.List>
         </div>
 
-        <div id="partner-grid" className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3 mt-8">
-          {visiblePartners.map((partner, idx) => (
-            <div
-              key={`${filter}-${partner.title}`}
-              className="logo-tile is-filtering"
-              title={partner.title}
-              style={{ '--tile-i': idx } as React.CSSProperties}
-            >
-              <img src={partner.src} alt={partner.alt} loading="lazy" />
-            </div>
-          ))}
+        <div id="partner-grid" className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3 mt-7">
+          {visiblePartners.map((partner, idx) => {
+            const hideOnMobile = !mobileExpanded && idx >= MOBILE_INITIAL_LIMIT;
+            return (
+              <div
+                key={`${filter}-${partner.title}`}
+                className={`logo-tile is-filtering${hideOnMobile ? ' hidden md:flex' : ''}`}
+                title={partner.title}
+                style={{ '--tile-i': idx } as React.CSSProperties}
+              >
+                <img src={partner.src} alt={partner.alt} loading="lazy" />
+              </div>
+            );
+          })}
         </div>
+
+        {/* Mobile-only expand/collapse button (shows 8 logos initially on < 768px) */}
+        {hasMoreOnMobile && (
+          <div className="mt-5 md:hidden">
+            <Button
+              type="button"
+              onClick={() => setMobileExpanded((prev) => !prev)}
+              className="ts-button ts-button--outline w-full"
+            >
+              <span>
+                {mobileExpanded
+                  ? t(lang, 'partners_show_less')
+                  : `${t(lang, 'partners_show_more')} (${visiblePartners.length})`}
+              </span>
+            </Button>
+          </div>
+        )}
       </Tabs.Root>
     </section>
   );

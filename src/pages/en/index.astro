@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroProofStrip from '../../components/HeroProofStrip';
+import HomeOverview from '../../components/HomeOverview';
+---
+
+<BaseLayout page="home" lang="en">
+  <HeroProofStrip client:load lang="en" />
+
+  <main id="noi-dung-chinh" class="ts-flow">
+    <HomeOverview lang="en" />
+  </main>
+</BaseLayout>
